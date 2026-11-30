@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <title>库存监测 - WMS PDA</title>
+    <style>
+:root {
+    --primary: #7225f0;
+    --primary-dark: #5f12df;
+    --primary-soft: #f1eaff;
+    --primary-line: #d9c7fb;
+    --success: #20b26b;
+    --warning: #f3a20b;
+    --danger: #f02d45;
+    --info: #2f70f5;
+    --canvas: #eef0f4;
+    --panel: #ffffff;
+    --surface: #f7f8fb;
+    --line: #e8eaf0;
+    --text: #1d2533;
+    --muted: #858d9c;
+    --light: #b3b9c5;
+    --radius: 12px;
+    --shadow: 0 8px 28px rgba(28, 21, 58, 0.1);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { min-height: 100%; }
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--canvas);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    letter-spacing: 0;
+}
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    display: flex;
+    width: 216px;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid var(--line);
+    background: #fff;
+}
+
+.sidebar__switch {
+    width: calc(100% - 24px);
+    height: 34px;
+    margin: 12px 12px 0;
+    padding: 0 30px 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    outline: 0;
+    background:
+        #fff
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M2 4l3 3 3-3' fill='none' stroke='%23858d9c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
+        no-repeat right 10px center;
+    appearance: none;
+    color: #555e6d;
+    font-size: 13px;
+}
+
+.sidebar__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px 16px;
+    border-bottom: 1px solid #f1f2f5;
+}
+
+.sidebar__logo {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(140deg, #7b2cf2, #9d5cff);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 5px 12px rgba(114, 37, 240, 0.24);
+}
+
+.sidebar__title { display: grid; gap: 2px; }
+.sidebar__title strong { font-size: 15px; }
+.sidebar__title span { color: var(--muted); font-size: 11px; }
+
+.sidebar__nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 0 24px;
+    scrollbar-width: thin;
+}
+
+.sidebar__group {
+    padding: 12px 12px 4px;
+    color: #a0a6b2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.sidebar__item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 2px 8px;
+    padding: 8px 9px;
+    border-radius: 8px;
+    color: #5b6472;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.sidebar__item-icon {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    place-items: center;
+    border-radius: 7px;
+    background: #f4f4f8;
+    color: #858b98;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sidebar__item:hover { background: #f7f5fc; color: var(--primary); }
+.sidebar__item--active {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 650;
+}
+.sidebar__item--active .sidebar__item-icon {
+    background: var(--primary);
+    color: #fff;
+}
+
+.h5-container {
+    width: 414px;
+    min-height: 100vh;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #f5f6f9;
+    box-shadow: 0 0 0 1px rgba(20, 25, 34, 0.04), 0 12px 50px rgba(28, 21, 58, 0.08);
+}
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    height: 50px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    background: #6816e3;
+    color: #fff;
+}
+
+.app-header__icon,
+.app-header__menu {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-size: 19px;
+}
+
+.app-header__icon:active,
+.app-header__menu:active { background: rgba(255, 255, 255, 0.14); }
+.app-header__menu { display: none; font-size: 21px; }
+.app-header__title {
+    flex: 1;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 650;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.app-header__spacer { width: 32px; height: 32px; flex: 0 0 32px; }
+
+.h5-page {
+    min-height: calc(100vh - 50px);
+    padding: 12px 12px 88px;
+}
+
+.home-hero {
+    margin: -12px -12px 0;
+    padding: 16px 12px 18px;
+    background:
+        radial-gradient(circle at 20% 0, rgba(255,255,255,0.13), transparent 30%),
+        linear-gradient(155deg, #781bf0 0%, #912ff2 56%, #7422e8 100%);
+    color: #fff;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px 8px;
+}
+
+.module {
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.module__icon {
+    display: grid;
+    width: 50px;
+    height: 50px;
+    place-items: center;
+    border: 1px solid rgba(255, 192, 70, 0.6);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--primary);
+    font-size: 24px;
+    line-height: 1;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+.module--more .module__icon { color: #f09b0b; }
+.module:hover .module__icon { transform: translateY(-2px); }
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.metric {
+    position: relative;
+    overflow: hidden;
+    min-height: 92px;
+    padding: 12px;
+    border-radius: 11px;
+    color: #fff;
+    background: linear-gradient(135deg, #4bc7b5, #6dd8d3);
+}
+
+.metric:nth-child(2) { background: linear-gradient(135deg, #ff9b17, #ffbd4a); }
+.metric:nth-child(3) { background: linear-gradient(135deg, #7667f6, #9288ff); }
+.metric:nth-child(4) { background: linear-gradient(135deg, #3784f6, #58a6ff); }
+.metric::after {
+    position: absolute;
+    right: -18px;
+    bottom: -30px;
+    width: 86px;
+    height: 86px;
+    border: 18px solid rgba(255, 255, 255, 0.11);
+    border-radius: 50%;
+    content: "";
+}
+.metric__label { position: relative; z-index: 1; font-size: 13px; opacity: 0.92; }
+.metric__value {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-top: 4px;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1;
+}
+.metric__value small { font-size: 12px; font-weight: 500; opacity: .86; }
+.metric__foot { position: relative; z-index: 1; margin-top: 9px; font-size: 10px; opacity: .8; }
+
+.panel {
+    margin-top: 10px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(21, 26, 38, 0.04);
+}
+
+.panel__head {
+    display: flex;
+    min-height: 45px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 14px;
+    border-bottom: 1px solid #f1f2f5;
+}
+.panel__title { color: #293141; font-size: 15px; font-weight: 650; }
+.panel__more { color: var(--info); font-size: 13px; text-decoration: none; }
+.panel__body { padding: 12px 14px; }
+
+.task-list { padding: 0 14px; }
+.task-card {
+    position: relative;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f2f5;
+}
+.task-card:last-child { border-bottom: 0; }
+.task-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.task-card__code { font-size: 14px; font-weight: 650; color: #343c4b; }
+.task-card__meta { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 7px; color: #8c94a2; font-size: 12px; }
+.task-card__qty { color: #596273; font-weight: 600; }
+.task-card__actions { display: flex; gap: 6px; margin-top: 10px; }
+
+.status { display: inline-flex; align-items: center; border-radius: 4px; padding: 2px 5px; font-size: 11px; line-height: 18px; }
+.status--success { background: #eaf8f0; color: var(--success); }
+.status--warning { background: #fff6e3; color: var(--warning); }
+.status--danger { background: #fff0f2; color: var(--danger); }
+.status--info { background: #eef4ff; color: var(--info); }
+.status--default { background: #f2f3f6; color: #707887; }
+
+.btn {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 12px;
+    border: 1px solid #dfe2e8;
+    border-radius: 6px;
+    background: #fff;
+    color: #5e6675;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.btn--primary { border-color: #7a30ef; background: #7a30ef; color: #fff; }
+.btn--blue { border-color: var(--info); background: var(--info); color: #fff; }
+.btn--danger { border-color: var(--danger); background: var(--danger); color: #fff; }
+.btn--success { border-color: var(--success); background: var(--success); color: #fff; }
+.btn--soft { border-color: #d9cdf8; background: #f5f0ff; color: #6f24dd; }
+.btn--sm { min-height: 26px; padding: 0 8px; font-size: 11px; }
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -12px -12px 10px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e9eaf0;
+    background: #fff;
+}
+.search-bar__box {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #e7e9ef;
+    border-radius: 7px;
+    background: #f8f9fb;
+}
+.search-bar__box span { color: #adb3be; font-size: 15px; }
+.search-bar input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 13px; }
+.search-bar__btn { border: 0; background: transparent; color: #1f2937; font-size: 13px; font-weight: 600; }
+
+.filter-chips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 -12px 10px;
+    padding: 0 12px 9px;
+    overflow-x: auto;
+    border-bottom: 1px solid #e9eaf0;
+    background: #fff;
+    scrollbar-width: none;
+}
+.filter-chips::-webkit-scrollbar { display: none; }
+.filter-chip {
+    display: inline-flex;
+    height: 25px;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 5px;
+    background: #f5f6f8;
+    color: #687180;
+    font-size: 12px;
+}
+.filter-chip--active { background: #efe8ff; color: #7126e8; }
+
+.list-result { min-height: 300px; }
+.list-card {
+    margin-bottom: 9px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(20, 27, 42, 0.05);
+}
+.list-card__head { display: flex; justify-content: space-between; gap: 10px; }
+.list-card__title { color: #323a49; font-size: 14px; font-weight: 650; }
+.list-card__tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.list-card__body { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px; margin-top: 10px; color: #828a98; font-size: 12px; }
+.list-card__body strong { color: #4d5666; font-weight: 500; }
+.list-card__actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; padding-top: 9px; border-top: 1px solid #f2f3f6; }
+.list-card.is-hidden { display: none; }
+
+.scan-page { margin: -12px -12px 0; }
+.scan-form { background: #fff; }
+.scan-row {
+    display: grid;
+    grid-template-columns: 77px 1fr 24px;
+    min-height: 52px;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-bottom: 1px solid #eff0f4;
+}
+.scan-row label { color: #444d5c; font-size: 13px; }
+.scan-row input {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #e5e7ed;
+    border-radius: 6px;
+    outline: 0;
+    background: #fff;
+    color: #333b49;
+    font-size: 13px;
+}
+.scan-row input:focus { border-color: #8a47f1; box-shadow: 0 0 0 2px rgba(114, 37, 240, 0.1); }
+.scan-row__icon { color: #8e95a2; font-size: 16px; text-align: center; }
+.scan-note { padding: 7px 12px; border-bottom: 1px solid #eff0f4; background: #faf9ff; color: #7d4bc8; font-size: 11px; }
+
+.scan-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0;
+    border-bottom: 8px solid #f5f6f9;
+    background: #fff;
+}
+.scan-summary__item { padding: 11px 4px; text-align: center; }
+.scan-summary__label { color: #9198a6; font-size: 11px; }
+.scan-summary__value { margin-top: 2px; color: #313949; font-size: 18px; font-weight: 650; }
+
+.scan-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-bottom: 1px solid #eef0f3;
+    background: #fff;
+}
+.scan-toolbar__title { font-size: 13px; font-weight: 600; }
+.scan-toolbar__actions { display: flex; gap: 6px; }
+
+.scan-detail {
+    padding: 10px 12px;
+    background: #fff;
+}
+.scan-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.scan-table th { padding: 8px 4px; background: #f6f7fa; color: #747d8c; font-size: 10px; font-weight: 500; text-align: center; }
+.scan-table td { padding: 9px 4px; border-bottom: 1px solid #f0f1f4; color: #4c5564; font-size: 11px; text-align: center; }
+.scan-table td:first-child { overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.scan-empty { display: grid; min-height: 210px; place-items: center; padding: 20px; text-align: center; }
+.scan-empty__art { position: relative; width: 112px; height: 82px; margin: 0 auto 12px; color: #d8dbe2; }
+.scan-empty__art::before,
+.scan-empty__art::after {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    border-color: #d8dbe2;
+    border-style: solid;
+    content: "";
+}
+.scan-empty__art::before { left: 4px; top: 3px; border-width: 2px 0 0 2px; }
+.scan-empty__art::after { right: 4px; bottom: 3px; border-width: 0 2px 2px 0; }
+.scan-empty__lens { position: absolute; left: 49px; top: 22px; width: 20px; height: 20px; border: 3px solid #d8dbe2; border-radius: 50%; }
+.scan-empty__lens::after { position: absolute; left: 14px; top: 15px; width: 19px; height: 3px; transform: rotate(42deg); border-radius: 3px; background: #d8dbe2; content: ""; }
+.scan-empty__text { color: #a9afba; font-size: 12px; }
+
+.bottom-actions {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #fff;
+}
+.bottom-actions .btn { flex: 1; min-height: 35px; }
+.progress-line { display: flex; align-items: center; gap: 8px; padding: 9px 12px; color: #6f7785; font-size: 11px; }
+.progress-line__bar { flex: 1; height: 5px; overflow: hidden; border-radius: 99px; background: #eceef2; }
+.progress-line__bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7a30ef, #b05cff); transition: width .25s ease; }
+
+.operation-hub {
+    padding: 13px 12px 14px;
+    background:
+        radial-gradient(circle at 90% 12%, rgba(255,255,255,0.12), transparent 32%),
+        linear-gradient(155deg, #6d18e7, #8e37ef);
+    color: #fff;
+}
+.operation-hub__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.operation-hub__title { font-size: 15px; font-weight: 650; }
+.operation-hub__count { padding: 3px 7px; border-radius: 5px; background: rgba(255,255,255,.14); font-size: 10px; }
+
+.section-title { display: flex; align-items: center; justify-content: space-between; margin: 12px 1px 8px; }
+.section-title strong { font-size: 14px; }
+.section-title a { color: var(--info); font-size: 12px; text-decoration: none; }
+
+.stat-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.stat-kpi { padding: 12px; border-radius: 9px; background: #fff; box-shadow: 0 1px 4px rgba(20,27,42,.04); }
+.stat-kpi__label { color: #8b93a2; font-size: 12px; }
+.stat-kpi__value { margin-top: 4px; color: #222b39; font-size: 23px; font-weight: 700; }
+.chart-panel { margin-top: 9px; padding: 13px 12px; border-radius: 10px; background: #fff; }
+.chart-panel__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.chart-panel__title { font-size: 14px; font-weight: 650; }
+.chart-panel__tag { color: var(--primary); font-size: 11px; }
+.bar-chart { display: flex; height: 130px; align-items: flex-end; justify-content: space-between; gap: 7px; padding-top: 8px; border-top: 1px dashed #eceef2; }
+.bar-chart span { flex: 1; min-width: 12px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #9a50f7, #6d22e9); opacity: .9; }
+.bar-chart span:nth-child(2n) { opacity: .55; }
+
+.profile-card {
+    margin: -12px -12px 10px;
+    padding: 18px 14px 16px;
+    background: linear-gradient(155deg, #731ce9, #8d3dec);
+    color: #fff;
+}
+.profile-card__top { display: flex; align-items: center; justify-content: space-between; }
+.profile-card__name { font-size: 17px; font-weight: 650; }
+.profile-card__phone { margin-top: 4px; font-size: 12px; opacity: .86; }
+.profile-card__company { margin-top: 13px; font-size: 12px; opacity: .9; }
+.profile-card__badges { display: flex; gap: 6px; margin-top: 8px; }
+.profile-card__badges span { padding: 2px 6px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; font-size: 10px; }
+
+.settings-list { overflow: hidden; border-radius: 10px; background: #fff; }
+.settings-item {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border-bottom: 1px solid #f1f2f5;
+    text-decoration: none;
+}
+.settings-item:last-child { border-bottom: 0; }
+.settings-item__icon { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 7px; background: #f3effc; color: var(--primary); font-size: 12px; font-weight: 700; }
+.settings-item__main { min-width: 0; flex: 1; }
+.settings-item__title { display: block; color: #3b4452; font-size: 13px; }
+.settings-item__desc { display: block; margin-top: 2px; overflow: hidden; color: #9ba1ad; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.settings-item__arrow { color: #b7bdc7; font-size: 18px; }
+
+.mobile-logo { margin: 10px 0; }
+.mobile-logo .sidebar__head { border: 0; border-radius: 10px; background: #fff; }
+
+.form-card { margin-top: 2px; border-radius: 10px; background: #fff; }
+.field-row { display: grid; grid-template-columns: 74px 1fr; min-height: 50px; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid #f0f1f4; }
+.field-row label { color: #46505f; font-size: 13px; }
+.field-row label span { margin-right: 3px; color: var(--danger); }
+.field-row input, .field-row textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+    border: 1px solid #e4e6ec;
+    border-radius: 6px;
+    outline: 0;
+    background: #fff;
+    color: #333b49;
+}
+.field-row textarea { min-height: 76px; resize: vertical; }
+.field-row input:focus, .field-row textarea:focus { border-color: #8a47f1; box-shadow: 0 0 0 2px rgba(114,37,240,.1); }
+.form-footer { padding: 12px; }
+.form-footer .btn { width: 100%; min-height: 38px; }
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 86px;
+    z-index: 100;
+    max-width: 320px;
+    transform: translate(-50%, 12px);
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: rgba(24, 30, 42, 0.9);
+    color: #fff;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .2s ease;
+}
+.toast.is-show { transform: translate(-50%, 0); opacity: 1; }
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: calc(50% - 207px);
+    z-index: 50;
+    display: grid;
+    width: 414px;
+    height: 62px;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #e7e9ef;
+    background: rgba(255,255,255,.98);
+    backdrop-filter: blur(12px);
+}
+.bottom-nav__item { position: relative; display: grid; place-items: center; align-content: center; gap: 2px; color: #8e95a2; font-size: 10px; text-decoration: none; }
+.bottom-nav__icon { font-size: 20px; line-height: 1; }
+.bottom-nav__item--active { color: var(--primary); font-weight: 650; }
+.bottom-nav__badge { position: absolute; left: calc(50% + 8px); top: 5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--danger); color: #fff; font-size: 9px; line-height: 17px; text-align: center; }
+
+@media (max-width: 680px) {
+    .sidebar { display: none; }
+    .app-header__menu { display: grid; }
+    .h5-container { width: 100%; box-shadow: none; }
+    .bottom-nav { left: 0; width: 100%; }
+    .sidebar.is-open { display: flex; width: min(84vw, 280px); box-shadow: 12px 0 40px rgba(20,20,30,.18); }
+}
+</style>
+</head>
+<body>
+    
+    <aside class="sidebar" id="sidebar">
+        <select class="sidebar__switch sidebar__end-select" onchange="if(this.value)location.href=this.value">
+            <option value="">PDA 端</option>
+            <option value="../kim-wsm-平台端/index.html">WMS 平台端</option>
+        </select>
+        <div class="sidebar__head">
+            <div class="sidebar__logo">W</div>
+            <div class="sidebar__title"><strong>WMS PDA</strong><span>仓储作业终端</span></div>
+        </div>
+        <nav class="sidebar__nav">
+            <div class="sidebar__group">入库作业</div>
+            
+                <a class="sidebar__item " href="index.html">
+                    <span class="sidebar__item-icon">入</span>
+                    <span>入库首页</span>
+                </a>
+                <a class="sidebar__item " href="inbound-receive-list.html">
+                    <span class="sidebar__item-icon">收</span>
+                    <span>收货任务</span>
+                </a>
+                <a class="sidebar__item " href="inbound-receive-scan.html">
+                    <span class="sidebar__item-icon">扫</span>
+                    <span>收货扫描</span>
+                </a>
+                <a class="sidebar__item " href="inbound-shelve-list.html">
+                    <span class="sidebar__item-icon">架</span>
+                    <span>上架任务</span>
+                </a>
+                <a class="sidebar__item " href="inbound-shelve-scan.html">
+                    <span class="sidebar__item-icon">上</span>
+                    <span>上架扫描</span>
+                </a>
+                <a class="sidebar__item " href="inbound-flash.html">
+                    <span class="sidebar__item-icon">闪</span>
+                    <span>一键闪入</span>
+                </a>
+                <a class="sidebar__item " href="inbound-pai.html">
+                    <span class="sidebar__item-icon">拍</span>
+                    <span>扫拍入库</span>
+                </a>
+                <a class="sidebar__item " href="inbound-stacking.html">
+                    <span class="sidebar__item-icon">码</span>
+                    <span>收货区码盘</span>
+                </a>
+                <a class="sidebar__item " href="inbound-no-bill.html">
+                    <span class="sidebar__item-icon">无</span>
+                    <span>无单入库</span>
+                </a>
+                <a class="sidebar__item " href="inbound-case.html">
+                    <span class="sidebar__item-icon">箱</span>
+                    <span>装箱入库</span>
+                </a>
+            <div class="sidebar__group">出库作业</div>
+            
+                <a class="sidebar__item " href="outbound-home.html">
+                    <span class="sidebar__item-icon">出</span>
+                    <span>出库首页</span>
+                </a>
+                <a class="sidebar__item " href="outbound-picking-list.html">
+                    <span class="sidebar__item-icon">拣</span>
+                    <span>拣货任务</span>
+                </a>
+                <a class="sidebar__item " href="outbound-matching.html">
+                    <span class="sidebar__item-icon">配</span>
+                    <span>常规配货</span>
+                </a>
+                <a class="sidebar__item " href="outbound-package-list.html">
+                    <span class="sidebar__item-icon">单</span>
+                    <span>出库任务</span>
+                </a>
+                <a class="sidebar__item " href="outbound-package-scan.html">
+                    <span class="sidebar__item-icon">验</span>
+                    <span>打包校验</span>
+                </a>
+                <a class="sidebar__item " href="outbound-case-pack.html">
+                    <span class="sidebar__item-icon">装</span>
+                    <span>扫描装箱</span>
+                </a>
+                <a class="sidebar__item " href="outbound-plate-scan.html">
+                    <span class="sidebar__item-icon">拍</span>
+                    <span>扫拍打包</span>
+                </a>
+                <a class="sidebar__item " href="outbound-flash.html">
+                    <span class="sidebar__item-icon">闪</span>
+                    <span>一键闪出</span>
+                </a>
+                <a class="sidebar__item " href="outbound-batch-pack.html">
+                    <span class="sidebar__item-icon">波</span>
+                    <span>波次打包</span>
+                </a>
+                <a class="sidebar__item " href="outbound-return-scan.html">
+                    <span class="sidebar__item-icon">退</span>
+                    <span>销售退货</span>
+                </a>
+                <a class="sidebar__item " href="outbound-picking-scan.html">
+                    <span class="sidebar__item-icon">下</span>
+                    <span>拣货下架</span>
+                </a>
+                <a class="sidebar__item " href="outbound-send-check.html">
+                    <span class="sidebar__item-icon">发</span>
+                    <span>发货校验</span>
+                </a>
+            <div class="sidebar__group">库存管理</div>
+            
+                <a class="sidebar__item " href="inventory-home.html">
+                    <span class="sidebar__item-icon">库</span>
+                    <span>库存首页</span>
+                </a>
+                <a class="sidebar__item " href="inventory-transfer.html">
+                    <span class="sidebar__item-icon">移</span>
+                    <span>货位转移</span>
+                </a>
+                <a class="sidebar__item " href="inventory-holder-task.html">
+                    <span class="sidebar__item-icon">占</span>
+                    <span>占位转移任务</span>
+                </a>
+                <a class="sidebar__item " href="inventory-holder-scan.html">
+                    <span class="sidebar__item-icon">转</span>
+                    <span>占位转移扫描</span>
+                </a>
+                <a class="sidebar__item " href="inventory-adjust.html">
+                    <span class="sidebar__item-icon">调</span>
+                    <span>库存调整</span>
+                </a>
+                <a class="sidebar__item " href="inventory-check-list.html">
+                    <span class="sidebar__item-icon">盘</span>
+                    <span>盘点任务</span>
+                </a>
+                <a class="sidebar__item " href="inventory-check-scan.html">
+                    <span class="sidebar__item-icon">点</span>
+                    <span>盘点扫描</span>
+                </a>
+                <a class="sidebar__item " href="inventory-query.html">
+                    <span class="sidebar__item-icon">查</span>
+                    <span>库存查询</span>
+                </a>
+                <a class="sidebar__item " href="inventory-product.html">
+                    <span class="sidebar__item-icon">品</span>
+                    <span>商品信息</span>
+                </a>
+                <a class="sidebar__item " href="inventory-holder-query.html">
+                    <span class="sidebar__item-icon">位</span>
+                    <span>占位查询</span>
+                </a>
+                <a class="sidebar__item " href="inventory-warning.html">
+                    <span class="sidebar__item-icon">警</span>
+                    <span>库存预警</span>
+                </a>
+                <a class="sidebar__item " href="inventory-expiry.html">
+                    <span class="sidebar__item-icon">期</span>
+                    <span>保质期预警</span>
+                </a>
+                <a class="sidebar__item " href="inventory-age.html">
+                    <span class="sidebar__item-icon">龄</span>
+                    <span>库龄预警</span>
+                </a>
+                <a class="sidebar__item sidebar__item--active" href="inventory-history.html">
+                    <span class="sidebar__item-icon">测</span>
+                    <span>库存监测</span>
+                </a>
+            <div class="sidebar__group">账户与统计</div>
+            
+                <a class="sidebar__item " href="statistics.html">
+                    <span class="sidebar__item-icon">统</span>
+                    <span>统计分析</span>
+                </a>
+                <a class="sidebar__item " href="user-center.html">
+                    <span class="sidebar__item-icon">我</span>
+                    <span>用户中心</span>
+                </a>
+                <a class="sidebar__item " href="user-profile.html">
+                    <span class="sidebar__item-icon">档</span>
+                    <span>用户档案</span>
+                </a>
+                <a class="sidebar__item " href="change-password.html">
+                    <span class="sidebar__item-icon">密</span>
+                    <span>修改密码</span>
+                </a></nav>
+    </aside>
+    <main class="h5-container">
+        <header class="app-header">
+            <button class="app-header__menu" type="button" onclick="document.getElementById('sidebar').classList.add('is-open')">☰</button>
+            <button class="app-header__icon" type="button" onclick="history.length > 1 ? history.back() : location.href='index.html'">‹</button>
+            <span class="app-header__icon" aria-hidden="true">◉</span>
+            <div class="app-header__title">库存监测</div>
+            <span class="app-header__spacer"></span>
+        </header>
+        <div class="h5-page">
+    <div class="search-bar">
+        <label class="search-bar__box"><span>⌕</span><input id="listSearch" placeholder="请输入单据编号"></label>
+        <button class="search-bar__btn" type="button" data-toast="已完成查询">搜索</button>
+    </div>
+    <div class="filter-chips" id="filterChips">
+        <button class="filter-chip filter-chip--active" type="button" data-filter="all">全部 ⌄</button>
+        <button class="filter-chip" type="button" data-filter="货主">货主 ⌄</button><button class="filter-chip" type="button" data-filter="仓库">仓库 ⌄</button><button class="filter-chip" type="button" data-filter="其他">其他 ⇅</button>
+    </div>
+    <div class="list-result" id="listResult">
+        
+            <article class="list-card" data-search="德芙棒支冰淇淋 [object Object] 单据编号,YH202611300007 货位,ceshi-10010101 入库数量,100 件 出库数量,0 件 操作前数量,0 件 最终数量,100 件 查看" data-filter="">
+                <div class="list-card__head">
+                    <div class="list-card__title">德芙棒支冰淇淋</div>
+                    <div class="list-card__tags"><span class="status status--info">PC一键入库</span></div>
+                </div>
+                <div class="list-card__body"><span>单据编号：<strong>YH202611300007</strong></span><span>货位：<strong>ceshi-10010101</strong></span><span>入库数量：<strong>100 件</strong></span><span>出库数量：<strong>0 件</strong></span><span>操作前数量：<strong>0 件</strong></span><span>最终数量：<strong>100 件</strong></span></div>
+                <div class="list-card__actions"><button class="btn btn--sm " type="button" data-toast="查看操作已触发">查看</button></div>
+            </article>
+            <article class="list-card" data-search="伊利甄稀流心冰淇淋 [object Object] 单据编号,YH202611300005 货位,LD-010102 入库数量,1000 件 出库数量,0 件 操作前数量,0 件 最终数量,1000 件 查看" data-filter="">
+                <div class="list-card__head">
+                    <div class="list-card__title">伊利甄稀流心冰淇淋</div>
+                    <div class="list-card__tags"><span class="status status--info">PDA按单扫描入库</span></div>
+                </div>
+                <div class="list-card__body"><span>单据编号：<strong>YH202611300005</strong></span><span>货位：<strong>LD-010102</strong></span><span>入库数量：<strong>1000 件</strong></span><span>出库数量：<strong>0 件</strong></span><span>操作前数量：<strong>0 件</strong></span><span>最终数量：<strong>1000 件</strong></span></div>
+                <div class="list-card__actions"><button class="btn btn--sm " type="button" data-toast="查看操作已触发">查看</button></div>
+            </article>
+        <div class="scan-empty" id="emptyList" hidden><div><div class="scan-empty__art"><i class="scan-empty__lens"></i></div><div class="scan-empty__text">没有符合条件的数据</div></div></div>
+    </div></div>
+    </main>
+    
+    <nav class="bottom-nav">
+        
+            <a class="bottom-nav__item " href="index.html">
+                <span class="bottom-nav__badge">99+</span>
+                <span class="bottom-nav__icon">入</span><span>入库</span>
+            </a>
+            <a class="bottom-nav__item " href="outbound-home.html">
+                <span class="bottom-nav__badge">61</span>
+                <span class="bottom-nav__icon">出</span><span>出库</span>
+            </a>
+            <a class="bottom-nav__item bottom-nav__item--active" href="inventory-home.html">
+                
+                <span class="bottom-nav__icon">库</span><span>库存</span>
+            </a>
+            <a class="bottom-nav__item " href="user-center.html">
+                
+                <span class="bottom-nav__icon">我</span><span>我的</span>
+            </a>
+    </nav>
+    <div class="toast" id="toast"></div>
+    <script>
+        window.showToast = (message) => {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("is-show");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.remove("is-show"), 1800);
+        };
+        document.querySelectorAll("[data-toast]").forEach((button) => {
+            button.addEventListener("click", () => showToast(button.dataset.toast));
+        });
+        document.addEventListener("click", (event) => {
+            const sidebar = document.getElementById("sidebar");
+            if (innerWidth <= 680 && sidebar.classList.contains("is-open") && !sidebar.contains(event.target)) {
+                sidebar.classList.remove("is-open");
+            }
+        });
+        
+    const search = document.getElementById("listSearch");
+    const cards = [...document.querySelectorAll(".list-card")];
+    const empty = document.getElementById("emptyList");
+    const chips = [...document.querySelectorAll(".filter-chip")];
+    let currentFilter = "all";
+    const refresh = () => {
+        const keyword = search.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+            const matchedKeyword = !keyword || card.dataset.search.toLowerCase().includes(keyword);
+            const matchedFilter = currentFilter === "all" || !card.dataset.filter || card.dataset.filter.includes(currentFilter);
+            const show = matchedKeyword && matchedFilter;
+            card.classList.toggle("is-hidden", !show);
+            if (show) visible += 1;
+        });
+        empty.hidden = visible > 0;
+    };
+    search.addEventListener("input", refresh);
+    chips.forEach((chip) => chip.addEventListener("click", () => {
+        chips.forEach((item) => item.classList.remove("filter-chip--active"));
+        chip.classList.add("filter-chip--active");
+        currentFilter = chip.dataset.filter;
+        refresh();
+    }));
+    
+    </script>
+</body>
+</html>

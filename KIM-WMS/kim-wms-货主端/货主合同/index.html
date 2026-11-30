@@ -1,0 +1,2813 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>货主端首页 - WMS</title>
+        <script src="../assets/vendor/vue.global.prod.js"></script>
+        <script src="../assets/vendor/tailwindcss.js"></script>
+        <link
+            rel="stylesheet"
+            href="../assets/vendor/reset.css"
+        />
+        <script src="../assets/vendor/dayjs/dayjs.min.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/advancedFormat.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/customParseFormat.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/localeData.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/quarterOfYear.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/weekOfYear.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/weekYear.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/weekday.js"></script>
+        <script src="../assets/vendor/antd.min.js"></script>
+        <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css" />
+        <style>
+            :root {
+                --tos-primary: #42b7ae;
+                --tos-primary-hover: #339b94;
+                --tos-primary-bg: #e6f7f6;
+                --tos-bg: #fafafa;
+                --tos-card: #fff;
+                --tos-border: #e5e7eb;
+                --tos-border-soft: #f0f1f2;
+                --tos-text: #333;
+                --tos-text-secondary: #666;
+                --tos-text-muted: #999;
+                --tos-success: #52c41a;
+                --tos-warning: #faad14;
+                --tos-error: #f5222d;
+                --tos-radius-card: 12px;
+                --tos-radius-control: 8px;
+                --tos-radius-tag: 4px;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                margin: 0;
+                background: var(--tos-bg);
+                color: var(--tos-text);
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                    "Helvetica Neue", Arial, sans-serif;
+                letter-spacing: 0;
+            }
+
+            button,
+            input,
+            select {
+                font: inherit;
+            }
+
+            #app {
+                min-height: 100vh;
+            }
+
+            .app-header {
+                position: fixed;
+                inset: 0 0 auto 0;
+                z-index: 50;
+                display: flex;
+                height: 64px;
+                align-items: center;
+                gap: 28px;
+                padding: 0 20px;
+                border-bottom: 1px solid var(--tos-border-soft);
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+            }
+
+            .brand {
+                display: flex;
+                width: 220px;
+                flex: 0 0 220px;
+                align-items: center;
+                gap: 10px;
+                border-right: 1px solid var(--tos-border-soft);
+            }
+
+            .brand__mark {
+                display: flex;
+                width: 34px;
+                height: 34px;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px;
+                background: var(--tos-primary-bg);
+                color: var(--tos-primary);
+                font-size: 17px;
+            }
+
+            .brand__name {
+                color: #1f2937;
+                font-size: 17px;
+                font-weight: 700;
+                line-height: 1.15;
+            }
+
+            .brand__sub {
+                display: block;
+                margin-top: 3px;
+                color: var(--tos-text-muted);
+                font-size: 11px;
+                font-weight: 400;
+            }
+
+            .terminal-switch {
+                display: flex;
+                min-width: 160px;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .terminal-switch__icon {
+                display: inline-flex;
+                width: 30px;
+                height: 30px;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid var(--tos-border);
+                border-radius: 8px;
+                color: var(--tos-text-secondary);
+            }
+
+            .terminal-switch__body {
+                min-width: 0;
+            }
+
+            .terminal-switch__title {
+                color: var(--tos-text);
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            .terminal-switch__sub {
+                color: var(--tos-text-muted);
+                font-size: 11px;
+            }
+
+            .header-search {
+                width: min(410px, 32vw);
+            }
+
+            .header-tools {
+                display: flex;
+                flex: 1;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 2px;
+                min-width: 0;
+            }
+
+            .header-tool {
+                display: inline-flex;
+                min-width: 68px;
+                height: 44px;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                gap: 3px;
+                padding: 0 8px;
+                border: 0;
+                background: transparent;
+                color: var(--tos-text-secondary);
+                cursor: pointer;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+
+            .header-tool:hover {
+                background: #fafafa;
+                color: var(--tos-primary);
+            }
+
+            .header-tool i {
+                font-size: 15px;
+            }
+
+            .header-tool__badge {
+                position: relative;
+            }
+
+            .header-tool__badge::after {
+                position: absolute;
+                top: -3px;
+                right: -7px;
+                width: 6px;
+                height: 6px;
+                border: 2px solid #fff;
+                border-radius: 50%;
+                background: var(--tos-error);
+                content: "";
+            }
+
+            .account-button {
+                display: flex;
+                height: 40px;
+                align-items: center;
+                gap: 9px;
+                margin-left: 8px;
+                padding: 0 10px;
+                border: 1px solid var(--tos-border-soft);
+                border-radius: 8px;
+                background: #fff;
+                color: var(--tos-text);
+                cursor: pointer;
+                font-size: 13px;
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .account-button:hover {
+                border-color: #d6dadd;
+                background: #fafafa;
+            }
+
+            .account-avatar {
+                display: inline-flex;
+                width: 26px;
+                height: 26px;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                background: #f2f4f5;
+                color: #777;
+                font-size: 12px;
+            }
+
+            .app-sidebar {
+                position: fixed;
+                top: 64px;
+                bottom: 0;
+                left: 0;
+                z-index: 40;
+                width: 240px;
+                overflow-y: auto;
+                border-right: 1px solid var(--tos-border-soft);
+                background: #fff;
+                padding: 12px 0 24px;
+            }
+
+            .sidebar-group + .sidebar-group {
+                margin-top: 2px;
+            }
+
+            .sidebar-group__button {
+                display: flex;
+                width: 100%;
+                height: 46px;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 0 18px;
+                border: 0;
+                background: transparent;
+                color: #50575e;
+                cursor: pointer;
+                font-size: 14px;
+                font-weight: 600;
+                text-align: left;
+            }
+
+            .sidebar-group__button:hover {
+                background: #fafafa;
+                color: var(--tos-primary);
+            }
+
+            .sidebar-group__button--active {
+                color: var(--tos-primary);
+            }
+
+            .sidebar-group__title {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .sidebar-group__title i {
+                width: 16px;
+                color: #899198;
+                text-align: center;
+            }
+
+            .sidebar-group__arrow {
+                color: #a8afb5;
+                font-size: 10px;
+                transition: transform 0.18s ease;
+            }
+
+            .sidebar-group__arrow--open {
+                transform: rotate(90deg);
+            }
+
+            .sidebar-links {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 4px;
+                padding: 2px 14px 10px 30px;
+            }
+
+            .sidebar-link {
+                display: flex;
+                min-height: 34px;
+                align-items: center;
+                padding: 8px 7px;
+                border-radius: 6px;
+                color: var(--tos-text-secondary);
+                font-size: 12px;
+                line-height: 1.35;
+                text-decoration: none;
+                word-break: break-all;
+            }
+
+            .sidebar-link:hover {
+                background: #fafafa;
+                color: var(--tos-text);
+            }
+
+            .sidebar-link--active {
+                background: var(--tos-primary-bg);
+                color: var(--tos-primary);
+                font-weight: 600;
+            }
+
+            .sidebar-home {
+                display: flex;
+                height: 40px;
+                align-items: center;
+                gap: 10px;
+                margin: 0 12px 8px;
+                padding: 0 14px;
+                border-radius: 8px;
+                color: var(--tos-primary);
+                font-size: 14px;
+                font-weight: 600;
+                text-decoration: none;
+            }
+
+            .sidebar-home--active {
+                background: var(--tos-primary-bg);
+            }
+
+            .app-main {
+                min-height: 100vh;
+                margin-left: 240px;
+                padding-top: 64px;
+            }
+
+            .tos-page {
+                max-width: 1440px;
+                margin: 16px auto;
+                padding: 20px;
+                border: 1px solid var(--tos-border-soft);
+                border-radius: 8px;
+                background: #fff;
+                box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+            }
+
+            .tos-page--full {
+                max-width: none;
+                margin: 8px;
+                padding: 20px;
+            }
+
+            .page-heading {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 16px;
+                margin-bottom: 18px;
+            }
+
+            .page-heading h1 {
+                margin: 0;
+                color: #1f2937;
+                font-size: 20px;
+                font-weight: 600;
+                line-height: 1.4;
+            }
+
+            .page-heading p {
+                margin: 4px 0 0;
+                color: var(--tos-text-muted);
+                font-size: 12px;
+            }
+
+            .page-path {
+                margin-bottom: 5px;
+                color: var(--tos-text-muted);
+                font-size: 12px;
+            }
+
+            .page-heading__account {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--tos-text-secondary);
+                font-size: 13px;
+            }
+
+            .page-heading__account i {
+                color: var(--tos-primary);
+            }
+
+            .section-divider {
+                margin: 18px -20px 0;
+                border-top: 1px solid var(--tos-border-soft);
+            }
+
+            .section-title {
+                margin: 0;
+                color: var(--tos-text);
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .section-subtitle {
+                margin: 3px 0 0;
+                color: var(--tos-text-muted);
+                font-size: 12px;
+            }
+
+            .filter-bar,
+            .section-filter {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .filter-bar {
+                padding-bottom: 16px;
+            }
+
+            .filter-label {
+                flex: 0 0 auto;
+                color: var(--tos-text-secondary);
+                font-size: 13px;
+                font-weight: 500;
+            }
+
+            .required {
+                margin-left: 2px;
+                color: var(--tos-error);
+            }
+
+            .filter-date {
+                width: 310px;
+            }
+
+            .filter-select {
+                width: 170px;
+            }
+
+            .metric-grid {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                border: 1px solid var(--tos-border-soft);
+                border-radius: 8px;
+                overflow: hidden;
+            }
+
+            .metric {
+                display: flex;
+                min-height: 112px;
+                align-items: center;
+                gap: 16px;
+                padding: 18px 22px;
+                border-right: 1px solid var(--tos-border-soft);
+                border-bottom: 1px solid var(--tos-border-soft);
+                background: #fff;
+                cursor: pointer;
+                transition: background-color 0.18s ease;
+            }
+
+            .metric:nth-child(4n) {
+                border-right: 0;
+            }
+
+            .metric:nth-last-child(-n + 4) {
+                border-bottom: 0;
+            }
+
+            .metric:hover {
+                background: #fbfdfd;
+            }
+
+            .metric__icon {
+                display: inline-flex;
+                width: 58px;
+                height: 58px;
+                flex: 0 0 58px;
+                align-items: center;
+                justify-content: center;
+                border-radius: 14px;
+                background: var(--tos-primary-bg);
+                color: var(--tos-primary);
+                font-size: 24px;
+            }
+
+            .metric__label {
+                color: var(--tos-text-secondary);
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .metric__value {
+                margin-top: 3px;
+                color: #1f2937;
+                font-size: 22px;
+                font-weight: 600;
+                line-height: 1.25;
+                word-break: break-all;
+            }
+
+            .section {
+                margin-top: 18px;
+            }
+
+            .module-heading {
+                padding-bottom: 16px;
+                border-bottom: 1px solid var(--tos-border-soft);
+            }
+
+            .module-actions {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .module-filter {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 16px 0;
+            }
+
+            .module-filter__input {
+                width: 220px;
+            }
+
+            .module-filter__select {
+                width: 150px;
+            }
+
+            .report-metrics {
+                margin-top: 16px;
+            }
+
+            .module-empty {
+                padding: 48px 20px;
+                color: var(--tos-text-muted);
+                font-size: 13px;
+                text-align: center;
+            }
+
+            .module-table {
+                min-width: 900px;
+            }
+
+            .row-actions {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 2px;
+                white-space: nowrap;
+            }
+
+            .row-actions .ant-btn {
+                padding-inline: 6px;
+            }
+
+            .modal-form-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px 20px;
+            }
+
+            .modal-form-note {
+                margin-top: 6px;
+                color: var(--tos-text-muted);
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .ant-modal .ant-modal-body {
+                max-height: calc(100vh - 220px);
+                overflow-y: auto;
+            }
+
+            .ant-modal {
+                max-width: calc(100vw - 28px);
+            }
+
+            .section__header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                margin-bottom: 14px;
+            }
+
+            .section-box {
+                padding: 16px 0 0;
+                border-top: 1px solid var(--tos-border-soft);
+            }
+
+            .table-toolbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                margin-bottom: 12px;
+            }
+
+            .table-toolbar__filters {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .compact-input {
+                width: 150px;
+            }
+
+            .compact-date {
+                width: 260px;
+            }
+
+            .compact-select {
+                width: 140px;
+            }
+
+            .table-shell {
+                overflow-x: auto;
+                border: 1px solid var(--tos-border-soft);
+                border-radius: 8px;
+            }
+
+            .data-table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+            }
+
+            .data-table th {
+                height: 42px;
+                padding: 9px 12px;
+                border-bottom: 1px solid var(--tos-border-soft);
+                background: #fafafa;
+                color: var(--tos-text-secondary);
+                font-size: 12px;
+                font-weight: 500;
+                text-align: left;
+                white-space: nowrap;
+            }
+
+            .data-table td {
+                height: 45px;
+                padding: 9px 12px;
+                border-bottom: 1px solid #f5f5f5;
+                color: var(--tos-text);
+                font-size: 12px;
+                line-height: 1.45;
+                vertical-align: middle;
+            }
+
+            .data-table tbody tr:last-child td {
+                border-bottom: 0;
+            }
+
+            .data-table tbody tr:hover td {
+                background: #fafafa;
+            }
+
+            .data-table .is-number {
+                text-align: right;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .data-table .is-nowrap {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .empty-state {
+                padding: 34px 16px;
+                border-bottom: 1px solid var(--tos-border-soft);
+                color: var(--tos-text-muted);
+                font-size: 13px;
+                text-align: center;
+            }
+
+            .pagination-bar {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 8px;
+                padding-top: 12px;
+            }
+
+            .data-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 18px;
+                margin-top: 18px;
+            }
+
+            .data-panel {
+                min-width: 0;
+                padding-top: 16px;
+                border-top: 1px solid var(--tos-border-soft);
+            }
+
+            .data-panel__header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 12px;
+            }
+
+            .inventory-table {
+                min-width: 760px;
+            }
+
+            .record-table {
+                min-width: 840px;
+            }
+
+            .status-slot {
+                display: inline-flex;
+                height: 22px;
+                align-items: center;
+                padding: 0 8px;
+                border-radius: 4px;
+                font-size: 12px;
+                line-height: 20px;
+                white-space: nowrap;
+            }
+
+            .status-slot--normal {
+                background: #f0faf0;
+                color: var(--tos-success);
+            }
+
+            .status-slot--pending {
+                background: #fff7e6;
+                color: var(--tos-warning);
+            }
+
+            .status-slot--danger {
+                background: #fff1f0;
+                color: var(--tos-error);
+            }
+
+            .mobile-menu {
+                display: none;
+                width: 36px;
+                height: 36px;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid var(--tos-border);
+                border-radius: 8px;
+                background: #fff;
+                color: var(--tos-text);
+                cursor: pointer;
+            }
+
+            .sidebar-backdrop {
+                display: none;
+            }
+
+            .ant-btn-primary {
+                border-color: var(--tos-primary) !important;
+                background: var(--tos-primary) !important;
+                box-shadow: none !important;
+            }
+
+            .ant-btn-primary:hover,
+            .ant-btn-primary:focus {
+                border-color: var(--tos-primary-hover) !important;
+                background: var(--tos-primary-hover) !important;
+            }
+
+            .ant-btn,
+            .ant-input,
+            .ant-input-affix-wrapper,
+            .ant-input-number,
+            .ant-select-selector,
+            .ant-picker {
+                border-radius: var(--tos-radius-control) !important;
+            }
+
+            .ant-input:focus,
+            .ant-input-focused,
+            .ant-input-affix-wrapper-focused,
+            .ant-select-focused .ant-select-selector,
+            .ant-picker-focused {
+                border-color: var(--tos-primary) !important;
+                box-shadow: 0 0 0 2px rgba(66, 183, 174, 0.16) !important;
+            }
+
+            .ant-select-item-option-selected {
+                background: var(--tos-primary-bg) !important;
+                color: var(--tos-primary) !important;
+            }
+
+            .ant-pagination-item-active {
+                border-color: var(--tos-primary) !important;
+            }
+
+            .ant-pagination-item-active a {
+                color: var(--tos-primary) !important;
+            }
+
+            .ant-message-notice-content {
+                border-radius: 8px !important;
+            }
+
+            @media (max-width: 1480px) {
+                .header-tool--optional {
+                    display: none;
+                }
+
+                .header-search {
+                    width: min(360px, 29vw);
+                }
+            }
+
+            @media (max-width: 1280px) {
+                .metric-grid {
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                }
+
+                .metric {
+                    gap: 10px;
+                    padding: 16px;
+                }
+
+                .metric__icon {
+                    width: 48px;
+                    height: 48px;
+                    flex-basis: 48px;
+                    font-size: 20px;
+                }
+            }
+
+            @media (max-width: 1080px) {
+                .app-header {
+                    gap: 16px;
+                }
+
+                .brand {
+                    width: 170px;
+                    flex-basis: 170px;
+                }
+
+                .terminal-switch {
+                    min-width: 140px;
+                }
+
+                .header-search {
+                    display: none;
+                }
+
+                .data-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .metric-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                .metric:nth-child(2n) {
+                    border-right: 0;
+                }
+
+                .metric:nth-child(n + 7) {
+                    border-bottom: 0;
+                }
+            }
+
+            @media (max-width: 900px) {
+                .app-header {
+                    height: 58px;
+                    padding: 0 14px;
+                }
+
+                .mobile-menu {
+                    display: inline-flex;
+                }
+
+                .brand {
+                    width: auto;
+                    flex: 1;
+                    border-right: 0;
+                }
+
+                .brand__name {
+                    font-size: 16px;
+                }
+
+                .terminal-switch,
+                .header-tool--optional,
+                .account-button > span {
+                    display: none;
+                }
+
+                .header-tools {
+                    flex: 0 0 auto;
+                }
+
+                .header-tool {
+                    min-width: 38px;
+                }
+
+                .header-tool span {
+                    display: none;
+                }
+
+                .account-button {
+                    margin-left: 2px;
+                    padding: 0 6px;
+                    border: 0;
+                }
+
+                .app-sidebar {
+                    top: 58px;
+                    z-index: 60;
+                    width: 236px;
+                    transform: translateX(-100%);
+                    transition: transform 0.2s ease;
+                }
+
+                .app-sidebar--open {
+                    transform: translateX(0);
+                }
+
+                .sidebar-backdrop {
+                    position: fixed;
+                    inset: 58px 0 0;
+                    z-index: 55;
+                    background: rgba(15, 23, 42, 0.24);
+                }
+
+                .sidebar-backdrop--open {
+                    display: block;
+                }
+
+                .sidebar-links {
+                    grid-template-columns: 1fr;
+                    padding-left: 30px;
+                }
+
+                .app-main {
+                    margin-left: 0;
+                    padding-top: 58px;
+                }
+
+                .tos-page--full {
+                    margin: 8px;
+                    padding: 16px;
+                }
+            }
+
+            @media (max-width: 640px) {
+                .brand__mark {
+                    width: 30px;
+                    height: 30px;
+                }
+
+                .brand__sub {
+                    display: none;
+                }
+
+                .header-tool:nth-child(2),
+                .header-tool:nth-child(3),
+                .header-tool:nth-child(4) {
+                    display: none;
+                }
+
+                .page-heading {
+                    display: block;
+                }
+
+                .page-heading__account {
+                    margin-top: 10px;
+                }
+
+                .filter-bar,
+                .section-filter,
+                .module-filter,
+                .table-toolbar,
+                .table-toolbar__filters {
+                    align-items: stretch;
+                    flex-direction: column;
+                }
+
+                .filter-label {
+                    align-self: flex-start;
+                }
+
+                .filter-date,
+                .filter-select,
+                .module-filter__input,
+                .module-filter__select,
+                .compact-input,
+                .compact-date,
+                .compact-select {
+                    width: 100%;
+                }
+
+                .filter-bar .ant-btn,
+                .section-filter .ant-btn,
+                .module-filter .ant-btn,
+                .table-toolbar .ant-btn {
+                    align-self: flex-start;
+                }
+
+                .module-actions {
+                    align-items: flex-start;
+                    flex-wrap: wrap;
+                }
+
+                .modal-form-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .metric-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .metric,
+                .metric:nth-child(2n),
+                .metric:nth-child(4n) {
+                    border-right: 0;
+                    border-bottom: 1px solid var(--tos-border-soft);
+                }
+
+                .metric:last-child {
+                    border-bottom: 0;
+                }
+
+                .metric__value {
+                    font-size: 20px;
+                }
+
+                .data-grid {
+                    gap: 14px;
+                }
+
+                .pagination-bar {
+                    justify-content: flex-start;
+                    overflow-x: auto;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="app">
+            <header class="app-header">
+                <button class="mobile-menu" type="button" aria-label="打开导航" @click="sidebarOpen = !sidebarOpen">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="brand">
+                    <div class="brand__mark"><i class="fa-solid fa-cubes-stacked"></i></div>
+                    <div class="brand__name">
+                        全供应链系统
+                        <span class="brand__sub">仓配一体化管理平台</span>
+                    </div>
+                </div>
+
+                <div class="terminal-switch">
+                    <span class="terminal-switch__icon"><i class="fa-solid fa-warehouse"></i></span>
+                    <div class="terminal-switch__body">
+                        <div class="terminal-switch__title">WMS货主端</div>
+                        <div class="terminal-switch__sub">包头测试货主 · 000000</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down" style="color: #a0a7ad; font-size: 10px"></i>
+                </div>
+
+                <a-input
+                    v-model:value="globalKeyword"
+                    class="header-search"
+                    size="large"
+                    placeholder="请输入运单号或功能名称"
+                    allow-clear
+                    @press-enter="handleGlobalSearch"
+                >
+                    <template #prefix><i class="fa-solid fa-magnifying-glass" style="color: #a0a7ad"></i></template>
+                </a-input>
+
+                <div class="header-tools">
+                    <button class="header-tool" type="button" @click="notify('更多工具')">
+                        <i class="fa-solid fa-grip"></i>
+                        <span>更多工具</span>
+                    </button>
+                    <button class="header-tool header-tool--optional" type="button" @click="notify('您说我改')">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <span>您说我改</span>
+                    </button>
+                    <button class="header-tool header-tool--optional" type="button" @click="notify('IT支持')">
+                        <i class="fa-regular fa-circle-question"></i>
+                        <span>IT支持</span>
+                    </button>
+                    <button class="header-tool header-tool--optional" type="button" @click="notify('优惠寄')">
+                        <i class="fa-solid fa-tags"></i>
+                        <span>优惠寄</span>
+                    </button>
+                    <button class="header-tool" type="button" @click="notify('活动中心')">
+                        <i class="fa-regular fa-circle-info"></i>
+                        <span>活动中心</span>
+                    </button>
+                    <button class="header-tool" type="button" @click="notify('帮助中心')">
+                        <i class="fa-regular fa-circle-question"></i>
+                        <span>帮助中心</span>
+                    </button>
+                    <button class="header-tool" type="button" @click="notify('消息中心')">
+                        <i class="fa-regular fa-bell header-tool__badge"></i>
+                        <span>消息中心</span>
+                    </button>
+                    <button class="account-button" type="button" @click="notify('账户设置')">
+                        <span class="account-avatar"><i class="fa-solid fa-user"></i></span>
+                        <span>包头测试货主</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 9px; color: #999"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div
+                class="sidebar-backdrop"
+                :class="{ 'sidebar-backdrop--open': sidebarOpen }"
+                @click="sidebarOpen = false"
+            ></div>
+
+            <aside class="app-sidebar" :class="{ 'app-sidebar--open': sidebarOpen }">
+                <a
+                    class="sidebar-home"
+                    :class="{ 'sidebar-home--active': activePage === 'home' }"
+                    href="#home"
+                    @click.prevent="navigateTo('home')"
+                >
+                    <i class="fa-solid fa-house"></i>
+                    首页
+                </a>
+
+                <div class="sidebar-group" v-for="group in navGroups" :key="group.key">
+                    <button
+                        class="sidebar-group__button"
+                        :class="{ 'sidebar-group__button--active': group.items.some((item) => item.page === activePage) }"
+                        type="button"
+                        @click="handleGroupClick(group)"
+                    >
+                        <span class="sidebar-group__title">
+                            <i :class="group.icon"></i>
+                            {{ group.title }}
+                        </span>
+                        <i
+                            class="fa-solid fa-chevron-right sidebar-group__arrow"
+                            :class="{ 'sidebar-group__arrow--open': openGroups[group.key] }"
+                        ></i>
+                    </button>
+                    <div v-show="openGroups[group.key]" class="sidebar-links">
+                        <a
+                            v-for="item in group.items"
+                            :key="item.page"
+                            class="sidebar-link"
+                            :class="{ 'sidebar-link--active': activePage === item.page }"
+                            :href="`#${item.page}`"
+                            @click.prevent="navigateTo(item.page)"
+                        >
+                            {{ item.label }}
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="app-main">
+                <div v-if="activePage === 'home'" class="tos-page tos-page--full" id="overview">
+                    <div class="page-heading">
+                        <div>
+                            <h1>货主首页</h1>
+                            <p>查看预约、库存、账单及出入库业务数据。</p>
+                        </div>
+                        <div class="page-heading__account">
+                            <i class="fa-regular fa-building"></i>
+                            当前货主：包头测试货主
+                        </div>
+                    </div>
+
+                    <div class="filter-bar">
+                        <span class="filter-label">范围值</span>
+                        <a-range-picker
+                            v-model:value="overviewFilters.range"
+                            class="filter-date"
+                            :placeholder="['开始日期', '结束日期']"
+                        ></a-range-picker>
+                        <span class="filter-label">仓库名称<span class="required">*</span></span>
+                        <a-select
+                            v-model:value="overviewFilters.warehouse"
+                            class="filter-select"
+                            placeholder="请选择"
+                            allow-clear
+                        >
+                            <a-select-option value="auckland">澳洲仓库</a-select-option>
+                            <a-select-option value="hebei">河北仓库</a-select-option>
+                            <a-select-option value="beijing">北京仓</a-select-option>
+                            <a-select-option value="beijing-cloud">北京云仓</a-select-option>
+                        </a-select>
+                        <a-button type="primary" :loading="searching" @click="handleOverviewSearch">
+                            <i class="fa-solid fa-magnifying-glass" style="margin-right: 6px"></i>
+                            查询
+                        </a-button>
+                    </div>
+
+                    <div class="metric-grid">
+                        <div
+                            v-for="metric in metrics"
+                            :key="metric.label"
+                            class="metric"
+                            @click="openMetric(metric)"
+                        >
+                            <div class="metric__icon"><i :class="metric.icon"></i></div>
+                            <div>
+                                <div class="metric__label">{{ metric.label }}</div>
+                                <div class="metric__value">{{ metric.value }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <section class="section" id="bills">
+                        <div class="section__header">
+                            <div>
+                                <h2 class="section-title">账单列表</h2>
+                                <p class="section-subtitle">按账单时间和仓库筛选待结算账单。</p>
+                            </div>
+                            <a-button type="link" @click="refreshBills">
+                                <i class="fa-solid fa-rotate-right" style="margin-right: 5px"></i>
+                                刷新
+                            </a-button>
+                        </div>
+
+                        <div class="section-box">
+                            <div class="section-filter" style="margin-bottom: 12px">
+                                <span class="filter-label">账单时间</span>
+                                <a-range-picker
+                                    v-model:value="billFilters.range"
+                                    class="compact-date"
+                                    :placeholder="['开始日期', '结束日期']"
+                                ></a-range-picker>
+                                <span class="filter-label">仓库</span>
+                                <a-select
+                                    v-model:value="billFilters.warehouse"
+                                    class="filter-select"
+                                    placeholder="请选择"
+                                    allow-clear
+                                >
+                                    <a-select-option value="auckland">澳洲仓库</a-select-option>
+                                    <a-select-option value="hebei">河北仓库</a-select-option>
+                                    <a-select-option value="beijing">北京仓</a-select-option>
+                                    <a-select-option value="beijing-cloud">北京云仓</a-select-option>
+                                </a-select>
+                                <a-button type="primary" @click="handleBillSearch">查询</a-button>
+                            </div>
+
+                            <div class="table-shell">
+                                <table class="data-table" style="min-width: 920px">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 18%">账单号</th>
+                                            <th style="width: 13%">仓库</th>
+                                            <th style="width: 12%">货主</th>
+                                            <th style="width: 16%">来源单号</th>
+                                            <th style="width: 13%">账单类型</th>
+                                            <th style="width: 12%">结算状态</th>
+                                            <th style="width: 14%; text-align: right">合计应收费</th>
+                                            <th style="width: 17%">账单时间</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                                <div class="empty-state">
+                                    <i class="fa-regular fa-folder-open" style="margin-right: 7px"></i>
+                                    {{ billEmptyText }}
+                                </div>
+                            </div>
+                            <div class="pagination-bar">
+                                <a-pagination
+                                    v-model:current="billPage"
+                                    :page-size="10"
+                                    :total="0"
+                                    size="small"
+                                    disabled
+                                ></a-pagination>
+                                <span style="color: #999; font-size: 12px">共 0 条</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="data-grid">
+                        <section class="data-panel" id="inventory">
+                            <div class="data-panel__header">
+                                <div>
+                                    <h2 class="section-title">库存查询</h2>
+                                    <p class="section-subtitle">共 {{ filteredInventory.length }} 条库存记录</p>
+                                </div>
+                            </div>
+
+                            <div class="table-toolbar">
+                                <div class="table-toolbar__filters">
+                                    <a-select
+                                        v-model:value="inventoryFilters.warehouse"
+                                        class="compact-select"
+                                        placeholder="仓库"
+                                        allow-clear
+                                    >
+                                        <a-select-option value="澳洲仓库">澳洲仓库</a-select-option>
+                                        <a-select-option value="河北仓库">河北仓库</a-select-option>
+                                        <a-select-option value="北京仓">北京仓</a-select-option>
+                                        <a-select-option value="北京云仓">北京云仓</a-select-option>
+                                    </a-select>
+                                    <a-input
+                                        v-model:value="inventoryFilters.productCode"
+                                        class="compact-input"
+                                        placeholder="商品编号"
+                                        allow-clear
+                                    ></a-input>
+                                    <a-input
+                                        v-model:value="inventoryFilters.productName"
+                                        class="compact-input"
+                                        placeholder="商品名称"
+                                        allow-clear
+                                    ></a-input>
+                                    <a-range-picker
+                                        v-model:value="inventoryFilters.range"
+                                        class="compact-date"
+                                        :placeholder="['开始日期', '结束日期']"
+                                    ></a-range-picker>
+                                    <a-button type="primary" @click="handleInventorySearch">查询</a-button>
+                                </div>
+                            </div>
+
+                            <div class="table-shell">
+                                <table class="data-table inventory-table">
+                                    <colgroup>
+                                        <col style="width: 48px" />
+                                        <col style="width: 120px" />
+                                        <col style="width: 115px" />
+                                        <col style="width: 125px" />
+                                        <col style="width: 110px" />
+                                        <col style="width: 100px" />
+                                        <col style="width: 80px" />
+                                        <col style="width: 80px" />
+                                        <col style="width: 100px" />
+                                        <col style="width: 150px" />
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>仓库名称</th>
+                                            <th>仓库编号</th>
+                                            <th>商品名称</th>
+                                            <th>商品编号</th>
+                                            <th>规格型号</th>
+                                            <th class="is-number">当前库存</th>
+                                            <th>单位</th>
+                                            <th>库存状态</th>
+                                            <th>更新时间</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="(row, index) in pagedInventory" :key="`${row.productCode}-${row.warehouseCode}-${index}`">
+                                            <td>{{ inventoryStart + index + 1 }}</td>
+                                            <td class="is-nowrap">{{ row.warehouseName }}</td>
+                                            <td>{{ row.warehouseCode }}</td>
+                                            <td class="is-nowrap">{{ row.productName }}</td>
+                                            <td>{{ row.productCode }}</td>
+                                            <td class="is-nowrap">{{ row.spec }}</td>
+                                            <td class="is-number">{{ row.currentStock }}</td>
+                                            <td>{{ row.unit }}</td>
+                                            <td>
+                                                <span
+                                                    class="status-slot"
+                                                    :class="row.status === '正常' ? 'status-slot--normal' : 'status-slot--pending'"
+                                                >
+                                                    {{ row.status }}
+                                                </span>
+                                            </td>
+                                            <td style="white-space: nowrap">{{ row.updatedAt }}</td>
+                                        </tr>
+                                        <tr v-if="filteredInventory.length === 0">
+                                            <td colspan="10" class="empty-state">暂无符合条件的库存数据</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="pagination-bar">
+                                <a-pagination
+                                    v-model:current="inventoryPage"
+                                    :page-size="5"
+                                    :total="filteredInventory.length"
+                                    size="small"
+                                    show-less-items
+                                ></a-pagination>
+                                <span style="color: #999; font-size: 12px">共 {{ filteredInventory.length }} 条</span>
+                            </div>
+                        </section>
+
+                        <section class="data-panel" id="record">
+                            <div class="data-panel__header">
+                                <div>
+                                    <h2 class="section-title">出入库记录</h2>
+                                    <p class="section-subtitle">共 {{ filteredRecords.length }} 条业务记录</p>
+                                </div>
+                            </div>
+
+                            <div class="table-toolbar">
+                                <div class="table-toolbar__filters">
+                                    <a-select
+                                        v-model:value="recordFilters.warehouse"
+                                        class="compact-select"
+                                        placeholder="仓库"
+                                        allow-clear
+                                    >
+                                        <a-select-option value="澳洲仓库">澳洲仓库</a-select-option>
+                                        <a-select-option value="河北仓库">河北仓库</a-select-option>
+                                        <a-select-option value="北京仓">北京仓</a-select-option>
+                                        <a-select-option value="北京云仓">北京云仓</a-select-option>
+                                    </a-select>
+                                    <a-range-picker
+                                        v-model:value="recordFilters.range"
+                                        class="compact-date"
+                                        :placeholder="['开始日期', '结束日期']"
+                                    ></a-range-picker>
+                                    <a-button type="primary" @click="handleRecordSearch">查询</a-button>
+                                </div>
+                            </div>
+
+                            <div class="table-shell">
+                                <table class="data-table record-table">
+                                    <colgroup>
+                                        <col style="width: 48px" />
+                                        <col style="width: 145px" />
+                                        <col style="width: 76px" />
+                                        <col style="width: 210px" />
+                                        <col style="width: 150px" />
+                                        <col style="width: 70px" />
+                                        <col style="width: 60px" />
+                                        <col style="width: 105px" />
+                                        <col style="width: 110px" />
+                                        <col style="width: 160px" />
+                                        <col style="width: 80px" />
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>单据编号</th>
+                                            <th>操作类型</th>
+                                            <th>商品名称</th>
+                                            <th>商品编号</th>
+                                            <th class="is-number">数量</th>
+                                            <th>单位</th>
+                                            <th>仓库名称</th>
+                                            <th>操作人</th>
+                                            <th>操作时间</th>
+                                            <th>备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="(row, index) in pagedRecords" :key="`${row.code}-${row.productCode}-${index}`">
+                                            <td>{{ recordStart + index }}</td>
+                                            <td style="white-space: nowrap">{{ row.code }}</td>
+                                            <td>{{ row.action }}</td>
+                                            <td class="is-nowrap" :title="row.productName">{{ row.productName }}</td>
+                                            <td class="is-nowrap">{{ row.productCode }}</td>
+                                            <td class="is-number">{{ row.quantity }}</td>
+                                            <td>{{ row.unit }}</td>
+                                            <td>{{ row.warehouseName }}</td>
+                                            <td>{{ row.operator }}</td>
+                                            <td style="white-space: nowrap">{{ row.operatedAt }}</td>
+                                            <td>{{ row.remark }}</td>
+                                        </tr>
+                                        <tr v-if="filteredRecords.length === 0">
+                                            <td colspan="11" class="empty-state">暂无符合条件的出入库记录</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="pagination-bar">
+                                <a-pagination
+                                    v-model:current="recordPage"
+                                    :page-size="5"
+                                    :total="filteredRecords.length"
+                                    size="small"
+                                    show-less-items
+                                ></a-pagination>
+                                <span style="color: #999; font-size: 12px">共 {{ filteredRecords.length }} 条</span>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <div v-else class="tos-page tos-page--full">
+                    <div class="page-heading module-heading">
+                        <div>
+                            <div class="page-path">首页 / {{ currentPage.group }} / {{ currentPage.title }}</div>
+                            <h1>{{ currentPage.title }}</h1>
+                            <p>{{ currentPage.description }}</p>
+                        </div>
+                        <div class="module-actions">
+                            <a-button
+                                v-if="currentPage.primaryAction.includes('导出')"
+                                @click="refreshModulePage"
+                            >
+                                <i class="fa-solid fa-rotate-right" style="margin-right: 6px"></i>
+                                刷新
+                            </a-button>
+                            <a-button v-else @click="notify(`正在导出${currentPage.title}数据`)">
+                                <i class="fa-solid fa-download" style="margin-right: 6px"></i>
+                                导出
+                            </a-button>
+                            <a-button type="primary" @click="handlePrimaryAction">
+                                {{ currentPage.primaryAction }}
+                            </a-button>
+                        </div>
+                    </div>
+
+                    <div v-if="currentPage.metrics?.length" class="metric-grid report-metrics">
+                        <div v-for="(metric, index) in currentPage.metrics" :key="metric.label" class="metric">
+                            <div class="metric__icon">
+                                <i :class="index % 2 === 0 ? 'fa-solid fa-chart-line' : 'fa-solid fa-cubes-stacked'"></i>
+                            </div>
+                            <div>
+                                <div class="metric__label">{{ metric.label }}</div>
+                                <div class="metric__value">{{ metric.value }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="module-filter">
+                        <a-input
+                            v-model:value="moduleFilters.keyword"
+                            class="module-filter__input"
+                            :placeholder="`搜索${currentPage.searchHint || '单号或名称'}`"
+                            allow-clear
+                        ></a-input>
+                        <a-select
+                            v-model:value="moduleFilters.warehouse"
+                            class="module-filter__select"
+                            placeholder="全部仓库"
+                            allow-clear
+                        >
+                            <a-select-option value="澳洲仓库">澳洲仓库</a-select-option>
+                            <a-select-option value="河北仓库">河北仓库</a-select-option>
+                            <a-select-option value="北京仓">北京仓</a-select-option>
+                            <a-select-option value="北京云仓">北京云仓</a-select-option>
+                        </a-select>
+                        <a-select
+                            v-model:value="moduleFilters.status"
+                            class="module-filter__select"
+                            placeholder="全部状态"
+                            allow-clear
+                        >
+                            <a-select-option value="正常">正常</a-select-option>
+                            <a-select-option value="已完成">已完成</a-select-option>
+                            <a-select-option value="处理中">处理中</a-select-option>
+                            <a-select-option value="待确认">待确认</a-select-option>
+                            <a-select-option value="已停用">已停用</a-select-option>
+                        </a-select>
+                        <a-range-picker
+                            v-model:value="moduleFilters.range"
+                            class="compact-date"
+                            :placeholder="['开始日期', '结束日期']"
+                        ></a-range-picker>
+                        <a-button type="primary" @click="handleModuleSearch">
+                            <i class="fa-solid fa-magnifying-glass" style="margin-right: 6px"></i>
+                            查询
+                        </a-button>
+                        <a-button @click="resetModuleFilters">重置</a-button>
+                    </div>
+
+                    <section class="section" style="margin-top: 0">
+                        <div class="section__header">
+                            <div>
+                                <h2 class="section-title">{{ currentPage.listTitle || `${currentPage.title}列表` }}</h2>
+                                <p class="section-subtitle">共 {{ filteredModuleRows.length }} 条数据</p>
+                            </div>
+                            <a-button type="link" @click="refreshModulePage">
+                                <i class="fa-solid fa-rotate-right" style="margin-right: 5px"></i>
+                                刷新
+                            </a-button>
+                        </div>
+
+                        <div class="table-shell">
+                            <table
+                                class="data-table module-table"
+                                :style="{ minWidth: `${currentPage.minWidth || 900}px` }"
+                            >
+                                <colgroup>
+                                    <col
+                                        v-for="column in currentPage.columns"
+                                        :key="column.key"
+                                        :style="{ width: `${column.width || 120}px` }"
+                                    />
+                                    <col style="width: 150px" />
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th
+                                            v-for="column in currentPage.columns"
+                                            :key="column.key"
+                                            :style="{ textAlign: column.align || 'left' }"
+                                        >
+                                            {{ column.label }}
+                                        </th>
+                                        <th style="text-align: right">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        v-for="(row, index) in pagedModuleRows"
+                                        :key="`${activePage}-${index}-${row.id || row[primaryColumnKey]}`"
+                                    >
+                                        <td
+                                            v-for="column in currentPage.columns"
+                                            :key="column.key"
+                                            :class="{
+                                                'is-number': column.align === 'right',
+                                                'is-nowrap': column.nowrap,
+                                            }"
+                                            :style="{ textAlign: column.align || 'left' }"
+                                            :title="String(row[column.key] ?? '')"
+                                        >
+                                            <span
+                                                v-if="column.key === 'status'"
+                                                class="status-slot"
+                                                :class="statusClass(row[column.key])"
+                                            >
+                                                {{ row[column.key] }}
+                                            </span>
+                                            <template v-else>{{ row[column.key] }}</template>
+                                        </td>
+                                        <td style="text-align: right">
+                                            <div class="row-actions">
+                                                <a-button type="link" size="small" @click="openViewModal(row)">
+                                                    查看
+                                                </a-button>
+                                                <a-button
+                                                    v-if="supportsRecordEdit"
+                                                    type="link"
+                                                    size="small"
+                                                    @click="openEditModal(row)"
+                                                >
+                                                    编辑
+                                                </a-button>
+                                                <a-popconfirm
+                                                    v-if="supportsRecordDelete"
+                                                    title="确认删除这条数据？"
+                                                    ok-text="删除"
+                                                    cancel-text="取消"
+                                                    @confirm="removeModuleRow(row)"
+                                                >
+                                                    <a-button type="link" danger size="small">删除</a-button>
+                                                </a-popconfirm>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr v-if="filteredModuleRows.length === 0">
+                                        <td :colspan="currentPage.columns.length + 1" class="module-empty">
+                                            <i class="fa-regular fa-folder-open" style="margin-right: 7px"></i>
+                                            暂无符合条件的数据
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="pagination-bar">
+                            <a-pagination
+                                v-model:current="modulePage"
+                                :page-size="5"
+                                :total="filteredModuleRows.length"
+                                size="small"
+                                show-less-items
+                            ></a-pagination>
+                            <span style="color: #999; font-size: 12px">共 {{ filteredModuleRows.length }} 条</span>
+                        </div>
+                    </section>
+                </div>
+            </main>
+
+            <a-modal
+                v-model:open="recordModal.open"
+                :title="recordModal.title"
+                :width="720"
+                :mask-closable="false"
+                :destroy-on-close="true"
+                @cancel="closeRecordModal"
+            >
+                <a-form layout="vertical">
+                    <div class="modal-form-grid">
+                        <a-form-item
+                            v-for="field in recordModal.fields"
+                            :key="field.key"
+                            :label="field.label"
+                            :required="recordModal.mode !== 'view' && field.required"
+                        >
+                            <a-select
+                                v-if="field.key === 'status'"
+                                v-model:value="recordModal.form[field.key]"
+                                :disabled="recordModal.mode === 'view'"
+                                placeholder="请选择状态"
+                            >
+                                <a-select-option value="正常">正常</a-select-option>
+                                <a-select-option value="已完成">已完成</a-select-option>
+                                <a-select-option value="处理中">处理中</a-select-option>
+                                <a-select-option value="待确认">待确认</a-select-option>
+                                <a-select-option value="已停用">已停用</a-select-option>
+                            </a-select>
+                            <a-select
+                                v-else-if="field.key === 'warehouse' || field.key === 'warehouseName'"
+                                v-model:value="recordModal.form[field.key]"
+                                :disabled="recordModal.mode === 'view'"
+                                placeholder="请选择仓库"
+                            >
+                                <a-select-option value="澳洲仓库">澳洲仓库</a-select-option>
+                                <a-select-option value="河北仓库">河北仓库</a-select-option>
+                                <a-select-option value="北京仓">北京仓</a-select-option>
+                                <a-select-option value="北京云仓">北京云仓</a-select-option>
+                            </a-select>
+                            <a-input
+                                v-else
+                                v-model:value="recordModal.form[field.key]"
+                                :disabled="recordModal.mode === 'view'"
+                                :placeholder="`请输入${field.label}`"
+                            ></a-input>
+                        </a-form-item>
+                    </div>
+                    <a-form-item label="备注">
+                        <a-textarea
+                            v-model:value="recordModal.form.remark"
+                            :rows="3"
+                            :disabled="recordModal.mode === 'view'"
+                            placeholder="请输入业务备注"
+                        ></a-textarea>
+                    </a-form-item>
+                    <div class="modal-form-note">
+                        {{ recordModal.mode === "view" ? "当前为只读查看模式。" : "保存后当前页面的原型数据会同步更新。" }}
+                    </div>
+                </a-form>
+                <template #footer>
+                    <a-button @click="closeRecordModal">{{ recordModal.mode === "view" ? "关闭" : "取消" }}</a-button>
+                    <a-button v-if="recordModal.mode !== 'view'" type="primary" @click="saveRecordModal">
+                        保存
+                    </a-button>
+                </template>
+            </a-modal>
+        </div>
+
+        <script>
+            window.__WMS_PAGE_ID__ = "owner-contract";
+
+            const { createApp, computed, onBeforeUnmount, onMounted, reactive, ref, watch } = Vue;
+
+            createApp({
+                setup() {
+                    const globalKeyword = ref("");
+                    const sidebarOpen = ref(false);
+                    const searching = ref(false);
+                    const billEmptyText = ref("暂无数据");
+
+                    const navGroups = [
+                        {
+                            key: "appointment",
+                            title: "预约管理",
+                            icon: "fa-regular fa-calendar-check",
+                            items: [
+                                { label: "预约入库", page: "appointment-in" },
+                                { label: "预约出库", page: "appointment-out" },
+                                { label: "预约退货(回仓)", page: "return-in" },
+                                { label: "预约退货(出仓)", page: "return-out" },
+                            ],
+                        },
+                        {
+                            key: "query",
+                            title: "出入库查询",
+                            icon: "fa-solid fa-arrow-right-arrow-left",
+                            items: [
+                                { label: "入库查询", page: "inbound-query" },
+                                { label: "出库查询", page: "outbound-query" },
+                            ],
+                        },
+                        {
+                            key: "inventory",
+                            title: "库存管理",
+                            icon: "fa-solid fa-boxes-stacked",
+                            items: [
+                                { label: "库存记录", page: "inventory-records" },
+                                { label: "盘点盈亏单", page: "stock-check" },
+                            ],
+                        },
+                        {
+                            key: "finance",
+                            title: "财务对账",
+                            icon: "fa-solid fa-file-invoice-dollar",
+                            items: [
+                                { label: "账单查询", page: "bill-query" },
+                                { label: "对账单查询", page: "reconciliation" },
+                            ],
+                        },
+                        {
+                            key: "report",
+                            title: "报表分析",
+                            icon: "fa-solid fa-chart-column",
+                            items: [
+                                { label: "进销存报表", page: "inventory-report" },
+                                { label: "商品库存周转率", page: "product-turnover" },
+                                { label: "品类库存周转率", page: "category-turnover" },
+                                { label: "商品出库排名", page: "outbound-rank" },
+                                { label: "商品出库同比", page: "outbound-yoy" },
+                                { label: "商品出库环比", page: "outbound-mom" },
+                            ],
+                        },
+                        {
+                            key: "base",
+                            title: "基础数据",
+                            icon: "fa-solid fa-database",
+                            items: [
+                                { label: "商品信息", page: "product-info" },
+                                { label: "收货客户信息", page: "customer-info" },
+                                { label: "货主合同", page: "owner-contract" },
+                                { label: "API申请列表", page: "api-applications" },
+                                { label: "我的密钥", page: "api-keys" },
+                            ],
+                        },
+                    ];
+
+                    const openGroups = reactive({
+                        appointment: true,
+                        query: true,
+                        inventory: true,
+                        finance: true,
+                        report: true,
+                        base: true,
+                    });
+
+                    const metrics = [
+                        { label: "预约入库单数", value: "428", icon: "fa-solid fa-file-import", page: "appointment-in" },
+                        { label: "预约入库金额", value: "454244.00", icon: "fa-solid fa-coins", page: "bill-query" },
+                        { label: "预约出库单数", value: "654", icon: "fa-solid fa-file-export", page: "appointment-out" },
+                        { label: "预约出库金额", value: "150525.89", icon: "fa-solid fa-wallet", page: "bill-query" },
+                        { label: "入库退货单数", value: "55", icon: "fa-solid fa-rotate-left", page: "return-in" },
+                        { label: "入库退货金额", value: "0.00", icon: "fa-solid fa-arrow-rotate-left", page: "reconciliation" },
+                        { label: "出库退货单数", value: "20", icon: "fa-solid fa-rotate-right", page: "return-out" },
+                        { label: "出库退货金额", value: "0.00", icon: "fa-solid fa-money-bill-transfer", page: "reconciliation" },
+                    ];
+
+                    const overviewFilters = reactive({
+                        range: null,
+                        warehouse: undefined,
+                    });
+                    const billFilters = reactive({
+                        range: null,
+                        warehouse: undefined,
+                    });
+                    const inventoryFilters = reactive({
+                        warehouse: undefined,
+                        productCode: "",
+                        productName: "",
+                        range: null,
+                    });
+                    const recordFilters = reactive({
+                        warehouse: undefined,
+                        range: null,
+                    });
+
+                    const inventoryRows = ref([
+                        { warehouseName: "澳洲仓库", warehouseCode: "CK20190002", productName: "成都产品", productCode: "PI6386", spec: "-", currentStock: 1, unit: "-", status: "理货待上架", updatedAt: "2026-07-09 08:53:45" },
+                        { warehouseName: "河北仓库", warehouseCode: "CK20190005", productName: "化工原料001", productCode: "WDT20230001", spec: "40KG", currentStock: 1, unit: "桶", status: "正常", updatedAt: "2026-07-09 08:53:45" },
+                        { warehouseName: "澳洲仓库", warehouseCode: "CK20190002", productName: "重庆产品", productCode: "PI6385", spec: "-", currentStock: 100, unit: "-", status: "理货待上架", updatedAt: "2026-07-09 08:53:45" },
+                        { warehouseName: "澳洲仓库", warehouseCode: "CK20190002", productName: "成都产品", productCode: "PI6386", spec: "-", currentStock: 2, unit: "-", status: "理货待上架", updatedAt: "2026-07-09 08:53:45" },
+                        { warehouseName: "北京仓", warehouseCode: "CK20190003", productName: "化工原料003", productCode: "WDT20230003", spec: "20KG", currentStock: 100, unit: "桶", status: "正常", updatedAt: "2026-07-09 08:53:45" },
+                        { warehouseName: "北京仓", warehouseCode: "CK20190003", productName: "化工原料002", productCode: "WDT20230002", spec: "20KG", currentStock: 100, unit: "桶", status: "正常", updatedAt: "2026-07-09 08:53:45" },
+                        { warehouseName: "北京仓", warehouseCode: "CK20190003", productName: "化工原料001", productCode: "WDT20230001", spec: "40KG", currentStock: 100, unit: "桶", status: "正常", updatedAt: "2026-07-09 08:53:45" },
+                        { warehouseName: "北京仓", warehouseCode: "CK20190003", productName: "缝线", productCode: "X24051001", spec: "军绿", currentStock: 10, unit: "捆", status: "正常", updatedAt: "2026-07-09 08:53:45" },
+                        { warehouseName: "北京仓", warehouseCode: "CK20190003", productName: "8&纽扣", productCode: "N2402701", spec: "军绿", currentStock: 10, unit: "个", status: "正常", updatedAt: "2026-07-09 08:53:45" },
+                        { warehouseName: "北京云仓", warehouseCode: "CK20190003", productName: "化工原料002", productCode: "WDT20230002", spec: "20KG", currentStock: 50, unit: "桶", status: "正常", updatedAt: "2026-07-09 08:53:45" },
+                    ]);
+
+                    const recordRows = ref([
+                        { code: "PS20251213001", action: "入库", productName: "重庆产品", productCode: "PI6385", quantity: 100, unit: "-", warehouseName: "澳洲仓库", operator: "易软通", operatedAt: "2025-12-13 19:12:46", remark: "-" },
+                        { code: "PS20260131001", action: "入库", productName: "成都产品", productCode: "PI6386", quantity: 1, unit: "-", warehouseName: "澳洲仓库", operator: "易软通", operatedAt: "2025-12-09 10:13:30", remark: "-" },
+                        { code: "PS20251210001", action: "入库", productName: "成都产品", productCode: "PI6386", quantity: 2, unit: "-", warehouseName: "澳洲仓库", operator: "超级管理员", operatedAt: "2025-12-09 10:13:30", remark: "-" },
+                        { code: "PS20241023007", action: "入库", productName: "缝线", productCode: "X24051001", quantity: 10, unit: "捆", warehouseName: "北京仓", operator: "test24001", operatedAt: "2024-10-23 16:20:33", remark: "-" },
+                        { code: "PS20241023007", action: "入库", productName: "8&纽扣", productCode: "N2402701", quantity: 10, unit: "个", warehouseName: "北京仓", operator: "test24001", operatedAt: "2024-10-23 16:20:33", remark: "-" },
+                        { code: "SO202410230012", action: "出库", productName: "缝线", productCode: "X24051001", quantity: 10, unit: "捆", warehouseName: "北京仓", operator: "test24001", operatedAt: "2024-10-23 16:16:51", remark: "-" },
+                        { code: "SO202410230012", action: "出库", productName: "8&纽扣", productCode: "N2402701", quantity: 10, unit: "个", warehouseName: "北京仓", operator: "test24001", operatedAt: "2024-10-23 16:16:51", remark: "-" },
+                        { code: "PS20241023006", action: "入库", productName: "缝线", productCode: "X24051001", quantity: 10, unit: "捆", warehouseName: "北京仓", operator: "test24001", operatedAt: "2024-10-23 16:12:52", remark: "-" },
+                        { code: "PS20241023006", action: "入库", productName: "8&纽扣", productCode: "N2402701", quantity: 10, unit: "个", warehouseName: "北京仓", operator: "test24001", operatedAt: "2024-10-23 16:12:52", remark: "-" },
+                        { code: "SO202410230003", action: "出库", productName: "JEEP吉普夏季新款T恤男士", productCode: "200023MA456TS3206", quantity: 10, unit: "件", warehouseName: "北京仓", operator: "test24001", operatedAt: "2024-10-23 14:03:21", remark: "-" },
+                    ]);
+
+                    const appointmentColumns = [
+                        { key: "code", label: "预约单号", width: 155, nowrap: true },
+                        { key: "warehouse", label: "仓库", width: 110 },
+                        { key: "product", label: "商品名称", width: 180, nowrap: true },
+                        { key: "quantity", label: "预约数量", width: 90, align: "right" },
+                        { key: "unit", label: "单位", width: 70 },
+                        { key: "appointmentTime", label: "预约时间", width: 170, nowrap: true },
+                        { key: "status", label: "状态", width: 100 },
+                    ];
+
+                    const recordQueryColumns = [
+                        { key: "code", label: "单据编号", width: 155, nowrap: true },
+                        { key: "action", label: "操作类型", width: 90 },
+                        { key: "productName", label: "商品名称", width: 210, nowrap: true },
+                        { key: "productCode", label: "商品编号", width: 150, nowrap: true },
+                        { key: "quantity", label: "数量", width: 80, align: "right" },
+                        { key: "unit", label: "单位", width: 65 },
+                        { key: "warehouseName", label: "仓库名称", width: 110 },
+                        { key: "operator", label: "操作人", width: 110 },
+                        { key: "operatedAt", label: "操作时间", width: 170, nowrap: true },
+                        { key: "status", label: "状态", width: 90 },
+                    ];
+
+                    const reportMetrics = [
+                        { label: "筛选期出库量", value: "12,640" },
+                        { label: "筛选期入库量", value: "11,982" },
+                        { label: "平均周转天数", value: "18.6 天" },
+                        { label: "库存周转率", value: "4.82 次" },
+                    ];
+
+                    const pageDefinitions = {
+                        "appointment-in": {
+                            group: "预约管理",
+                            title: "预约入库",
+                            description: "创建并跟踪预约入库单，安排到仓时间与卸货月台。",
+                            primaryAction: "新建预约",
+                            searchHint: "预约单号或商品",
+                            columns: appointmentColumns,
+                            rows: [
+                                { code: "YYRK20261130001", warehouse: "澳洲仓库", product: "重庆产品", quantity: 100, unit: "件", appointmentTime: "2026-12-01 09:30", status: "待确认" },
+                                { code: "YYRK20261129008", warehouse: "北京仓", product: "化工原料001", quantity: 40, unit: "桶", appointmentTime: "2026-11-30 14:00", status: "已完成" },
+                                { code: "YYRK20261129005", warehouse: "河北仓库", product: "缝线", quantity: 10, unit: "捆", appointmentTime: "2026-11-30 11:00", status: "处理中" },
+                                { code: "YYRK20261128012", warehouse: "北京云仓", product: "8&纽扣", quantity: 80, unit: "个", appointmentTime: "2026-11-29 16:30", status: "已完成" },
+                                { code: "YYRK20261127003", warehouse: "北京仓", product: "成都产品", quantity: 20, unit: "件", appointmentTime: "2026-11-28 10:00", status: "已停用" },
+                                { code: "YYRK20261126011", warehouse: "澳洲仓库", product: "化工原料002", quantity: 50, unit: "桶", appointmentTime: "2026-11-27 08:30", status: "已完成" },
+                            ],
+                        },
+                        "appointment-out": {
+                            group: "预约管理",
+                            title: "预约出库",
+                            description: "提交出库预约并跟踪仓库备货、装车与放行进度。",
+                            primaryAction: "新建预约",
+                            searchHint: "预约单号或商品",
+                            columns: appointmentColumns,
+                            rows: [
+                                { code: "YYCK20261130002", warehouse: "北京仓", product: "JEEP吉普夏季新款T恤男士", quantity: 10, unit: "件", appointmentTime: "2026-12-01 10:30", status: "待确认" },
+                                { code: "YYCK20261129007", warehouse: "澳洲仓库", product: "重庆产品", quantity: 60, unit: "件", appointmentTime: "2026-11-30 15:00", status: "处理中" },
+                                { code: "YYCK20261129004", warehouse: "河北仓库", product: "化工原料003", quantity: 20, unit: "桶", appointmentTime: "2026-11-30 09:00", status: "已完成" },
+                                { code: "YYCK20261128009", warehouse: "北京仓", product: "缝线", quantity: 5, unit: "捆", appointmentTime: "2026-11-29 13:30", status: "已完成" },
+                                { code: "YYCK20261127001", warehouse: "北京云仓", product: "成都产品", quantity: 15, unit: "件", appointmentTime: "2026-11-28 16:00", status: "已停用" },
+                            ],
+                        },
+                        "return-in": {
+                            group: "预约管理",
+                            title: "预约退货(回仓)",
+                            description: "登记客户退货回仓预约，并跟踪验收与重新上架。",
+                            primaryAction: "新建退货预约",
+                            searchHint: "退货单号或商品",
+                            columns: appointmentColumns,
+                            rows: [
+                                { code: "THRK20261130001", warehouse: "北京仓", product: "化工原料001", quantity: 3, unit: "桶", appointmentTime: "2026-12-01 14:00", status: "待确认" },
+                                { code: "THRK20261129003", warehouse: "澳洲仓库", product: "成都产品", quantity: 2, unit: "件", appointmentTime: "2026-11-30 11:30", status: "处理中" },
+                                { code: "THRK20261128006", warehouse: "北京仓", product: "8&纽扣", quantity: 10, unit: "个", appointmentTime: "2026-11-29 09:30", status: "已完成" },
+                                { code: "THRK20261127002", warehouse: "河北仓库", product: "缝线", quantity: 1, unit: "捆", appointmentTime: "2026-11-28 15:30", status: "已完成" },
+                            ],
+                        },
+                        "return-out": {
+                            group: "预约管理",
+                            title: "预约退货(出仓)",
+                            description: "安排异常商品退仓出库，记录承运商与退货原因。",
+                            primaryAction: "新建退货出仓",
+                            searchHint: "退货单号或商品",
+                            columns: appointmentColumns,
+                            rows: [
+                                { code: "THCK20261130002", warehouse: "北京仓", product: "缝线", quantity: 2, unit: "捆", appointmentTime: "2026-12-01 16:00", status: "待确认" },
+                                { code: "THCK20261129005", warehouse: "澳洲仓库", product: "重庆产品", quantity: 8, unit: "件", appointmentTime: "2026-11-30 13:00", status: "处理中" },
+                                { code: "THCK20261128001", warehouse: "河北仓库", product: "化工原料002", quantity: 1, unit: "桶", appointmentTime: "2026-11-29 10:30", status: "已完成" },
+                            ],
+                        },
+                        "inbound-query": {
+                            group: "出入库查询",
+                            title: "入库查询",
+                            description: "按单据、商品、仓库和时间查询入库执行记录。",
+                            primaryAction: "导出入库记录",
+                            searchHint: "入库单号或商品",
+                            columns: recordQueryColumns,
+                            rows: recordRows.value
+                                .filter((row) => row.action === "入库")
+                                .map((row) => ({ ...row, status: "已完成" }))
+                                .concat([
+                                    { code: "PS20261130001", action: "入库", productName: "重庆产品", productCode: "PI6385", quantity: 30, unit: "件", warehouseName: "澳洲仓库", operator: "王立", operatedAt: "2026-11-30 09:20:18", status: "处理中" },
+                                ]),
+                        },
+                        "outbound-query": {
+                            group: "出入库查询",
+                            title: "出库查询",
+                            description: "按单据、商品、仓库和时间查询出库执行记录。",
+                            primaryAction: "导出出库记录",
+                            searchHint: "出库单号或商品",
+                            columns: recordQueryColumns,
+                            rows: recordRows.value
+                                .filter((row) => row.action === "出库")
+                                .map((row) => ({ ...row, status: "已完成" }))
+                                .concat([
+                                    { code: "SO20261130003", action: "出库", productName: "化工原料001", productCode: "WDT20230001", quantity: 12, unit: "桶", warehouseName: "北京仓", operator: "李敏", operatedAt: "2026-11-30 11:08:20", status: "处理中" },
+                                    { code: "SO20261129008", action: "出库", productName: "重庆产品", productCode: "PI6385", quantity: 24, unit: "件", warehouseName: "澳洲仓库", operator: "易软通", operatedAt: "2026-11-29 16:42:10", status: "已完成" },
+                                ]),
+                        },
+                        "inventory-records": {
+                            group: "库存管理",
+                            title: "库存记录",
+                            description: "查看各仓库商品的实时库存、库存状态与更新时间。",
+                            primaryAction: "导出库存",
+                            searchHint: "商品编号或名称",
+                            columns: [
+                                { key: "warehouseName", label: "仓库名称", width: 120 },
+                                { key: "warehouseCode", label: "仓库编号", width: 120, nowrap: true },
+                                { key: "productName", label: "商品名称", width: 160 },
+                                { key: "productCode", label: "商品编号", width: 140, nowrap: true },
+                                { key: "spec", label: "规格型号", width: 100 },
+                                { key: "currentStock", label: "当前库存", width: 90, align: "right" },
+                                { key: "unit", label: "单位", width: 70 },
+                                { key: "status", label: "库存状态", width: 120 },
+                                { key: "updatedAt", label: "更新时间", width: 170, nowrap: true },
+                            ],
+                            rows: inventoryRows.value,
+                        },
+                        "stock-check": {
+                            group: "库存管理",
+                            title: "盘点盈亏单",
+                            description: "查询仓库盘点结果，核对系统库存与实盘差异。",
+                            primaryAction: "新建盘点单",
+                            searchHint: "盘点单号或商品",
+                            columns: [
+                                { key: "code", label: "盘点单号", width: 155, nowrap: true },
+                                { key: "warehouse", label: "仓库", width: 110 },
+                                { key: "productName", label: "商品名称", width: 180 },
+                                { key: "systemQty", label: "系统库存", width: 90, align: "right" },
+                                { key: "actualQty", label: "实盘库存", width: 90, align: "right" },
+                                { key: "difference", label: "差异", width: 80, align: "right" },
+                                { key: "checkTime", label: "盘点时间", width: 170, nowrap: true },
+                                { key: "status", label: "状态", width: 90 },
+                            ],
+                            rows: [
+                                { code: "PD20261130001", warehouse: "北京仓", productName: "化工原料001", systemQty: 100, actualQty: 99, difference: -1, checkTime: "2026-11-30 16:20", status: "待确认" },
+                                { code: "PD20261129004", warehouse: "澳洲仓库", productName: "重庆产品", systemQty: 100, actualQty: 100, difference: 0, checkTime: "2026-11-29 15:40", status: "已完成" },
+                                { code: "PD20261128002", warehouse: "河北仓库", productName: "缝线", systemQty: 10, actualQty: 12, difference: 2, checkTime: "2026-11-28 10:15", status: "处理中" },
+                                { code: "PD20261127006", warehouse: "北京云仓", productName: "化工原料002", systemQty: 50, actualQty: 50, difference: 0, checkTime: "2026-11-27 09:25", status: "已完成" },
+                            ],
+                        },
+                        "bill-query": {
+                            group: "财务对账",
+                            title: "账单查询",
+                            description: "查询仓租、操作费和增值服务费等账单明细。",
+                            primaryAction: "下载账单",
+                            searchHint: "账单号或来源单号",
+                            columns: [
+                                { key: "billNo", label: "账单号", width: 165, nowrap: true },
+                                { key: "warehouse", label: "仓库", width: 110 },
+                                { key: "sourceNo", label: "来源单号", width: 160, nowrap: true },
+                                { key: "billType", label: "账单类型", width: 120 },
+                                { key: "amount", label: "合计应收费", width: 120, align: "right" },
+                                { key: "status", label: "结算状态", width: 100 },
+                                { key: "billTime", label: "账单时间", width: 170, nowrap: true },
+                            ],
+                            rows: [
+                                { billNo: "ZD20261130001", warehouse: "北京仓", sourceNo: "SO20261130003", billType: "仓储操作费", amount: "¥ 1,286.00", status: "待确认", billTime: "2026-11-30 10:20" },
+                                { billNo: "ZD20261129006", warehouse: "澳洲仓库", sourceNo: "SO20261129008", billType: "出库服务费", amount: "¥ 2,480.50", status: "已完成", billTime: "2026-11-29 18:00" },
+                                { billNo: "ZD20261128003", warehouse: "河北仓库", sourceNo: "PS20261128002", billType: "入库操作费", amount: "¥ 860.00", status: "处理中", billTime: "2026-11-28 15:30" },
+                                { billNo: "ZD20261127005", warehouse: "北京云仓", sourceNo: "PD20261127006", billType: "增值服务费", amount: "¥ 320.00", status: "已完成", billTime: "2026-11-27 11:10" },
+                            ],
+                        },
+                        reconciliation: {
+                            group: "财务对账",
+                            title: "对账单查询",
+                            description: "按月核对仓储服务账单与结算结果。",
+                            primaryAction: "发起对账",
+                            searchHint: "对账单号或账期",
+                            columns: [
+                                { key: "statementNo", label: "对账单号", width: 165, nowrap: true },
+                                { key: "period", label: "账期", width: 100 },
+                                { key: "warehouse", label: "仓库", width: 110 },
+                                { key: "amount", label: "对账金额", width: 120, align: "right" },
+                                { key: "confirmedAmount", label: "已确认金额", width: 130, align: "right" },
+                                { key: "status", label: "状态", width: 100 },
+                                { key: "updatedAt", label: "更新时间", width: 170, nowrap: true },
+                            ],
+                            rows: [
+                                { statementNo: "DZ2026110001", period: "2026-11", warehouse: "全部仓库", amount: "¥ 186,420.00", confirmedAmount: "¥ 142,800.00", status: "处理中", updatedAt: "2026-11-30 10:30" },
+                                { statementNo: "DZ2026100003", period: "2026-10", warehouse: "全部仓库", amount: "¥ 172,300.00", confirmedAmount: "¥ 172,300.00", status: "已完成", updatedAt: "2026-11-05 14:20" },
+                                { statementNo: "DZ2026090002", period: "2026-09", warehouse: "全部仓库", amount: "¥ 164,880.00", confirmedAmount: "¥ 164,880.00", status: "已完成", updatedAt: "2026-10-08 09:40" },
+                                { statementNo: "DZ2026080001", period: "2026-08", warehouse: "全部仓库", amount: "¥ 156,260.00", confirmedAmount: "¥ 150,000.00", status: "待确认", updatedAt: "2026-09-03 16:00" },
+                            ],
+                        },
+                        "inventory-report": {
+                            group: "报表分析",
+                            title: "进销存报表",
+                            description: "汇总期初、入库、出库与期末库存变化。",
+                            primaryAction: "导出报表",
+                            searchHint: "商品或月份",
+                            metrics: reportMetrics,
+                            columns: [
+                                { key: "month", label: "月份", width: 100 },
+                                { key: "openingStock", label: "期初库存", width: 100, align: "right" },
+                                { key: "inboundQty", label: "入库数量", width: 100, align: "right" },
+                                { key: "outboundQty", label: "出库数量", width: 100, align: "right" },
+                                { key: "closingStock", label: "期末库存", width: 100, align: "right" },
+                                { key: "turnoverRate", label: "周转率", width: 90, align: "right" },
+                                { key: "status", label: "状态", width: 90 },
+                            ],
+                            rows: [
+                                { month: "2026-11", openingStock: 9850, inboundQty: 3540, outboundQty: 4128, closingStock: 9262, turnoverRate: "4.82", status: "正常" },
+                                { month: "2026-10", openingStock: 10240, inboundQty: 2860, outboundQty: 3250, closingStock: 9850, turnoverRate: "4.56", status: "正常" },
+                                { month: "2026-09", openingStock: 9680, inboundQty: 3120, outboundQty: 2560, closingStock: 10240, turnoverRate: "4.38", status: "正常" },
+                                { month: "2026-08", openingStock: 9220, inboundQty: 2940, outboundQty: 2480, closingStock: 9680, turnoverRate: "4.21", status: "正常" },
+                            ],
+                        },
+                        "product-turnover": {
+                            group: "报表分析",
+                            title: "商品库存周转率",
+                            description: "按商品分析库存周转次数、周转天数和出库规模。",
+                            primaryAction: "导出报表",
+                            searchHint: "商品编号或名称",
+                            metrics: reportMetrics,
+                            columns: [
+                                { key: "productCode", label: "商品编号", width: 150 },
+                                { key: "productName", label: "商品名称", width: 210 },
+                                { key: "turnoverDays", label: "周转天数", width: 100, align: "right" },
+                                { key: "turnoverRate", label: "周转率", width: 90, align: "right" },
+                                { key: "outboundQty", label: "出库量", width: 90, align: "right" },
+                                { key: "stock", label: "当前库存", width: 90, align: "right" },
+                                { key: "status", label: "状态", width: 90 },
+                            ],
+                            rows: [
+                                { productCode: "PI6385", productName: "重庆产品", turnoverDays: 12.5, turnoverRate: "8.16", outboundQty: 860, stock: 100, status: "正常" },
+                                { productCode: "PI6386", productName: "成都产品", turnoverDays: 16.8, turnoverRate: "6.24", outboundQty: 520, stock: 85, status: "正常" },
+                                { productCode: "WDT20230001", productName: "化工原料001", turnoverDays: 24.6, turnoverRate: "4.18", outboundQty: 248, stock: 61, status: "正常" },
+                                { productCode: "X24051001", productName: "缝线", turnoverDays: 42.3, turnoverRate: "2.36", outboundQty: 78, stock: 10, status: "待确认" },
+                            ],
+                        },
+                        "category-turnover": {
+                            group: "报表分析",
+                            title: "品类库存周转率",
+                            description: "按商品品类汇总库存周转效率与库存结构。",
+                            primaryAction: "导出报表",
+                            searchHint: "品类名称",
+                            metrics: reportMetrics,
+                            columns: [
+                                { key: "category", label: "品类", width: 160 },
+                                { key: "skuCount", label: "SKU 数量", width: 100, align: "right" },
+                                { key: "turnoverDays", label: "周转天数", width: 100, align: "right" },
+                                { key: "turnoverRate", label: "周转率", width: 90, align: "right" },
+                                { key: "stockAmount", label: "库存金额", width: 130, align: "right" },
+                                { key: "status", label: "状态", width: 90 },
+                            ],
+                            rows: [
+                                { category: "服装辅料", skuCount: 58, turnoverDays: 18.2, turnoverRate: "5.32", stockAmount: "¥ 168,400", status: "正常" },
+                                { category: "化工原料", skuCount: 32, turnoverDays: 22.8, turnoverRate: "4.46", stockAmount: "¥ 286,900", status: "正常" },
+                                { category: "成品服饰", skuCount: 126, turnoverDays: 28.6, turnoverRate: "3.68", stockAmount: "¥ 512,600", status: "正常" },
+                                { category: "包材耗材", skuCount: 21, turnoverDays: 46.9, turnoverRate: "1.92", stockAmount: "¥ 76,200", status: "待确认" },
+                            ],
+                        },
+                        "outbound-rank": {
+                            group: "报表分析",
+                            title: "商品出库排名",
+                            description: "按出库数量查看商品排名与出库占比。",
+                            primaryAction: "导出报表",
+                            searchHint: "商品编号或名称",
+                            metrics: reportMetrics,
+                            columns: [
+                                { key: "rank", label: "排名", width: 70, align: "right" },
+                                { key: "productName", label: "商品名称", width: 220 },
+                                { key: "productCode", label: "商品编号", width: 150 },
+                                { key: "outboundQty", label: "出库数量", width: 100, align: "right" },
+                                { key: "share", label: "出库占比", width: 100, align: "right" },
+                                { key: "amount", label: "出库金额", width: 130, align: "right" },
+                            ],
+                            rows: [
+                                { rank: 1, productName: "重庆产品", productCode: "PI6385", outboundQty: 860, share: "24.8%", amount: "¥ 86,000" },
+                                { rank: 2, productName: "成都产品", productCode: "PI6386", outboundQty: 520, share: "15.0%", amount: "¥ 48,300" },
+                                { rank: 3, productName: "化工原料001", productCode: "WDT20230001", outboundQty: 248, share: "7.2%", amount: "¥ 36,200" },
+                                { rank: 4, productName: "缝线", productCode: "X24051001", outboundQty: 78, share: "2.3%", amount: "¥ 8,600" },
+                            ],
+                        },
+                        "outbound-yoy": {
+                            group: "报表分析",
+                            title: "商品出库同比",
+                            description: "对比去年同期的出库数量与金额变化。",
+                            primaryAction: "导出报表",
+                            searchHint: "商品名称或编号",
+                            metrics: reportMetrics,
+                            columns: [
+                                { key: "productName", label: "商品名称", width: 210 },
+                                { key: "currentQty", label: "本期出库", width: 100, align: "right" },
+                                { key: "lastYearQty", label: "去年同期", width: 100, align: "right" },
+                                { key: "qtyChange", label: "数量同比", width: 100, align: "right" },
+                                { key: "amount", label: "本期金额", width: 120, align: "right" },
+                                { key: "amountChange", label: "金额同比", width: 100, align: "right" },
+                            ],
+                            rows: [
+                                { productName: "重庆产品", currentQty: 860, lastYearQty: 720, qtyChange: "+19.4%", amount: "¥ 86,000", amountChange: "+16.8%" },
+                                { productName: "成都产品", currentQty: 520, lastYearQty: 610, qtyChange: "-14.8%", amount: "¥ 48,300", amountChange: "-12.1%" },
+                                { productName: "化工原料001", currentQty: 248, lastYearQty: 218, qtyChange: "+13.8%", amount: "¥ 36,200", amountChange: "+11.2%" },
+                                { productName: "缝线", currentQty: 78, lastYearQty: 88, qtyChange: "-11.4%", amount: "¥ 8,600", amountChange: "-9.8%" },
+                            ],
+                        },
+                        "outbound-mom": {
+                            group: "报表分析",
+                            title: "商品出库环比",
+                            description: "对比上期出库数量与金额变化，定位短期波动。",
+                            primaryAction: "导出报表",
+                            searchHint: "商品名称或编号",
+                            metrics: reportMetrics,
+                            columns: [
+                                { key: "productName", label: "商品名称", width: 210 },
+                                { key: "currentQty", label: "本期出库", width: 100, align: "right" },
+                                { key: "lastMonthQty", label: "上期出库", width: 100, align: "right" },
+                                { key: "qtyChange", label: "数量环比", width: 100, align: "right" },
+                                { key: "amount", label: "本期金额", width: 120, align: "right" },
+                                { key: "amountChange", label: "金额环比", width: 100, align: "right" },
+                            ],
+                            rows: [
+                                { productName: "重庆产品", currentQty: 860, lastMonthQty: 790, qtyChange: "+8.9%", amount: "¥ 86,000", amountChange: "+7.4%" },
+                                { productName: "成都产品", currentQty: 520, lastMonthQty: 548, qtyChange: "-5.1%", amount: "¥ 48,300", amountChange: "-4.2%" },
+                                { productName: "化工原料001", currentQty: 248, lastMonthQty: 236, qtyChange: "+5.1%", amount: "¥ 36,200", amountChange: "+3.8%" },
+                                { productName: "缝线", currentQty: 78, lastMonthQty: 92, qtyChange: "-15.2%", amount: "¥ 8,600", amountChange: "-13.6%" },
+                            ],
+                        },
+                        "product-info": {
+                            group: "基础数据",
+                            title: "商品信息",
+                            description: "维护货主商品档案、规格单位与启停用状态。",
+                            primaryAction: "新建商品",
+                            searchHint: "商品编号或名称",
+                            columns: [
+                                { key: "productCode", label: "商品编号", width: 150 },
+                                { key: "productName", label: "商品名称", width: 210 },
+                                { key: "category", label: "商品分类", width: 130 },
+                                { key: "spec", label: "规格型号", width: 100 },
+                                { key: "unit", label: "单位", width: 70 },
+                                { key: "stock", label: "当前库存", width: 90, align: "right" },
+                                { key: "status", label: "状态", width: 90 },
+                            ],
+                            rows: [
+                                { productCode: "PI6385", productName: "重庆产品", category: "成品服饰", spec: "-", unit: "件", stock: 100, status: "正常" },
+                                { productCode: "PI6386", productName: "成都产品", category: "成品服饰", spec: "-", unit: "件", stock: 85, status: "正常" },
+                                { productCode: "WDT20230001", productName: "化工原料001", category: "化工原料", spec: "40KG", unit: "桶", stock: 61, status: "正常" },
+                                { productCode: "X24051001", productName: "缝线", category: "服装辅料", spec: "军绿", unit: "捆", stock: 10, status: "正常" },
+                                { productCode: "N2402701", productName: "8&纽扣", category: "服装辅料", spec: "军绿", unit: "个", stock: 10, status: "已停用" },
+                            ],
+                        },
+                        "customer-info": {
+                            group: "基础数据",
+                            title: "收货客户信息",
+                            description: "管理收货客户、联系人与常用收货地址。",
+                            primaryAction: "新建客户",
+                            searchHint: "客户名称或联系人",
+                            columns: [
+                                { key: "code", label: "客户编号", width: 140 },
+                                { key: "name", label: "客户名称", width: 200 },
+                                { key: "contact", label: "联系人", width: 100 },
+                                { key: "phone", label: "联系电话", width: 140 },
+                                { key: "address", label: "收货地址", width: 260 },
+                                { key: "status", label: "状态", width: 90 },
+                            ],
+                            rows: [
+                                { code: "KH20260001", name: "北京云仓贸易", contact: "张然", phone: "138****1028", address: "北京市顺义区空港物流园", status: "正常" },
+                                { code: "KH20260002", name: "河北华贸供应链", contact: "李敏", phone: "139****6275", address: "河北省石家庄市正定新区", status: "正常" },
+                                { code: "KH20260003", name: "成都远达商贸", contact: "王立", phone: "136****8802", address: "四川省成都市双流区物流大道", status: "正常" },
+                                { code: "KH20250018", name: "广州新程服饰", contact: "陈洁", phone: "137****4390", address: "广东省广州市白云区石井街", status: "已停用" },
+                            ],
+                        },
+                        "owner-contract": {
+                            group: "基础数据",
+                            title: "货主合同",
+                            description: "查看当前货主合同期限、计费方式与生效状态。",
+                            primaryAction: "上传合同",
+                            searchHint: "合同编号或名称",
+                            columns: [
+                                { key: "contractNo", label: "合同编号", width: 160 },
+                                { key: "contractName", label: "合同名称", width: 240 },
+                                { key: "startDate", label: "生效日期", width: 120 },
+                                { key: "endDate", label: "到期日期", width: 120 },
+                                { key: "billingMode", label: "计费方式", width: 130 },
+                                { key: "status", label: "状态", width: 90 },
+                            ],
+                            rows: [
+                                { contractNo: "HT20260001", contractName: "包头测试货主仓储服务合同", startDate: "2026-01-01", endDate: "2026-12-31", billingMode: "月结", status: "正常" },
+                                { contractNo: "HT20250016", contractName: "北京仓增值服务补充协议", startDate: "2025-08-01", endDate: "2026-07-31", billingMode: "按单计费", status: "正常" },
+                                { contractNo: "HT20240008", contractName: "澳洲仓跨境仓储协议", startDate: "2024-06-01", endDate: "2025-05-31", billingMode: "月结", status: "已停用" },
+                            ],
+                        },
+                        "api-applications": {
+                            group: "基础数据",
+                            title: "API申请列表",
+                            description: "申请及查看与 ERP、电商平台的数据对接权限。",
+                            primaryAction: "申请 API",
+                            searchHint: "申请单号或名称",
+                            columns: [
+                                { key: "applicationNo", label: "申请单号", width: 160 },
+                                { key: "applicationName", label: "应用名称", width: 210 },
+                                { key: "environment", label: "环境", width: 90 },
+                                { key: "owner", label: "负责人", width: 100 },
+                                { key: "applyTime", label: "申请时间", width: 170, nowrap: true },
+                                { key: "status", label: "状态", width: 90 },
+                            ],
+                            rows: [
+                                { applicationNo: "API20261130001", applicationName: "ERP订单同步", environment: "生产", owner: "王立", applyTime: "2026-11-30 10:20", status: "待确认" },
+                                { applicationNo: "API20261126003", applicationName: "电商库存回传", environment: "生产", owner: "李敏", applyTime: "2026-11-26 15:42", status: "处理中" },
+                                { applicationNo: "API20261118002", applicationName: "仓库测试环境", environment: "测试", owner: "张然", applyTime: "2026-11-18 09:10", status: "已完成" },
+                                { applicationNo: "API20261022005", applicationName: "历史订单迁移", environment: "测试", owner: "陈洁", applyTime: "2026-10-22 14:30", status: "已停用" },
+                            ],
+                        },
+                        "api-keys": {
+                            group: "基础数据",
+                            title: "我的密钥",
+                            description: "管理 API 调用密钥、权限范围与最近使用时间。",
+                            primaryAction: "新建密钥",
+                            searchHint: "密钥名称",
+                            columns: [
+                                { key: "keyName", label: "密钥名称", width: 190 },
+                                { key: "keyPreview", label: "Access Key", width: 220, nowrap: true },
+                                { key: "scope", label: "权限范围", width: 180 },
+                                { key: "lastUsedAt", label: "最近使用", width: 170, nowrap: true },
+                                { key: "createdAt", label: "创建时间", width: 170, nowrap: true },
+                                { key: "status", label: "状态", width: 90 },
+                            ],
+                            rows: [
+                                { keyName: "ERP生产环境", keyPreview: "AK_7H2M••••••••9KQ", scope: "订单、库存读写", lastUsedAt: "2026-11-30 11:16", createdAt: "2026-01-08 09:30", status: "正常" },
+                                { keyName: "电商平台同步", keyPreview: "AK_4P8N••••••••3RW", scope: "订单读取、库存回传", lastUsedAt: "2026-11-30 10:48", createdAt: "2026-03-12 14:20", status: "正常" },
+                                { keyName: "测试环境", keyPreview: "AK_2C6T••••••••8MX", scope: "测试数据只读", lastUsedAt: "2026-11-25 16:02", createdAt: "2026-06-18 11:10", status: "已停用" },
+                            ],
+                        },
+                    };
+
+                    const billPage = ref(1);
+                    const inventoryPage = ref(1);
+                    const recordPage = ref(1);
+
+                    const filteredInventory = computed(() => {
+                        return inventoryRows.value.filter((row) => {
+                            const matchesWarehouse =
+                                !inventoryFilters.warehouse || row.warehouseName === inventoryFilters.warehouse;
+                            const matchesCode =
+                                !inventoryFilters.productCode ||
+                                row.productCode.toLowerCase().includes(inventoryFilters.productCode.toLowerCase());
+                            const matchesName =
+                                !inventoryFilters.productName ||
+                                row.productName.toLowerCase().includes(inventoryFilters.productName.toLowerCase());
+                            return matchesWarehouse && matchesCode && matchesName;
+                        });
+                    });
+
+                    const filteredRecords = computed(() => {
+                        return recordRows.value.filter(
+                            (row) => !recordFilters.warehouse || row.warehouseName === recordFilters.warehouse,
+                        );
+                    });
+
+                    const inventoryStart = computed(() => (inventoryPage.value - 1) * 5);
+                    const recordStart = computed(() => (recordPage.value - 1) * 5);
+                    const pagedInventory = computed(() =>
+                        filteredInventory.value.slice(inventoryStart.value, inventoryStart.value + 5),
+                    );
+                    const pagedRecords = computed(() =>
+                        filteredRecords.value.slice(recordStart.value, recordStart.value + 5),
+                    );
+
+                    const isKnownPage = (page) => page === "home" || Boolean(pageDefinitions[page]);
+                    const pageFromHash = () => {
+                        const page = window.location.hash.replace(/^#/, "");
+                        const folderPage = isKnownPage(window.__WMS_PAGE_ID__)
+                            ? window.__WMS_PAGE_ID__
+                            : "home";
+                        return isKnownPage(page) ? page : folderPage;
+                    };
+
+                    const activePage = ref(pageFromHash());
+                    const modulePage = ref(1);
+                    const moduleFilters = reactive({
+                        keyword: "",
+                        warehouse: undefined,
+                        status: undefined,
+                        range: null,
+                    });
+                    const pageRevision = ref(0);
+                    const recordModal = reactive({
+                        open: false,
+                        mode: "create",
+                        title: "",
+                        fields: [],
+                        form: {},
+                        row: null,
+                    });
+
+                    const currentPage = computed(() => pageDefinitions[activePage.value]);
+                    const primaryColumnKey = computed(() => currentPage.value?.columns?.[0]?.key || "id");
+                    const supportsRecordEdit = computed(() =>
+                        [
+                            "appointment-in",
+                            "appointment-out",
+                            "return-in",
+                            "return-out",
+                            "inventory-records",
+                            "stock-check",
+                            "product-info",
+                            "customer-info",
+                            "owner-contract",
+                            "api-applications",
+                            "api-keys",
+                        ].includes(activePage.value),
+                    );
+                    const supportsRecordDelete = computed(() =>
+                        [
+                            "appointment-in",
+                            "appointment-out",
+                            "return-in",
+                            "return-out",
+                            "product-info",
+                            "customer-info",
+                            "owner-contract",
+                            "api-applications",
+                            "api-keys",
+                        ].includes(activePage.value),
+                    );
+
+                    const filteredModuleRows = computed(() => {
+                        pageRevision.value;
+                        const page = currentPage.value;
+                        if (!page) return [];
+
+                        const keyword = moduleFilters.keyword.trim().toLowerCase();
+                        return page.rows.filter((row) => {
+                            const matchesKeyword =
+                                !keyword ||
+                                Object.values(row).some((value) =>
+                                    String(value ?? "").toLowerCase().includes(keyword),
+                                );
+                            const matchesWarehouse =
+                                !moduleFilters.warehouse ||
+                                Object.values(row).includes(moduleFilters.warehouse);
+                            const matchesStatus =
+                                !moduleFilters.status || Object.values(row).includes(moduleFilters.status);
+                            return matchesKeyword && matchesWarehouse && matchesStatus;
+                        });
+                    });
+
+                    const pagedModuleRows = computed(() => {
+                        const start = (modulePage.value - 1) * 5;
+                        return filteredModuleRows.value.slice(start, start + 5);
+                    });
+
+                    const statusClass = (status) => {
+                        const value = String(status || "");
+                        if (["已完成", "正常", "启用"].includes(value)) {
+                            return "status-slot--normal";
+                        }
+                        if (value.includes("待") || value.includes("处理中")) {
+                            return "status-slot--pending";
+                        }
+                        if (value.includes("停用") || value.includes("驳回") || value === "异常") {
+                            return "status-slot--danger";
+                        }
+                        return "status-slot--pending";
+                    };
+
+                    const resetModuleFilters = () => {
+                        moduleFilters.keyword = "";
+                        moduleFilters.warehouse = undefined;
+                        moduleFilters.status = undefined;
+                        moduleFilters.range = null;
+                        modulePage.value = 1;
+                    };
+
+                    const modalFieldsForPage = () => {
+                        return (currentPage.value?.columns || []).map((column, index) => ({
+                            key: column.key,
+                            label: column.label,
+                            required: index < 2 && column.key !== "status",
+                        }));
+                    };
+
+                    const openRecordModal = (row = null, mode = "create") => {
+                        if (!currentPage.value || (mode === "create" && !supportsRecordEdit.value)) {
+                            notify("当前页面不支持该操作");
+                            return;
+                        }
+
+                        const fields = modalFieldsForPage();
+                        const form = {};
+                        fields.forEach((field) => {
+                            if (row) {
+                                form[field.key] = String(row[field.key] ?? "");
+                            } else {
+                                form[field.key] = field.key === "status" ? "待确认" : "";
+                            }
+                        });
+                        form.remark = row?.remark || "";
+
+                        Object.assign(recordModal, {
+                            open: true,
+                            mode,
+                            title:
+                                mode === "view"
+                                    ? `查看${currentPage.value.title}`
+                                    : mode === "edit"
+                                      ? `编辑${currentPage.value.title}`
+                                      : currentPage.value.primaryAction,
+                            fields,
+                            form,
+                            row,
+                        });
+                    };
+
+                    const openViewModal = (row) => openRecordModal(row, "view");
+                    const openEditModal = (row) => openRecordModal(row, "edit");
+
+                    const closeRecordModal = () => {
+                        recordModal.open = false;
+                        recordModal.row = null;
+                        recordModal.fields = [];
+                        recordModal.form = {};
+                    };
+
+                    const saveRecordModal = () => {
+                        const page = currentPage.value;
+                        if (!page) return;
+
+                        const missingField = recordModal.fields.find(
+                            (field) => field.required && !String(recordModal.form[field.key] ?? "").trim(),
+                        );
+                        if (missingField) {
+                            antd.message.warning(`请填写${missingField.label}`);
+                            return;
+                        }
+
+                        const formData = {};
+                        recordModal.fields.forEach((field) => {
+                            formData[field.key] = recordModal.form[field.key];
+                        });
+                        formData.remark = recordModal.form.remark || "";
+
+                        if (recordModal.mode === "create") {
+                            page.rows.unshift(formData);
+                            notify(`${page.title}新建成功`);
+                        } else if (recordModal.mode === "edit" && recordModal.row) {
+                            Object.assign(recordModal.row, formData);
+                            notify(`${page.title}修改已保存`);
+                        }
+                        pageRevision.value += 1;
+                        closeRecordModal();
+                    };
+
+                    const removeModuleRow = (row) => {
+                        const page = currentPage.value;
+                        if (!page) return;
+                        const index = page.rows.indexOf(row);
+                        if (index >= 0) page.rows.splice(index, 1);
+                        pageRevision.value += 1;
+                        notify(`${page.title}记录已删除`);
+                    };
+
+                    const navigateTo = (page) => {
+                        const targetPage = isKnownPage(page) ? page : "home";
+                        const pageFolderMap = {
+                            home: "首页",
+                            "appointment-in": "预约入库",
+                            "appointment-out": "预约出库",
+                            "return-in": "预约退货(回仓)",
+                            "return-out": "预约退货(出仓)",
+                            "inbound-query": "入库查询",
+                            "outbound-query": "出库查询",
+                            "inventory-records": "库存记录",
+                            "stock-check": "盘点盈亏单",
+                            "bill-query": "账单查询",
+                            reconciliation: "对账单查询",
+                            "inventory-report": "进销存报表",
+                            "product-turnover": "商品库存周转率",
+                            "category-turnover": "品类库存周转率",
+                            "outbound-rank": "商品出库排名",
+                            "outbound-yoy": "商品出库同比",
+                            "outbound-mom": "商品出库环比",
+                            "product-info": "商品信息",
+                            "customer-info": "收货客户信息",
+                            "owner-contract": "货主合同",
+                            "api-applications": "API申请列表",
+                            "api-keys": "我的密钥",
+                        };
+                        window.location.href = `../${encodeURIComponent(pageFolderMap[targetPage])}/index.html#${targetPage}`;
+                        return;
+                        closeRecordModal();
+                        activePage.value = targetPage;
+                        modulePage.value = 1;
+                        resetModuleFilters();
+                        openGroups.appointment = true;
+                        const activeGroup = navGroups.find((group) =>
+                            group.items.some((item) => item.page === targetPage),
+                        );
+                        if (activeGroup) openGroups[activeGroup.key] = true;
+                        sidebarOpen.value = false;
+                        if (window.location.hash !== `#${targetPage}`) {
+                            window.location.hash = targetPage;
+                        }
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    };
+
+                    const handleGroupClick = (group) => {
+                        const groupHasActivePage = group.items.some((item) => item.page === activePage.value);
+                        if (groupHasActivePage) {
+                            openGroups[group.key] = !openGroups[group.key];
+                            return;
+                        }
+                        openGroups[group.key] = true;
+                        navigateTo(group.items[0].page);
+                    };
+
+                    const handleModuleSearch = () => {
+                        modulePage.value = 1;
+                        notify(`${currentPage.value.title}查询完成，共 ${filteredModuleRows.value.length} 条`);
+                    };
+
+                    const refreshModulePage = () => {
+                        notify(`${currentPage.value.title}已刷新`);
+                    };
+
+                    const handlePrimaryAction = () => {
+                        if (
+                            currentPage.value.primaryAction.includes("新建") ||
+                            currentPage.value.primaryAction.includes("申请 API") ||
+                            currentPage.value.primaryAction.includes("上传合同")
+                        ) {
+                            openRecordModal(null, "create");
+                            return;
+                        }
+                        notify(`${currentPage.value.primaryAction}：原型操作已触发`);
+                    };
+
+                    const notify = (text) => {
+                        antd.message.info(text);
+                    };
+
+                    const handleGlobalSearch = () => {
+                        const keyword = globalKeyword.value.trim();
+                        if (!keyword) {
+                            notify("请输入运单号或功能名称");
+                            return;
+                        }
+                        const matchedPage = Object.entries(pageDefinitions).find(([, page]) =>
+                            page.title.includes(keyword),
+                        );
+                        if (matchedPage) {
+                            navigateTo(matchedPage[0]);
+                            return;
+                        }
+                        notify(`正在查询：${keyword}`);
+                    };
+
+                    const handleOverviewSearch = () => {
+                        searching.value = true;
+                        window.setTimeout(() => {
+                            searching.value = false;
+                            antd.message.success("概览数据已更新");
+                        }, 500);
+                    };
+
+                    const handleBillSearch = () => {
+                        billEmptyText.value = billFilters.warehouse
+                            ? "当前条件下暂无账单数据"
+                            : "暂无数据";
+                        notify("账单筛选已应用");
+                    };
+
+                    const refreshBills = () => {
+                        billEmptyText.value = "暂无数据";
+                        notify("账单列表已刷新");
+                    };
+
+                    const handleInventorySearch = () => {
+                        inventoryPage.value = 1;
+                        notify(`库存查询完成，共 ${filteredInventory.value.length} 条`);
+                    };
+
+                    const handleRecordSearch = () => {
+                        recordPage.value = 1;
+                        notify(`出入库查询完成，共 ${filteredRecords.value.length} 条`);
+                    };
+
+                    const closeMobileSidebar = () => {
+                        sidebarOpen.value = false;
+                    };
+
+                    const openMetric = (metric) => {
+                        navigateTo(metric.page);
+                        notify(`${metric.label}：${metric.value}`);
+                    };
+
+                    const syncPageFromHash = () => {
+                        const nextPage = pageFromHash();
+                        if (activePage.value !== nextPage) {
+                            activePage.value = nextPage;
+                            modulePage.value = 1;
+                            resetModuleFilters();
+                        }
+                    };
+
+                    watch(
+                        activePage,
+                        (page) => {
+                            document.title =
+                                page === "home" ? "货主端首页 - WMS" : `${currentPage.value.title} - WMS`;
+                        },
+                        { immediate: true },
+                    );
+
+                    onMounted(() => {
+                        window.addEventListener("hashchange", syncPageFromHash);
+                    });
+
+                    onBeforeUnmount(() => {
+                        window.removeEventListener("hashchange", syncPageFromHash);
+                    });
+
+                    return {
+                        globalKeyword,
+                        sidebarOpen,
+                        searching,
+                        billEmptyText,
+                        activePage,
+                        currentPage,
+                        primaryColumnKey,
+                        modulePage,
+                        moduleFilters,
+                        recordModal,
+                        supportsRecordEdit,
+                        supportsRecordDelete,
+                        filteredModuleRows,
+                        pagedModuleRows,
+                        navGroups,
+                        openGroups,
+                        metrics,
+                        overviewFilters,
+                        billFilters,
+                        inventoryFilters,
+                        recordFilters,
+                        filteredInventory,
+                        filteredRecords,
+                        billPage,
+                        inventoryPage,
+                        recordPage,
+                        inventoryStart,
+                        recordStart,
+                        pagedInventory,
+                        pagedRecords,
+                        notify,
+                        handleGlobalSearch,
+                        handleOverviewSearch,
+                        handleBillSearch,
+                        refreshBills,
+                        handleInventorySearch,
+                        handleRecordSearch,
+                        handleGroupClick,
+                        handleModuleSearch,
+                        resetModuleFilters,
+                        refreshModulePage,
+                        handlePrimaryAction,
+                        navigateTo,
+                        statusClass,
+                        openViewModal,
+                        openEditModal,
+                        openRecordModal,
+                        closeRecordModal,
+                        saveRecordModal,
+                        removeModuleRow,
+                        closeMobileSidebar,
+                        openMetric,
+                    };
+                },
+            })
+                .use(antd)
+                .mount("#app");
+        </script>
+    </body>
+</html>

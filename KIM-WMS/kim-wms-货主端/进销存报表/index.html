@@ -4,22 +4,22 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>货主端首页 - WMS</title>
-        <script src="./assets/vendor/vue.global.prod.js"></script>
-        <script src="./assets/vendor/tailwindcss.js"></script>
+        <script src="../assets/vendor/vue.global.prod.js"></script>
+        <script src="../assets/vendor/tailwindcss.js"></script>
         <link
             rel="stylesheet"
-            href="./assets/vendor/reset.css"
+            href="../assets/vendor/reset.css"
         />
-        <script src="./assets/vendor/dayjs/dayjs.min.js"></script>
-        <script src="./assets/vendor/dayjs/plugin/advancedFormat.js"></script>
-        <script src="./assets/vendor/dayjs/plugin/customParseFormat.js"></script>
-        <script src="./assets/vendor/dayjs/plugin/localeData.js"></script>
-        <script src="./assets/vendor/dayjs/plugin/quarterOfYear.js"></script>
-        <script src="./assets/vendor/dayjs/plugin/weekOfYear.js"></script>
-        <script src="./assets/vendor/dayjs/plugin/weekYear.js"></script>
-        <script src="./assets/vendor/dayjs/plugin/weekday.js"></script>
-        <script src="./assets/vendor/antd.min.js"></script>
-        <link rel="stylesheet" href="./assets/vendor/fontawesome/css/all.min.css" />
+        <script src="../assets/vendor/dayjs/dayjs.min.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/advancedFormat.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/customParseFormat.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/localeData.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/quarterOfYear.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/weekOfYear.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/weekYear.js"></script>
+        <script src="../assets/vendor/dayjs/plugin/weekday.js"></script>
+        <script src="../assets/vendor/antd.min.js"></script>
+        <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css" />
         <style>
             :root {
                 --tos-primary: #42b7ae;
@@ -1776,6 +1776,8 @@
         </div>
 
         <script>
+            window.__WMS_PAGE_ID__ = "inventory-report";
+
             const { createApp, computed, onBeforeUnmount, onMounted, reactive, ref, watch } = Vue;
 
             createApp({
@@ -2397,7 +2399,10 @@
                     const isKnownPage = (page) => page === "home" || Boolean(pageDefinitions[page]);
                     const pageFromHash = () => {
                         const page = window.location.hash.replace(/^#/, "");
-                        return isKnownPage(page) ? page : "home";
+                        const folderPage = isKnownPage(window.__WMS_PAGE_ID__)
+                            ? window.__WMS_PAGE_ID__
+                            : "home";
+                        return isKnownPage(page) ? page : folderPage;
                     };
 
                     const activePage = ref(pageFromHash());
@@ -2587,6 +2592,32 @@
 
                     const navigateTo = (page) => {
                         const targetPage = isKnownPage(page) ? page : "home";
+                        const pageFolderMap = {
+                            home: "首页",
+                            "appointment-in": "预约入库",
+                            "appointment-out": "预约出库",
+                            "return-in": "预约退货(回仓)",
+                            "return-out": "预约退货(出仓)",
+                            "inbound-query": "入库查询",
+                            "outbound-query": "出库查询",
+                            "inventory-records": "库存记录",
+                            "stock-check": "盘点盈亏单",
+                            "bill-query": "账单查询",
+                            reconciliation: "对账单查询",
+                            "inventory-report": "进销存报表",
+                            "product-turnover": "商品库存周转率",
+                            "category-turnover": "品类库存周转率",
+                            "outbound-rank": "商品出库排名",
+                            "outbound-yoy": "商品出库同比",
+                            "outbound-mom": "商品出库环比",
+                            "product-info": "商品信息",
+                            "customer-info": "收货客户信息",
+                            "owner-contract": "货主合同",
+                            "api-applications": "API申请列表",
+                            "api-keys": "我的密钥",
+                        };
+                        window.location.href = `../${encodeURIComponent(pageFolderMap[targetPage])}/index.html#${targetPage}`;
+                        return;
                         closeRecordModal();
                         activePage.value = targetPage;
                         modulePage.value = 1;
