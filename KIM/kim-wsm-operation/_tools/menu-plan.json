@@ -1,0 +1,5660 @@
+[
+  {
+    "title": "首页",
+    "path": [
+      "首页"
+    ],
+    "route": {
+      "path": "/chart/home",
+      "name": "chartHome",
+      "menuId": 568,
+      "source": "/chart/home"
+    },
+    "children": []
+  },
+  {
+    "title": "大数据",
+    "path": [
+      "大数据"
+    ],
+    "route": {
+      "path": "/big-data/3d-garden",
+      "name": "",
+      "menuId": 1856,
+      "source": "/iframe-path-1856"
+    },
+    "children": [
+      {
+        "title": "3D物流园区",
+        "path": [
+          "大数据",
+          "3D物流园区"
+        ],
+        "route": null,
+        "children": []
+      },
+      {
+        "title": "运输态势",
+        "path": [
+          "大数据",
+          "运输态势"
+        ],
+        "route": {
+          "path": "/iframe-path-1856/iframe-path-1851",
+          "name": "",
+          "menuId": 1851,
+          "source": "/iframe-path-1856/iframe-path-1851"
+        },
+        "children": []
+      },
+      {
+        "title": "供应链一体化",
+        "path": [
+          "大数据",
+          "供应链一体化"
+        ],
+        "route": {
+          "path": "/chart/daping01/index",
+          "name": "chart-daping01-index",
+          "menuId": 682,
+          "source": "/chart/daping01/index"
+        },
+        "children": []
+      },
+      {
+        "title": "库存统计看板",
+        "path": [
+          "大数据",
+          "库存统计看板"
+        ],
+        "route": {
+          "path": "/iframe-path-1856/iframe-path-683",
+          "name": "",
+          "menuId": 683,
+          "source": "/iframe-path-1856/iframe-path-683"
+        },
+        "children": []
+      },
+      {
+        "title": "物流园区管理",
+        "path": [
+          "大数据",
+          "物流园区管理"
+        ],
+        "route": {
+          "path": "/iframe-path-1856/iframe-path-684",
+          "name": "",
+          "menuId": 684,
+          "source": "/iframe-path-1856/iframe-path-684"
+        },
+        "children": []
+      },
+      {
+        "title": "3D可视化装箱",
+        "path": [
+          "大数据",
+          "3D可视化装箱"
+        ],
+        "route": {
+          "path": "/big-data/3d-garden",
+          "name": "big-data-3d-garden",
+          "menuId": 685,
+          "source": "/big-data/3d-garden"
+        },
+        "children": []
+      },
+      {
+        "title": "3D可视化仓库管理",
+        "path": [
+          "大数据",
+          "3D可视化仓库管理"
+        ],
+        "route": {
+          "path": "/iframe-path-1856/iframe-path-1941",
+          "name": "",
+          "menuId": 1941,
+          "source": "/iframe-path-1856/iframe-path-1941"
+        },
+        "children": []
+      },
+      {
+        "title": "3D可视化路径规划",
+        "path": [
+          "大数据",
+          "3D可视化路径规划"
+        ],
+        "route": {
+          "path": "/iframe-path-1856/iframe-path-548",
+          "name": "",
+          "menuId": 548,
+          "source": "/iframe-path-1856/iframe-path-548"
+        },
+        "children": []
+      }
+    ]
+  },
+  {
+    "title": "入库",
+    "path": [
+      "入库"
+    ],
+    "route": {
+      "path": "/home/inbound",
+      "name": "inbound",
+      "menuId": 100,
+      "source": "/inbound"
+    },
+    "children": [
+      {
+        "title": "入库大屏",
+        "path": [
+          "入库",
+          "入库大屏"
+        ],
+        "route": {
+          "path": "/home/inbound",
+          "name": "home-inbound",
+          "menuId": 2084,
+          "source": "/home/inbound"
+        },
+        "children": []
+      },
+      {
+        "title": "收货单据",
+        "path": [
+          "入库",
+          "收货单据"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/2650",
+          "name": "inbound-in",
+          "menuId": 1007,
+          "source": "/inbound/in"
+        },
+        "children": [
+          {
+            "title": "采购申请单",
+            "path": [
+              "入库",
+              "收货单据",
+              "采购申请单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2650",
+              "name": "amis-amis-engine-2650",
+              "menuId": 687,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "入库计划单",
+            "path": [
+              "入库",
+              "收货单据",
+              "入库计划单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/588",
+              "name": "amis-amis-engine-588",
+              "menuId": 1003,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "预到货单",
+            "path": [
+              "入库",
+              "收货单据",
+              "预到货单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/584",
+              "name": "amis-amis-engine-584",
+              "menuId": 1001,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "残品入库单",
+            "path": [
+              "入库",
+              "收货单据",
+              "残品入库单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/592",
+              "name": "amis-amis-engine-592",
+              "menuId": 1002,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "缺货转预到货",
+            "path": [
+              "入库",
+              "收货单据",
+              "缺货转预到货"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/599",
+              "name": "amis-amis-engine-599",
+              "menuId": 1638,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "建议采购转预到货",
+            "path": [
+              "入库",
+              "收货单据",
+              "建议采购转预到货"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/600",
+              "name": "amis-amis-engine-600",
+              "menuId": 2067,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "预到货排期",
+            "path": [
+              "入库",
+              "收货单据",
+              "预到货排期"
+            ],
+            "route": {
+              "path": "/inbound/in/orderScheduling",
+              "name": "inbound-in-orderScheduling",
+              "menuId": 3886,
+              "source": "/inbound/in/orderScheduling"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "收货作业",
+        "path": [
+          "入库",
+          "收货作业"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/1316",
+          "name": "inbound-operator",
+          "menuId": 1006,
+          "source": "/inbound/operator"
+        },
+        "children": [
+          {
+            "title": "入库质检",
+            "path": [
+              "入库",
+              "收货作业",
+              "入库质检"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1316",
+              "name": "amis-amis-engine-1316",
+              "menuId": 1641,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "按单入库扫描",
+            "path": [
+              "入库",
+              "收货作业",
+              "按单入库扫描"
+            ],
+            "route": {
+              "path": "/inbound/scan/order",
+              "name": "inbound-scan-order",
+              "menuId": 1643,
+              "source": "/inbound/scan/order"
+            },
+            "children": []
+          },
+          {
+            "title": "装箱收货入库",
+            "path": [
+              "入库",
+              "收货作业",
+              "装箱收货入库"
+            ],
+            "route": {
+              "path": "/inbound/scan/order-case",
+              "name": "inbound-scan-order-case",
+              "menuId": 1644,
+              "source": "/inbound/scan/order-case"
+            },
+            "children": []
+          },
+          {
+            "title": "按拍入库扫描",
+            "path": [
+              "入库",
+              "收货作业",
+              "按拍入库扫描"
+            ],
+            "route": {
+              "path": "/inbound/scan/inPai",
+              "name": "inbound-scan-inPai",
+              "menuId": 1645,
+              "source": "/inbound/scan/inPai"
+            },
+            "children": []
+          },
+          {
+            "title": "按单码盘扫描",
+            "path": [
+              "入库",
+              "收货作业",
+              "按单码盘扫描"
+            ],
+            "route": {
+              "path": "/inbound/scan/order-pai-scan",
+              "name": "inbound-scan-order-pai-scan",
+              "menuId": 1646,
+              "source": "/inbound/scan/order-pai-scan"
+            },
+            "children": []
+          },
+          {
+            "title": "收货区码盘",
+            "path": [
+              "入库",
+              "收货作业",
+              "收货区码盘"
+            ],
+            "route": {
+              "path": "/inbound/scan/enter-stacking-scan",
+              "name": "inbound-scan-enter-stacking-scan",
+              "menuId": 1649,
+              "source": "/inbound/scan/enter-stacking-scan"
+            },
+            "children": []
+          },
+          {
+            "title": "LPN号入库",
+            "path": [
+              "入库",
+              "收货作业",
+              "LPN号入库"
+            ],
+            "route": {
+              "path": "/inbound/scan/inLpn",
+              "name": "inbound-scan-inLpn",
+              "menuId": 1651,
+              "source": "/inbound/scan/inLpn"
+            },
+            "children": []
+          },
+          {
+            "title": "无单扫描入库",
+            "path": [
+              "入库",
+              "收货作业",
+              "无单扫描入库"
+            ],
+            "route": {
+              "path": "/inbound/scan/noBillscan",
+              "name": "inbound-scan-noBillscan",
+              "menuId": 1647,
+              "source": "/inbound/scan/noBillscan"
+            },
+            "children": []
+          },
+          {
+            "title": "入库记录查询",
+            "path": [
+              "入库",
+              "收货作业",
+              "入库记录查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/598",
+              "name": "amis-amis-engine-598",
+              "menuId": 1650,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "上架作业",
+        "path": [
+          "入库",
+          "上架作业"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/594",
+          "name": "inbound-shieve",
+          "menuId": 1005,
+          "source": "/inbound/shieve"
+        },
+        "children": [
+          {
+            "title": "生成上架单",
+            "path": [
+              "入库",
+              "上架作业",
+              "生成上架单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/594",
+              "name": "amis-amis-engine-594",
+              "menuId": 1652,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "待上架单扫描",
+            "path": [
+              "入库",
+              "上架作业",
+              "待上架单扫描"
+            ],
+            "route": {
+              "path": "/inbound/scan/order-shelve",
+              "name": "inbound-scan-order-shelve",
+              "menuId": 1655,
+              "source": "/inbound/scan/order-shelve"
+            },
+            "children": []
+          },
+          {
+            "title": "按拍扫描上架",
+            "path": [
+              "入库",
+              "上架作业",
+              "按拍扫描上架"
+            ],
+            "route": {
+              "path": "/inbound/scan/shelvePai",
+              "name": "inbound-scan-shelvePai",
+              "menuId": 1658,
+              "source": "/inbound/scan/shelvePai"
+            },
+            "children": []
+          },
+          {
+            "title": "LPN号扫描上架",
+            "path": [
+              "入库",
+              "上架作业",
+              "LPN号扫描上架"
+            ],
+            "route": {
+              "path": "/inbound/scan/shelveLpn",
+              "name": "inbound-scan-shelveLpn",
+              "menuId": 1654,
+              "source": "/inbound/scan/shelveLpn"
+            },
+            "children": []
+          },
+          {
+            "title": "无单扫描上架",
+            "path": [
+              "入库",
+              "上架作业",
+              "无单扫描上架"
+            ],
+            "route": {
+              "path": "/inbound/scan/shelve-nobill-scan",
+              "name": "inbound-scan-shelve-nobill-scan",
+              "menuId": 1659,
+              "source": "/inbound/scan/shelve-nobill-scan"
+            },
+            "children": []
+          },
+          {
+            "title": "上架记录查询",
+            "path": [
+              "入库",
+              "上架作业",
+              "上架记录查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/595",
+              "name": "amis-amis-engine-595",
+              "menuId": 1660,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "到货退换货",
+        "path": [
+          "入库",
+          "到货退换货"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/597",
+          "name": "inbound-service-",
+          "menuId": 1004,
+          "source": "/inbound/service/"
+        },
+        "children": [
+          {
+            "title": "到货退货单",
+            "path": [
+              "入库",
+              "到货退换货",
+              "到货退货单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/597",
+              "name": "amis-amis-engine-597",
+              "menuId": 1661,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "出库",
+    "path": [
+      "出库"
+    ],
+    "route": {
+      "path": "/home/outbound",
+      "name": "outbound",
+      "menuId": 101,
+      "source": "/outbound"
+    },
+    "children": [
+      {
+        "title": "出库大屏",
+        "path": [
+          "出库",
+          "出库大屏"
+        ],
+        "route": {
+          "path": "/home/outbound",
+          "name": "home-outbound",
+          "menuId": 2085,
+          "source": "/home/outbound"
+        },
+        "children": []
+      },
+      {
+        "title": "出库单据",
+        "path": [
+          "出库",
+          "出库单据"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/581",
+          "name": "outbound-out",
+          "menuId": 1012,
+          "source": "/outbound/out"
+        },
+        "children": [
+          {
+            "title": "出库计划单",
+            "path": [
+              "出库",
+              "出库单据",
+              "出库计划单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/581",
+              "name": "amis-amis-engine-581",
+              "menuId": 1669,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "出库订单",
+            "path": [
+              "出库",
+              "出库单据",
+              "出库订单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/578",
+              "name": "amis-amis-engine-578",
+              "menuId": 1671,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "提货排期",
+            "path": [
+              "出库",
+              "出库单据",
+              "提货排期"
+            ],
+            "route": {
+              "path": "/outbound/out/orderScheduling",
+              "name": "outbound-out-orderScheduling",
+              "menuId": 9829,
+              "source": "/outbound/out/orderScheduling"
+            },
+            "children": []
+          },
+          {
+            "title": "越库计划",
+            "path": [
+              "出库",
+              "出库单据",
+              "越库计划"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2381",
+              "name": "amis-amis-engine-2381",
+              "menuId": 9836,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "出库操作",
+        "path": [
+          "出库",
+          "出库操作"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/2347",
+          "name": "outbound-operation",
+          "menuId": 1011,
+          "source": "/outbound/operation"
+        },
+        "children": [
+          {
+            "title": "生成波次",
+            "path": [
+              "出库",
+              "出库操作",
+              "生成波次"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2347",
+              "name": "amis-amis-engine-2347",
+              "menuId": 2065,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "波次查询",
+            "path": [
+              "出库",
+              "出库操作",
+              "波次查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/582",
+              "name": "amis-amis-engine-582",
+              "menuId": 1681,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "出库拣货下架",
+            "path": [
+              "出库",
+              "出库操作",
+              "出库拣货下架"
+            ],
+            "route": {
+              "path": "/outbound/scan/order-picking",
+              "name": "outbound-scan-order-picking",
+              "menuId": 1684,
+              "source": "/outbound/scan/order-picking"
+            },
+            "children": []
+          },
+          {
+            "title": "出库按拍下架",
+            "path": [
+              "出库",
+              "出库操作",
+              "出库按拍下架"
+            ],
+            "route": {
+              "path": "/outbound/scan/order-plate-picking",
+              "name": "outbound-scan-order-plate-picking",
+              "menuId": 1685,
+              "source": "/outbound/scan/order-plate-picking"
+            },
+            "children": []
+          },
+          {
+            "title": "出库下架回拣",
+            "path": [
+              "出库",
+              "出库操作",
+              "出库下架回拣"
+            ],
+            "route": {
+              "path": "/outbound/scan/order-picking-shelve",
+              "name": "outbound-scan-order-picking-shelve",
+              "menuId": 1686,
+              "source": "/outbound/scan/order-picking-shelve"
+            },
+            "children": []
+          },
+          {
+            "title": "按单扫描回拣",
+            "path": [
+              "出库",
+              "出库操作",
+              "按单扫描回拣"
+            ],
+            "route": {
+              "path": "/outbound/scan/order-picking-shelve-by-order",
+              "name": "outbound-scan-order-picking-shelve-by-order",
+              "menuId": 2847,
+              "source": "/outbound/scan/order-picking-shelve-by-order"
+            },
+            "children": []
+          },
+          {
+            "title": "出库单常规配货",
+            "path": [
+              "出库",
+              "出库操作",
+              "出库单常规配货"
+            ],
+            "route": {
+              "path": "/outbound/scan/order-matching",
+              "name": "outbound-scan-order-matching",
+              "menuId": 1688,
+              "source": "/outbound/scan/order-matching"
+            },
+            "children": []
+          },
+          {
+            "title": "出库单批量配货",
+            "path": [
+              "出库",
+              "出库操作",
+              "出库单批量配货"
+            ],
+            "route": {
+              "path": "/outbound/scan/order-matching-batch",
+              "name": "outbound-scan-order-matching-batch",
+              "menuId": 1689,
+              "source": "/outbound/scan/order-matching-batch"
+            },
+            "children": []
+          },
+          {
+            "title": "出库单打包校验",
+            "path": [
+              "出库",
+              "出库操作",
+              "出库单打包校验"
+            ],
+            "route": {
+              "path": "/outbound/scan/out",
+              "name": "outbound-scan-out",
+              "menuId": 1691,
+              "source": "/outbound/scan/out"
+            },
+            "children": []
+          },
+          {
+            "title": "无单打包校验",
+            "path": [
+              "出库",
+              "出库操作",
+              "无单打包校验"
+            ],
+            "route": {
+              "path": "/outbound/scan/no-bill-scan",
+              "name": "outbound-scan-no-bill-scan",
+              "menuId": 1694,
+              "source": "/outbound/scan/no-bill-scan"
+            },
+            "children": []
+          },
+          {
+            "title": "波次打包校验",
+            "path": [
+              "出库",
+              "出库操作",
+              "波次打包校验"
+            ],
+            "route": {
+              "path": "/outbound/scan/out-scan-batch",
+              "name": "outbound-scan-out-scan-batch",
+              "menuId": 1693,
+              "source": "/outbound/scan/out-scan-batch"
+            },
+            "children": []
+          },
+          {
+            "title": "打包校验查询",
+            "path": [
+              "出库",
+              "出库操作",
+              "打包校验查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/583",
+              "name": "amis-amis-engine-583",
+              "menuId": 1696,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "单据补打",
+            "path": [
+              "出库",
+              "出库操作",
+              "单据补打"
+            ],
+            "route": {
+              "path": "/outbound/operation/orderPrinter",
+              "name": "outbound-operation-orderPrinter",
+              "menuId": 9774,
+              "source": "/outbound/operation/orderPrinter"
+            },
+            "children": []
+          },
+          {
+            "title": "包材使用记录",
+            "path": [
+              "出库",
+              "出库操作",
+              "包材使用记录"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2610",
+              "name": "amis-amis-engine-2610",
+              "menuId": 9981,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "装箱操作",
+        "path": [
+          "出库",
+          "装箱操作"
+        ],
+        "route": {
+          "path": "/outbound/scan/case-pack",
+          "name": "tms-biz",
+          "menuId": 557,
+          "source": "/tms/biz"
+        },
+        "children": [
+          {
+            "title": "扫描装箱",
+            "path": [
+              "出库",
+              "装箱操作",
+              "扫描装箱"
+            ],
+            "route": {
+              "path": "/outbound/scan/case-pack",
+              "name": "outbound-scan-case-pack",
+              "menuId": 549,
+              "source": "/outbound/scan/case-pack"
+            },
+            "children": []
+          },
+          {
+            "title": "货箱组托",
+            "path": [
+              "出库",
+              "装箱操作",
+              "货箱组托"
+            ],
+            "route": {
+              "path": "/outbound/scan/case-pallet",
+              "name": "outbound-scan-case-pallet",
+              "menuId": 734,
+              "source": "/outbound/scan/case-pallet"
+            },
+            "children": []
+          },
+          {
+            "title": "扫描箱托出库",
+            "path": [
+              "出库",
+              "装箱操作",
+              "扫描箱托出库"
+            ],
+            "route": {
+              "path": "/outbound/scan/case-out",
+              "name": "outbound-scan-case-out",
+              "menuId": 735,
+              "source": "/outbound/scan/case-out"
+            },
+            "children": []
+          },
+          {
+            "title": "装箱记录",
+            "path": [
+              "出库",
+              "装箱操作",
+              "装箱记录"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2368",
+              "name": "amis-amis-engine-2368",
+              "menuId": 689,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "组托记录",
+            "path": [
+              "出库",
+              "装箱操作",
+              "组托记录"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2369",
+              "name": "amis-amis-engine-2369",
+              "menuId": 690,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "发货操作",
+        "path": [
+          "出库",
+          "发货操作"
+        ],
+        "route": {
+          "path": "/outbound/scan/order-send",
+          "name": "outbound-span",
+          "menuId": 1009,
+          "source": "/outbound/span"
+        },
+        "children": [
+          {
+            "title": "发货校验",
+            "path": [
+              "出库",
+              "发货操作",
+              "发货校验"
+            ],
+            "route": {
+              "path": "/outbound/scan/order-send",
+              "name": "outbound-scan-order-send",
+              "menuId": 1732,
+              "source": "/outbound/scan/order-send"
+            },
+            "children": []
+          },
+          {
+            "title": "闪电发货校验",
+            "path": [
+              "出库",
+              "发货操作",
+              "闪电发货校验"
+            ],
+            "route": {
+              "path": "/outbound/scan/order-send-batch",
+              "name": "outbound-scan-order-send-batch",
+              "menuId": 1712,
+              "source": "/outbound/scan/order-send-batch"
+            },
+            "children": []
+          },
+          {
+            "title": "发货历史记录",
+            "path": [
+              "出库",
+              "发货操作",
+              "发货历史记录"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/586",
+              "name": "amis-amis-engine-586",
+              "menuId": 1714,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "售后操作",
+        "path": [
+          "出库",
+          "售后操作"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/589",
+          "name": "outbound-service-",
+          "menuId": 1664,
+          "source": "/outbound/service/"
+        },
+        "children": [
+          {
+            "title": "出库退货单",
+            "path": [
+              "出库",
+              "售后操作",
+              "出库退货单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/589",
+              "name": "amis-amis-engine-589",
+              "menuId": 1733,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "库存维修单",
+            "path": [
+              "出库",
+              "售后操作",
+              "库存维修单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2663",
+              "name": "amis-amis-engine-2663",
+              "menuId": 1737,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "维修返还单",
+            "path": [
+              "出库",
+              "售后操作",
+              "维修返还单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2664",
+              "name": "amis-amis-engine-2664",
+              "menuId": 1738,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "维修明细",
+            "path": [
+              "出库",
+              "售后操作",
+              "维修明细"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2665",
+              "name": "amis-amis-engine-2665",
+              "menuId": 1739,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "操作记录单据",
+        "path": [
+          "出库",
+          "操作记录单据"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/593",
+          "name": "outbound-history-",
+          "menuId": 1665,
+          "source": "/outbound/history/"
+        },
+        "children": [
+          {
+            "title": "拣货下架记录",
+            "path": [
+              "出库",
+              "操作记录单据",
+              "拣货下架记录"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/593",
+              "name": "amis-amis-engine-593",
+              "menuId": 1744,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "出库单配货记录",
+            "path": [
+              "出库",
+              "操作记录单据",
+              "出库单配货记录"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/596",
+              "name": "amis-amis-engine-596",
+              "menuId": 1746,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "仓储",
+    "path": [
+      "仓储"
+    ],
+    "route": {
+      "path": "/home/storage",
+      "name": "inventory",
+      "menuId": 102,
+      "source": "/inventory"
+    },
+    "children": [
+      {
+        "title": "库存大屏",
+        "path": [
+          "仓储",
+          "库存大屏"
+        ],
+        "route": {
+          "path": "/home/storage",
+          "name": "home-storage",
+          "menuId": 2086,
+          "source": "/home/storage"
+        },
+        "children": []
+      },
+      {
+        "title": "库存状况",
+        "path": [
+          "仓储",
+          "库存状况"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/591",
+          "name": "inventory-core",
+          "menuId": 1016,
+          "source": "/inventory/core"
+        },
+        "children": [
+          {
+            "title": "库存明细查询",
+            "path": [
+              "仓储",
+              "库存状况",
+              "库存明细查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/591",
+              "name": "amis-amis-engine-591",
+              "menuId": 1032,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "库存SN查询",
+            "path": [
+              "仓储",
+              "库存状况",
+              "库存SN查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1302",
+              "name": "amis-amis-engine-1302",
+              "menuId": 1770,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "商品库存查询",
+            "path": [
+              "仓储",
+              "库存状况",
+              "商品库存查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1330",
+              "name": "amis-amis-engine-1330",
+              "menuId": 1771,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "库存监测记录",
+            "path": [
+              "仓储",
+              "库存状况",
+              "库存监测记录"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1331",
+              "name": "amis-amis-engine-1331",
+              "menuId": 1772,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "库存占位查询",
+            "path": [
+              "仓储",
+              "库存状况",
+              "库存占位查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1332",
+              "name": "amis-amis-engine-1332",
+              "menuId": 1774,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "库存可视化查询",
+            "path": [
+              "仓储",
+              "库存状况",
+              "库存可视化查询"
+            ],
+            "route": {
+              "path": "/basic/storage/position-viewer",
+              "name": "basic-storage-position-viewer",
+              "menuId": 1776,
+              "source": "/basic/storage/position-viewer"
+            },
+            "children": []
+          },
+          {
+            "title": "建议采购转预到货快照",
+            "path": [
+              "仓储",
+              "库存状况",
+              "建议采购转预到货快照"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2358",
+              "name": "amis-amis-engine-2358",
+              "menuId": 756,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "库容实时查询",
+            "path": [
+              "仓储",
+              "库存状况",
+              "库容实时查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2354",
+              "name": "amis-amis-engine-2354",
+              "menuId": 9778,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "库存操作",
+        "path": [
+          "仓储",
+          "库存操作"
+        ],
+        "route": {
+          "path": "/inventory/scan/inventory-transfer",
+          "name": "inventory-operation-",
+          "menuId": 1015,
+          "source": "/inventory/operation/"
+        },
+        "children": [
+          {
+            "title": "货位转移扫描",
+            "path": [
+              "仓储",
+              "库存操作",
+              "货位转移扫描"
+            ],
+            "route": {
+              "path": "/inventory/scan/inventory-transfer",
+              "name": "inventory-scan-inventory-transfer",
+              "menuId": 1035,
+              "source": "/inventory/scan/inventory-transfer"
+            },
+            "children": []
+          },
+          {
+            "title": "货位转移查询",
+            "path": [
+              "仓储",
+              "库存操作",
+              "货位转移查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1364",
+              "name": "amis-amis-engine-1364",
+              "menuId": 1042,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "生成盘点单",
+            "path": [
+              "仓储",
+              "库存操作",
+              "生成盘点单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1365",
+              "name": "amis-amis-engine-1365",
+              "menuId": 1044,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "库存盘点查询",
+            "path": [
+              "仓储",
+              "库存操作",
+              "库存盘点查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1366",
+              "name": "amis-amis-engine-1366",
+              "menuId": 1601,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "盘点盈亏单",
+            "path": [
+              "仓储",
+              "库存操作",
+              "盘点盈亏单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1367",
+              "name": "amis-amis-engine-1367",
+              "menuId": 1040,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "其他入库单",
+            "path": [
+              "仓储",
+              "库存操作",
+              "其他入库单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1368",
+              "name": "amis-amis-engine-1368",
+              "menuId": 1043,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "其他出库单",
+            "path": [
+              "仓储",
+              "库存操作",
+              "其他出库单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1378",
+              "name": "amis-amis-engine-1378",
+              "menuId": 1600,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "库存成本调整单",
+            "path": [
+              "仓储",
+              "库存操作",
+              "库存成本调整单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1374",
+              "name": "amis-amis-engine-1374",
+              "menuId": 1783,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "商品拆装单",
+            "path": [
+              "仓储",
+              "库存操作",
+              "商品拆装单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1372",
+              "name": "amis-amis-engine-1372",
+              "menuId": 1784,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "库存调整",
+            "path": [
+              "仓储",
+              "库存操作",
+              "库存调整"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1371",
+              "name": "amis-amis-engine-1371",
+              "menuId": 1785,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "货主过户",
+            "path": [
+              "仓储",
+              "库存操作",
+              "货主过户"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1370",
+              "name": "amis-amis-engine-1370",
+              "menuId": 1787,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "效期信息调整",
+            "path": [
+              "仓储",
+              "库存操作",
+              "效期信息调整"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1369",
+              "name": "amis-amis-engine-1369",
+              "menuId": 1788,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "补货管理",
+        "path": [
+          "仓储",
+          "补货管理"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/1362",
+          "name": "",
+          "menuId": 1014,
+          "source": "/inventory/iframe-path-1014"
+        },
+        "children": [
+          {
+            "title": "库存下限转补货单",
+            "path": [
+              "仓储",
+              "补货管理",
+              "库存下限转补货单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1362",
+              "name": "amis-amis-engine-1362",
+              "menuId": 1604,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "补货单查询",
+            "path": [
+              "仓储",
+              "补货管理",
+              "补货单查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1363",
+              "name": "amis-amis-engine-1363",
+              "menuId": 1602,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "补货单扫描",
+            "path": [
+              "仓储",
+              "补货管理",
+              "补货单扫描"
+            ],
+            "route": {
+              "path": "/inventory/scan/replenishment-scan",
+              "name": "inventory-scan-replenishment-scan",
+              "menuId": 1791,
+              "source": "/inventory/scan/replenishment-scan"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "调拨管理",
+        "path": [
+          "仓储",
+          "调拨管理"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/1352",
+          "name": "inventory-allocate",
+          "menuId": 1013,
+          "source": "/inventory/allocate"
+        },
+        "children": [
+          {
+            "title": "调拨申请单",
+            "path": [
+              "仓储",
+              "调拨管理",
+              "调拨申请单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1352",
+              "name": "amis-amis-engine-1352",
+              "menuId": 1793,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "调拨出库单",
+            "path": [
+              "仓储",
+              "调拨管理",
+              "调拨出库单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1358",
+              "name": "amis-amis-engine-1358",
+              "menuId": 2081,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "在途入库单",
+            "path": [
+              "仓储",
+              "调拨管理",
+              "在途入库单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1359",
+              "name": "amis-amis-engine-1359",
+              "menuId": 1794,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "在途出库单",
+            "path": [
+              "仓储",
+              "调拨管理",
+              "在途出库单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1360",
+              "name": "amis-amis-engine-1360",
+              "menuId": 2080,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "调拨入库单",
+            "path": [
+              "仓储",
+              "调拨管理",
+              "调拨入库单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1361",
+              "name": "amis-amis-engine-1361",
+              "menuId": 2079,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "容器管理",
+        "path": [
+          "仓储",
+          "容器管理"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/1341",
+          "name": "amis-amis-engine-1341",
+          "menuId": 1823,
+          "source": "/amis/amis-engine/:id"
+        },
+        "children": [
+          {
+            "title": "客户容器管理",
+            "path": [
+              "仓储",
+              "容器管理",
+              "客户容器管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1343",
+              "name": "amis-amis-engine-1343",
+              "menuId": 1809,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "容器流水记录",
+            "path": [
+              "仓储",
+              "容器管理",
+              "容器流水记录"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1344",
+              "name": "amis-amis-engine-1344",
+              "menuId": 1810,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "容器借出",
+            "path": [
+              "仓储",
+              "容器管理",
+              "容器借出"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1345",
+              "name": "amis-amis-engine-1345",
+              "menuId": 1811,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "容器归还",
+            "path": [
+              "仓储",
+              "容器管理",
+              "容器归还"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1348",
+              "name": "amis-amis-engine-1348",
+              "menuId": 1812,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "客户容器调整",
+            "path": [
+              "仓储",
+              "容器管理",
+              "客户容器调整"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1349",
+              "name": "amis-amis-engine-1349",
+              "menuId": 1813,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "容器返厂单",
+            "path": [
+              "仓储",
+              "容器管理",
+              "容器返厂单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1351",
+              "name": "amis-amis-engine-1351",
+              "menuId": 2088,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "仓库容器查询",
+            "path": [
+              "仓储",
+              "容器管理",
+              "仓库容器查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1346",
+              "name": "amis-amis-engine-1346",
+              "menuId": 2089,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "垫板入库单",
+            "path": [
+              "仓储",
+              "容器管理",
+              "垫板入库单"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1350",
+              "name": "amis-amis-engine-1350",
+              "menuId": 2180,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "基础设置",
+        "path": [
+          "仓储",
+          "基础设置"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/1333",
+          "name": "inventory-base",
+          "menuId": 1755,
+          "source": "/inventory/base"
+        },
+        "children": [
+          {
+            "title": "仓库信息",
+            "path": [
+              "仓储",
+              "基础设置",
+              "仓库信息"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1333",
+              "name": "amis-amis-engine-1333",
+              "menuId": 671,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "库区管理",
+            "path": [
+              "仓储",
+              "基础设置",
+              "库区管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1334",
+              "name": "amis-amis-engine-1334",
+              "menuId": 1818,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "货位管理",
+            "path": [
+              "仓储",
+              "基础设置",
+              "货位管理"
+            ],
+            "route": {
+              "path": "/basic/storage/position",
+              "name": "basic-storage-position",
+              "menuId": 1819,
+              "source": "/basic/storage/position"
+            },
+            "children": []
+          },
+          {
+            "title": "货位定义",
+            "path": [
+              "仓储",
+              "基础设置",
+              "货位定义"
+            ],
+            "route": {
+              "path": "/basic/storage/position-config",
+              "name": "basic-storage-position-config",
+              "menuId": 1820,
+              "source": "/basic/storage/position-config"
+            },
+            "children": []
+          },
+          {
+            "title": "容器管理",
+            "path": [
+              "仓储",
+              "基础设置",
+              "容器管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1341",
+              "name": "amis-amis-engine-1341",
+              "menuId": 1823,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "商品容器管理",
+            "path": [
+              "仓储",
+              "基础设置",
+              "商品容器管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1342",
+              "name": "amis-amis-engine-1342",
+              "menuId": 2087,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "温层管理",
+            "path": [
+              "仓储",
+              "基础设置",
+              "温层管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1678",
+              "name": "amis-amis-engine-1678",
+              "menuId": 2860,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "播种墙-配货位管理",
+            "path": [
+              "仓储",
+              "基础设置",
+              "播种墙-配货位管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2660",
+              "name": "amis-amis-engine-2660",
+              "menuId": 10051,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "任务",
+    "path": [
+      "任务"
+    ],
+    "route": {
+      "path": "/amis/amis-engine/564",
+      "name": "",
+      "menuId": 5568,
+      "source": "/iframe-path-5568"
+    },
+    "children": [
+      {
+        "title": "入库任务",
+        "path": [
+          "任务",
+          "入库任务"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/564",
+          "name": "amis-amis-engine-564",
+          "menuId": 5570,
+          "source": "/amis/amis-engine/:id"
+        },
+        "children": []
+      },
+      {
+        "title": "上架任务",
+        "path": [
+          "任务",
+          "上架任务"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/565",
+          "name": "amis-amis-engine-565",
+          "menuId": 5571,
+          "source": "/amis/amis-engine/:id"
+        },
+        "children": []
+      },
+      {
+        "title": "拣货任务",
+        "path": [
+          "任务",
+          "拣货任务"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/566",
+          "name": "amis-amis-engine-566",
+          "menuId": 5572,
+          "source": "/amis/amis-engine/:id"
+        },
+        "children": []
+      },
+      {
+        "title": "配货任务",
+        "path": [
+          "任务",
+          "配货任务"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/567",
+          "name": "amis-amis-engine-567",
+          "menuId": 5573,
+          "source": "/amis/amis-engine/:id"
+        },
+        "children": []
+      },
+      {
+        "title": "出库任务",
+        "path": [
+          "任务",
+          "出库任务"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/568",
+          "name": "amis-amis-engine-568",
+          "menuId": 5574,
+          "source": "/amis/amis-engine/:id"
+        },
+        "children": []
+      },
+      {
+        "title": "补货任务",
+        "path": [
+          "任务",
+          "补货任务"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/569",
+          "name": "amis-amis-engine-569",
+          "menuId": 5575,
+          "source": "/amis/amis-engine/:id"
+        },
+        "children": []
+      },
+      {
+        "title": "盘点任务",
+        "path": [
+          "任务",
+          "盘点任务"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/570",
+          "name": "amis-amis-engine-570",
+          "menuId": 5576,
+          "source": "/amis/amis-engine/:id"
+        },
+        "children": []
+      }
+    ]
+  },
+  {
+    "title": "财务",
+    "path": [
+      "财务"
+    ],
+    "route": {
+      "path": "/finance/base",
+      "name": "finance",
+      "menuId": 1667,
+      "source": "/finance"
+    },
+    "children": [
+      {
+        "title": "基础信息",
+        "path": [
+          "财务",
+          "基础信息"
+        ],
+        "route": {
+          "path": "/finance/base/feeItem",
+          "name": "finance-base",
+          "menuId": 1668,
+          "source": "/finance/base"
+        },
+        "children": [
+          {
+            "title": "科目管理",
+            "path": [
+              "财务",
+              "基础信息",
+              "科目管理"
+            ],
+            "route": {
+              "path": "/finance/base/feeItem",
+              "name": "finance-base-feeItem",
+              "menuId": 1670,
+              "source": "/finance/base/feeItem"
+            },
+            "children": []
+          },
+          {
+            "title": "仓库作业费率设置",
+            "path": [
+              "财务",
+              "基础信息",
+              "仓库作业费率设置"
+            ],
+            "route": {
+              "path": "/finance/base/baseOneCharge",
+              "name": "finance-base-baseOneCharge",
+              "menuId": 2100,
+              "source": "/finance/base/baseOneCharge"
+            },
+            "children": []
+          },
+          {
+            "title": "仓储费设置",
+            "path": [
+              "财务",
+              "基础信息",
+              "仓储费设置"
+            ],
+            "route": {
+              "path": "/finance/base/baseStorageCharge",
+              "name": "finance-base-baseStorageCharge",
+              "menuId": 2173,
+              "source": "/finance/base/baseStorageCharge"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "仓储账单",
+        "path": [
+          "财务",
+          "仓储账单"
+        ],
+        "route": {
+          "path": "/finance/fee/payableBill",
+          "name": "finance-collection",
+          "menuId": 2099,
+          "source": "/finance/collection"
+        },
+        "children": [
+          {
+            "title": "账单结算",
+            "path": [
+              "财务",
+              "仓储账单",
+              "账单结算"
+            ],
+            "route": {
+              "path": "/finance/fee/payableBill",
+              "name": "finance-fee-payableBill",
+              "menuId": 2105,
+              "source": "/finance/fee/payableBill"
+            },
+            "children": []
+          },
+          {
+            "title": "对账单查询",
+            "path": [
+              "财务",
+              "仓储账单",
+              "对账单查询"
+            ],
+            "route": {
+              "path": "/finance/fee/statement",
+              "name": "finance-fee-statement",
+              "menuId": 2171,
+              "source": "/finance/fee/statement"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "绩效考核",
+        "path": [
+          "财务",
+          "绩效考核"
+        ],
+        "route": {
+          "path": "/finance/performance/item",
+          "name": "finance-performance",
+          "menuId": 2167,
+          "source": "/finance/performance"
+        },
+        "children": [
+          {
+            "title": "考核科目",
+            "path": [
+              "财务",
+              "绩效考核",
+              "考核科目"
+            ],
+            "route": {
+              "path": "/finance/performance/item",
+              "name": "finance-performance-item",
+              "menuId": 2168,
+              "source": "/finance/performance/item"
+            },
+            "children": []
+          },
+          {
+            "title": "考核模板",
+            "path": [
+              "财务",
+              "绩效考核",
+              "考核模板"
+            ],
+            "route": {
+              "path": "/finance/performance/template",
+              "name": "finance-performance-template",
+              "menuId": 2169,
+              "source": "/finance/performance/template"
+            },
+            "children": []
+          },
+          {
+            "title": "人员绩效流水",
+            "path": [
+              "财务",
+              "绩效考核",
+              "人员绩效流水"
+            ],
+            "route": {
+              "path": "/finance/performance/flow",
+              "name": "finance-performance-flow",
+              "menuId": 2170,
+              "source": "/finance/performance/flow"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "发票管理",
+        "path": [
+          "财务",
+          "发票管理"
+        ],
+        "route": {
+          "path": "/finance/invoice/orderInvoice",
+          "name": "finance-invoice",
+          "menuId": 2151,
+          "source": "/finance/invoice"
+        },
+        "children": [
+          {
+            "title": "待开票列表",
+            "path": [
+              "财务",
+              "发票管理",
+              "待开票列表"
+            ],
+            "route": {
+              "path": "/finance/invoice/orderInvoice",
+              "name": "finance-invoice-orderInvoice",
+              "menuId": 2154,
+              "source": "/finance/invoice/orderInvoice"
+            },
+            "children": []
+          },
+          {
+            "title": "开票管理",
+            "path": [
+              "财务",
+              "发票管理",
+              "开票管理"
+            ],
+            "route": {
+              "path": "/finance/base/invoice",
+              "name": "finance-base-invoice",
+              "menuId": 2155,
+              "source": "/finance/base/invoice"
+            },
+            "children": []
+          },
+          {
+            "title": "开票信息",
+            "path": [
+              "财务",
+              "发票管理",
+              "开票信息"
+            ],
+            "route": {
+              "path": "/finance/base/message",
+              "name": "finance-base-message",
+              "menuId": 2156,
+              "source": "/finance/base/message"
+            },
+            "children": []
+          },
+          {
+            "title": "邮寄地址",
+            "path": [
+              "财务",
+              "发票管理",
+              "邮寄地址"
+            ],
+            "route": {
+              "path": "/finance/base/address",
+              "name": "finance-base-address",
+              "menuId": 2157,
+              "source": "/finance/base/address"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "收票管理",
+        "path": [
+          "财务",
+          "收票管理"
+        ],
+        "route": {
+          "path": "/finance/base/receipt",
+          "name": "finance-base-receipt",
+          "menuId": 2159,
+          "source": "/finance/base/receipt"
+        },
+        "children": [
+          {
+            "title": "待收票管理",
+            "path": [
+              "财务",
+              "收票管理",
+              "待收票管理"
+            ],
+            "route": {
+              "path": "/finance/invoice/stayReceipt",
+              "name": "finance-invoice-stayReceipt",
+              "menuId": 2158,
+              "source": "/finance/invoice/stayReceipt"
+            },
+            "children": []
+          },
+          {
+            "title": "收票管理",
+            "path": [
+              "财务",
+              "收票管理",
+              "收票管理"
+            ],
+            "route": {
+              "path": "/finance/base/receipt",
+              "name": "finance-base-receipt",
+              "menuId": 2159,
+              "source": "/finance/base/receipt"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "收付款",
+        "path": [
+          "财务",
+          "收付款"
+        ],
+        "route": {
+          "path": "/finance/biz/payout",
+          "name": "finance-biz",
+          "menuId": 2146,
+          "source": "/finance/biz"
+        },
+        "children": [
+          {
+            "title": "付款单",
+            "path": [
+              "财务",
+              "收付款",
+              "付款单"
+            ],
+            "route": {
+              "path": "/finance/biz/payout",
+              "name": "finance-biz-payout",
+              "menuId": 2147,
+              "source": "/finance/biz/payout"
+            },
+            "children": []
+          },
+          {
+            "title": "收款单",
+            "path": [
+              "财务",
+              "收付款",
+              "收款单"
+            ],
+            "route": {
+              "path": "/finance/biz/receive",
+              "name": "finance-biz-receive",
+              "menuId": 2160,
+              "source": "/finance/biz/receive"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "账户管理",
+        "path": [
+          "财务",
+          "账户管理"
+        ],
+        "route": {
+          "path": "/finance/base/bankAccount",
+          "name": "finance-account",
+          "menuId": 2174,
+          "source": "/finance/account"
+        },
+        "children": [
+          {
+            "title": "银行账户",
+            "path": [
+              "财务",
+              "账户管理",
+              "银行账户"
+            ],
+            "route": {
+              "path": "/finance/base/bankAccount",
+              "name": "finance-base-bankAccount",
+              "menuId": 2175,
+              "source": "/finance/base/bankAccount"
+            },
+            "children": []
+          },
+          {
+            "title": "账户调整",
+            "path": [
+              "财务",
+              "账户管理",
+              "账户调整"
+            ],
+            "route": {
+              "path": "/finance/biz/accountCheck",
+              "name": "finance-biz-accountCheck",
+              "menuId": 2178,
+              "source": "/finance/biz/accountCheck"
+            },
+            "children": []
+          },
+          {
+            "title": "账户流水",
+            "path": [
+              "财务",
+              "账户管理",
+              "账户流水"
+            ],
+            "route": {
+              "path": "/finance/base/flow",
+              "name": "finance-base-flow",
+              "menuId": 2179,
+              "source": "/finance/base/flow"
+            },
+            "children": []
+          },
+          {
+            "title": "账户间存取款",
+            "path": [
+              "财务",
+              "账户管理",
+              "账户间存取款"
+            ],
+            "route": {
+              "path": "/finance/biz/bankBiz",
+              "name": "finance-biz-bankBiz",
+              "menuId": 2182,
+              "source": "/finance/biz/bankBiz"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "规则设置",
+    "path": [
+      "规则设置"
+    ],
+    "route": {
+      "path": "iframe-path-6661",
+      "name": "",
+      "menuId": 6655,
+      "source": "/iframe-path-6655"
+    },
+    "children": [
+      {
+        "title": "入库规则",
+        "path": [
+          "规则设置",
+          "入库规则"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/1379",
+          "name": "",
+          "menuId": 6661,
+          "source": "/iframe-path-6655/iframe-path-6661"
+        },
+        "children": [
+          {
+            "title": "货位推荐规则",
+            "path": [
+              "规则设置",
+              "入库规则",
+              "货位推荐规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1379",
+              "name": "amis-amis-engine-1379",
+              "menuId": 1825,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "质检规则",
+            "path": [
+              "规则设置",
+              "入库规则",
+              "质检规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1380",
+              "name": "amis-amis-engine-1380",
+              "menuId": 6665,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "收货验证规则",
+            "path": [
+              "规则设置",
+              "入库规则",
+              "收货验证规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1387",
+              "name": "amis-amis-engine-1387",
+              "menuId": 6666,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "预到货单规则",
+            "path": [
+              "规则设置",
+              "入库规则",
+              "预到货单规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1393",
+              "name": "amis-amis-engine-1393",
+              "menuId": 6667,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "采购建议规则",
+            "path": [
+              "规则设置",
+              "入库规则",
+              "采购建议规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2356",
+              "name": "amis-amis-engine-2356",
+              "menuId": 755,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "出库规则",
+        "path": [
+          "规则设置",
+          "出库规则"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/1398",
+          "name": "",
+          "menuId": 6662,
+          "source": "/iframe-path-6655/iframe-path-6662"
+        },
+        "children": [
+          {
+            "title": "出库分配规则",
+            "path": [
+              "规则设置",
+              "出库规则",
+              "出库分配规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1398",
+              "name": "amis-amis-engine-1398",
+              "menuId": 6656,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "波次生成规则",
+            "path": [
+              "规则设置",
+              "出库规则",
+              "波次生成规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1399",
+              "name": "amis-amis-engine-1399",
+              "menuId": 6657,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "出库验证规则",
+            "path": [
+              "规则设置",
+              "出库规则",
+              "出库验证规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1402",
+              "name": "amis-amis-engine-1402",
+              "menuId": 6672,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "复核装箱规则",
+            "path": [
+              "规则设置",
+              "出库规则",
+              "复核装箱规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1404",
+              "name": "amis-amis-engine-1404",
+              "menuId": 6674,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "箱型推荐规则",
+            "path": [
+              "规则设置",
+              "出库规则",
+              "箱型推荐规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1405",
+              "name": "amis-amis-engine-1405",
+              "menuId": 6675,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "越库匹配规则",
+            "path": [
+              "规则设置",
+              "出库规则",
+              "越库匹配规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2377",
+              "name": "amis-amis-engine-2377",
+              "menuId": 9830,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "出库单规则",
+            "path": [
+              "规则设置",
+              "出库规则",
+              "出库单规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2658",
+              "name": "amis-amis-engine-2658",
+              "menuId": 10049,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "配货位匹配规则",
+            "path": [
+              "规则设置",
+              "出库规则",
+              "配货位匹配规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2659",
+              "name": "amis-amis-engine-2659",
+              "menuId": 10050,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "库内操作",
+        "path": [
+          "规则设置",
+          "库内操作"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/1542",
+          "name": "",
+          "menuId": 6663,
+          "source": "/iframe-path-6655/iframe-path-6663"
+        },
+        "children": [
+          {
+            "title": "补货规则",
+            "path": [
+              "规则设置",
+              "库内操作",
+              "补货规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1542",
+              "name": "amis-amis-engine-1542",
+              "menuId": 6658,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "盘点规则",
+            "path": [
+              "规则设置",
+              "库内操作",
+              "盘点规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1543",
+              "name": "amis-amis-engine-1543",
+              "menuId": 6676,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "盘点差异规则",
+            "path": [
+              "规则设置",
+              "库内操作",
+              "盘点差异规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1569",
+              "name": "amis-amis-engine-1569",
+              "menuId": 6677,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "随机盘点规则",
+            "path": [
+              "规则设置",
+              "库内操作",
+              "随机盘点规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1570",
+              "name": "amis-amis-engine-1570",
+              "menuId": 6678,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "基础规则",
+        "path": [
+          "规则设置",
+          "基础规则"
+        ],
+        "route": {
+          "path": "/sys/flow/scene",
+          "name": "",
+          "menuId": 6664,
+          "source": "/iframe-path-6655/iframe-path-6664"
+        },
+        "children": [
+          {
+            "title": "WMS流程场景",
+            "path": [
+              "规则设置",
+              "基础规则",
+              "WMS流程场景"
+            ],
+            "route": {
+              "path": "/sys/flow/scene",
+              "name": "sys-flow-scene",
+              "menuId": 2851,
+              "source": "/sys/flow/scene"
+            },
+            "children": []
+          },
+          {
+            "title": "WMS流程方案",
+            "path": [
+              "规则设置",
+              "基础规则",
+              "WMS流程方案"
+            ],
+            "route": {
+              "path": "/sys/flow/scheme",
+              "name": "sys-flow-scheme",
+              "menuId": 2850,
+              "source": "/sys/flow/scheme"
+            },
+            "children": []
+          },
+          {
+            "title": "单据编码规则",
+            "path": [
+              "规则设置",
+              "基础规则",
+              "单据编码规则"
+            ],
+            "route": {
+              "path": "/system/dataHandler/codeRegular",
+              "name": "system-dataHandler-codeRegular",
+              "menuId": 1055,
+              "source": "/system/dataHandler/codeRegular"
+            },
+            "children": []
+          },
+          {
+            "title": "波次拣货人分配规则",
+            "path": [
+              "规则设置",
+              "基础规则",
+              "波次拣货人分配规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2608",
+              "name": "amis-amis-engine-2608",
+              "menuId": 9980,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "出库任务操作人规则",
+            "path": [
+              "规则设置",
+              "基础规则",
+              "出库任务操作人规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2355",
+              "name": "amis-amis-engine-2355",
+              "menuId": 692,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "搜索精确匹配字段规则",
+            "path": [
+              "规则设置",
+              "基础规则",
+              "搜索精确匹配字段规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2359",
+              "name": "amis-amis-engine-2359",
+              "menuId": 703,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "序列号解析规则",
+            "path": [
+              "规则设置",
+              "基础规则",
+              "序列号解析规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1671",
+              "name": "amis-amis-engine-1671",
+              "menuId": 6659,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "约束设置",
+            "path": [
+              "规则设置",
+              "基础规则",
+              "约束设置"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1672",
+              "name": "amis-amis-engine-1672",
+              "menuId": 6679,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "智能禁忌规则",
+            "path": [
+              "规则设置",
+              "基础规则",
+              "智能禁忌规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2487",
+              "name": "amis-amis-engine-2487",
+              "menuId": 9875,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "智能分析规则",
+            "path": [
+              "规则设置",
+              "基础规则",
+              "智能分析规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2558",
+              "name": "amis-amis-engine-2558",
+              "menuId": 9951,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "外部ERP规则",
+            "path": [
+              "规则设置",
+              "基础规则",
+              "外部ERP规则"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2644",
+              "name": "amis-amis-engine-2644",
+              "menuId": 10016,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "流程中心",
+    "path": [
+      "流程中心"
+    ],
+    "route": {
+      "path": "/flow/manager",
+      "name": "flow",
+      "menuId": 5,
+      "source": "/flow"
+    },
+    "children": [
+      {
+        "title": "流程管理",
+        "path": [
+          "流程中心",
+          "流程管理"
+        ],
+        "route": {
+          "path": "/workflow/category/index",
+          "name": "flow-manager",
+          "menuId": 1048,
+          "source": "/flow/manager"
+        },
+        "children": [
+          {
+            "title": "流程分类",
+            "path": [
+              "流程中心",
+              "流程管理",
+              "流程分类"
+            ],
+            "route": {
+              "path": "/workflow/category/index",
+              "name": "workflow-category-index",
+              "menuId": 1046,
+              "source": "/workflow/category/index"
+            },
+            "children": []
+          },
+          {
+            "title": "表单配置",
+            "path": [
+              "流程中心",
+              "流程管理",
+              "表单配置"
+            ],
+            "route": {
+              "path": "/workflow/form/index",
+              "name": "workflow-form-index",
+              "menuId": 1615,
+              "source": "/workflow/form/index"
+            },
+            "children": []
+          },
+          {
+            "title": "流程模型",
+            "path": [
+              "流程中心",
+              "流程管理",
+              "流程模型"
+            ],
+            "route": {
+              "path": "/workflow/model/index",
+              "name": "workflow-model-index",
+              "menuId": 1614,
+              "source": "/workflow/model/index"
+            },
+            "children": []
+          },
+          {
+            "title": "部署管理",
+            "path": [
+              "流程中心",
+              "流程管理",
+              "部署管理"
+            ],
+            "route": {
+              "path": "/workflow/deploy/index",
+              "name": "workflow-deploy-index",
+              "menuId": 1613,
+              "source": "/workflow/deploy/index"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "流程办公",
+        "path": [
+          "流程中心",
+          "流程办公"
+        ],
+        "route": {
+          "path": "/workflow/work/initiate",
+          "name": "flow-office",
+          "menuId": 1047,
+          "source": "/flow/office"
+        },
+        "children": [
+          {
+            "title": "流程发起",
+            "path": [
+              "流程中心",
+              "流程办公",
+              "流程发起"
+            ],
+            "route": {
+              "path": "/workflow/work/initiate",
+              "name": "workflow-work-initiate",
+              "menuId": 1612,
+              "source": "/workflow/work/initiate"
+            },
+            "children": []
+          },
+          {
+            "title": "我的流程",
+            "path": [
+              "流程中心",
+              "流程办公",
+              "我的流程"
+            ],
+            "route": {
+              "path": "/workflow/work/own",
+              "name": "workflow-work-own",
+              "menuId": 1610,
+              "source": "/workflow/work/own"
+            },
+            "children": []
+          },
+          {
+            "title": "待办任务",
+            "path": [
+              "流程中心",
+              "流程办公",
+              "待办任务"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2454",
+              "name": "amis-amis-engine-2454",
+              "menuId": 1609,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "待签任务",
+            "path": [
+              "流程中心",
+              "流程办公",
+              "待签任务"
+            ],
+            "route": {
+              "path": "/workflow/work/claim",
+              "name": "workflow-work-claim",
+              "menuId": 1608,
+              "source": "/workflow/work/claim"
+            },
+            "children": []
+          },
+          {
+            "title": "已办任务",
+            "path": [
+              "流程中心",
+              "流程办公",
+              "已办任务"
+            ],
+            "route": {
+              "path": "/workflow/work/finished",
+              "name": "workflow-work-finished",
+              "menuId": 1607,
+              "source": "/workflow/work/finished"
+            },
+            "children": []
+          },
+          {
+            "title": "抄送我的",
+            "path": [
+              "流程中心",
+              "流程办公",
+              "抄送我的"
+            ],
+            "route": {
+              "path": "/workflow/work/copy",
+              "name": "workflow-work-copy",
+              "menuId": 1606,
+              "source": "/workflow/work/copy"
+            },
+            "children": []
+          },
+          {
+            "title": "全部流程",
+            "path": [
+              "流程中心",
+              "流程办公",
+              "全部流程"
+            ],
+            "route": {
+              "path": "/workflow/work/all",
+              "name": "workflow-work-all",
+              "menuId": 2335,
+              "source": "/workflow/work/all"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "质检中心",
+    "path": [
+      "质检中心"
+    ],
+    "route": {
+      "path": "/amis-01",
+      "name": "qc",
+      "menuId": 758,
+      "source": "/qc"
+    },
+    "children": [
+      {
+        "title": "工作台",
+        "path": [
+          "质检中心",
+          "工作台"
+        ],
+        "route": {
+          "path": "/amis-01",
+          "name": "amis-01",
+          "menuId": 759,
+          "source": "/amis/amis-engine/:id"
+        },
+        "children": [
+          {
+            "title": "质检概览",
+            "path": [
+              "质检中心",
+              "工作台",
+              "质检概览"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2349",
+              "name": "amis-amis-engine-2349",
+              "menuId": 760,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "配置中心",
+        "path": [
+          "质检中心",
+          "配置中心"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/2350",
+          "name": "tms-vehicle-preservePlan",
+          "menuId": 761,
+          "source": "/tms/vehicle/preservePlan"
+        },
+        "children": [
+          {
+            "title": "质检模板",
+            "path": [
+              "质检中心",
+              "配置中心",
+              "质检模板"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2350",
+              "name": "amis-amis-engine-2350",
+              "menuId": 762,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "质检节点配置",
+            "path": [
+              "质检中心",
+              "配置中心",
+              "质检节点配置"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2362",
+              "name": "amis-amis-engine-2362",
+              "menuId": 763,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "抽样规范",
+            "path": [
+              "质检中心",
+              "配置中心",
+              "抽样规范"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2361",
+              "name": "amis-amis-engine-2361",
+              "menuId": 764,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "供应商质量分级",
+            "path": [
+              "质检中心",
+              "配置中心",
+              "供应商质量分级"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2363",
+              "name": "amis-amis-engine-2363",
+              "menuId": 765,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "红线与异常策略",
+            "path": [
+              "质检中心",
+              "配置中心",
+              "红线与异常策略"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2365",
+              "name": "amis-amis-engine-2365",
+              "menuId": 766,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "业务绑定配置",
+            "path": [
+              "质检中心",
+              "配置中心",
+              "业务绑定配置"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2366",
+              "name": "amis-amis-engine-2366",
+              "menuId": 767,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "质检作业",
+        "path": [
+          "质检中心",
+          "质检作业"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/2352",
+          "name": "tms-customer-wayBillException",
+          "menuId": 769,
+          "source": "/tms/customer/wayBillException"
+        },
+        "children": [
+          {
+            "title": "质检任务",
+            "path": [
+              "质检中心",
+              "质检作业",
+              "质检任务"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2352",
+              "name": "amis-amis-engine-2352",
+              "menuId": 770,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "质检异常处理",
+            "path": [
+              "质检中心",
+              "质检作业",
+              "质检异常处理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2364",
+              "name": "amis-amis-engine-2364",
+              "menuId": 1929,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "冻结记录",
+            "path": [
+              "质检中心",
+              "质检作业",
+              "冻结记录"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2372",
+              "name": "amis-amis-engine-2372",
+              "menuId": 772,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "库内巡检",
+        "path": [
+          "质检中心",
+          "库内巡检"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/2591",
+          "name": "",
+          "menuId": 773,
+          "source": "/qc/iframe-path-773"
+        },
+        "children": [
+          {
+            "title": "巡检任务",
+            "path": [
+              "质检中心",
+              "库内巡检",
+              "巡检任务"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2591",
+              "name": "amis-amis-engine-2591",
+              "menuId": 1932,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "巡检执行记录",
+            "path": [
+              "质检中心",
+              "库内巡检",
+              "巡检执行记录"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2662",
+              "name": "amis-amis-engine-2662",
+              "menuId": 1933,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "统计",
+    "path": [
+      "统计"
+    ],
+    "route": {
+      "path": "/stat/base",
+      "name": "stat",
+      "menuId": 105,
+      "source": "/stat"
+    },
+    "children": [
+      {
+        "title": "数据监控",
+        "path": [
+          "统计",
+          "数据监控"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/3480",
+          "name": "stat-base",
+          "menuId": 2072,
+          "source": "/stat/base"
+        },
+        "children": [
+          {
+            "title": "保质期预警",
+            "path": [
+              "统计",
+              "数据监控",
+              "保质期预警"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/3480",
+              "name": "amis-amis-engine-3480",
+              "menuId": 2073,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "库龄预警",
+            "path": [
+              "统计",
+              "数据监控",
+              "库龄预警"
+            ],
+            "route": {
+              "path": "/inventory/stat/warning",
+              "name": "inventory-stat-warning",
+              "menuId": 2074,
+              "source": "/inventory/stat/warning"
+            },
+            "children": []
+          },
+          {
+            "title": "货位最低库存预警",
+            "path": [
+              "统计",
+              "数据监控",
+              "货位最低库存预警"
+            ],
+            "route": {
+              "path": "/inventory/stat/lower",
+              "name": "inventory-stat-lower",
+              "menuId": 2075,
+              "source": "/inventory/stat/lower"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "入库查询",
+        "path": [
+          "统计",
+          "入库查询"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/10229",
+          "name": "stat-in",
+          "menuId": 1028,
+          "source": "/stat/in"
+        },
+        "children": [
+          {
+            "title": "入库计划明细查询",
+            "path": [
+              "统计",
+              "入库查询",
+              "入库计划明细查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/10229",
+              "name": "amis-amis-engine-10229",
+              "menuId": 500,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "残品入库明细查询",
+            "path": [
+              "统计",
+              "入库查询",
+              "残品入库明细查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/10228",
+              "name": "amis-amis-engine-10228",
+              "menuId": 501,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "预到货单明细查询",
+            "path": [
+              "统计",
+              "入库查询",
+              "预到货单明细查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/10224",
+              "name": "amis-amis-engine-10224",
+              "menuId": 1639,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "入库记录明细查询",
+            "path": [
+              "统计",
+              "入库查询",
+              "入库记录明细查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/10225",
+              "name": "amis-amis-engine-10225",
+              "menuId": 1640,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "上架记录明细查询",
+            "path": [
+              "统计",
+              "入库查询",
+              "上架记录明细查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/10226",
+              "name": "amis-amis-engine-10226",
+              "menuId": 1653,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "到货退货明细查询",
+            "path": [
+              "统计",
+              "入库查询",
+              "到货退货明细查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/10227",
+              "name": "amis-amis-engine-10227",
+              "menuId": 1673,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "出库查询",
+        "path": [
+          "统计",
+          "出库查询"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/10220",
+          "name": "stat-out",
+          "menuId": 1027,
+          "source": "/stat/out"
+        },
+        "children": [
+          {
+            "title": "出库计划明细查询",
+            "path": [
+              "统计",
+              "出库查询",
+              "出库计划明细查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/10220",
+              "name": "amis-amis-engine-10220",
+              "menuId": 1674,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "出库单明细查询",
+            "path": [
+              "统计",
+              "出库查询",
+              "出库单明细查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/10221",
+              "name": "amis-amis-engine-10221",
+              "menuId": 1675,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "出库记录明细查询",
+            "path": [
+              "统计",
+              "出库查询",
+              "出库记录明细查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/10223",
+              "name": "amis-amis-engine-10223",
+              "menuId": 1883,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "拣货下架明细查询",
+            "path": [
+              "统计",
+              "出库查询",
+              "拣货下架明细查询"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/10222",
+              "name": "amis-amis-engine-10222",
+              "menuId": 1676,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "商品出库同比",
+            "path": [
+              "统计",
+              "出库查询",
+              "商品出库同比"
+            ],
+            "route": {
+              "path": "/site/user/baskreport/product-out-yoy",
+              "name": "baskreport-product-out-yoy",
+              "menuId": -1,
+              "source": "/site/user/baskreport/product-out-yoy"
+            },
+            "children": []
+          },
+          {
+            "title": "商品出库环比",
+            "path": [
+              "统计",
+              "出库查询",
+              "商品出库环比"
+            ],
+            "route": {
+              "path": "/site/user/baskreport/product-out-qoq",
+              "name": "baskreport-product-out-qoq",
+              "menuId": -1,
+              "source": "/site/user/baskreport/product-out-qoq"
+            },
+            "children": []
+          },
+          {
+            "title": "商品出库排名",
+            "path": [
+              "统计",
+              "出库查询",
+              "商品出库排名"
+            ],
+            "route": {
+              "path": "/site/user/baskreport/product-out-rank",
+              "name": "baskreport-product-out-rank",
+              "menuId": -1,
+              "source": "/site/user/baskreport/product-out-rank"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "库存操作",
+        "path": [
+          "统计",
+          "库存操作"
+        ],
+        "route": {
+          "path": "/inventory/scan/inventory-transfer",
+          "name": "inventory-operation-",
+          "menuId": 1015,
+          "source": "/inventory/operation/"
+        },
+        "children": [
+          {
+            "title": "货位转移明细查询",
+            "path": [
+              "统计",
+              "库存操作",
+              "货位转移明细查询"
+            ],
+            "route": {
+              "path": "/inventory/stat/positionTransferDetail",
+              "name": "inventory-stat-positionTransferDetail",
+              "menuId": 2056,
+              "source": "/inventory/stat/positionTransferDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "盘点单明细查询",
+            "path": [
+              "统计",
+              "库存操作",
+              "盘点单明细查询"
+            ],
+            "route": {
+              "path": "/inventory/stat/checkDetail",
+              "name": "inventory-stat-checkDetail",
+              "menuId": 2057,
+              "source": "/inventory/stat/checkDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "盈亏单明细查询",
+            "path": [
+              "统计",
+              "库存操作",
+              "盈亏单明细查询"
+            ],
+            "route": {
+              "path": "/inventory/stat/profitLossDetail",
+              "name": "inventory-stat-profitLossDetail",
+              "menuId": 2058,
+              "source": "/inventory/stat/profitLossDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "其他入库明细查询",
+            "path": [
+              "统计",
+              "库存操作",
+              "其他入库明细查询"
+            ],
+            "route": {
+              "path": "/inventory/stat/enterDetail",
+              "name": "inventory-stat-enterDetail",
+              "menuId": 2059,
+              "source": "/inventory/stat/enterDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "其他出库明细查询",
+            "path": [
+              "统计",
+              "库存操作",
+              "其他出库明细查询"
+            ],
+            "route": {
+              "path": "/inventory/stat/outerDetail",
+              "name": "inventory-stat-outerDetail",
+              "menuId": 2060,
+              "source": "/inventory/stat/outerDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "库存成本调整明细",
+            "path": [
+              "统计",
+              "库存操作",
+              "库存成本调整明细"
+            ],
+            "route": {
+              "path": "/inventory/stat/purchasePriceAdjustDetail",
+              "name": "inventory-stat-purchasePriceAdjustDetail",
+              "menuId": 2061,
+              "source": "/inventory/stat/purchasePriceAdjustDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "库存调整明细",
+            "path": [
+              "统计",
+              "库存操作",
+              "库存调整明细"
+            ],
+            "route": {
+              "path": "/inventory/stat/adjustDetail",
+              "name": "inventory-stat-adjustDetail",
+              "menuId": 2066,
+              "source": "/inventory/stat/adjustDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "货主过户明细",
+            "path": [
+              "统计",
+              "库存操作",
+              "货主过户明细"
+            ],
+            "route": {
+              "path": "/inventory/stat/consignorTransferDetail",
+              "name": "inventory-stat-consignorTransferDetail",
+              "menuId": 2068,
+              "source": "/inventory/stat/consignorTransferDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "效期信息明细",
+            "path": [
+              "统计",
+              "库存操作",
+              "效期信息明细"
+            ],
+            "route": {
+              "path": "/inventory/stat/validAdjustDetail",
+              "name": "inventory-stat-validAdjustDetail",
+              "menuId": 2069,
+              "source": "/inventory/stat/validAdjustDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "商品拆装入库明细",
+            "path": [
+              "统计",
+              "库存操作",
+              "商品拆装入库明细"
+            ],
+            "route": {
+              "path": "/inventory/stat/assembleEnterDetail",
+              "name": "inventory-stat-assembleEnterDetail",
+              "menuId": 2070,
+              "source": "/inventory/stat/assembleEnterDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "商品拆装出库明细",
+            "path": [
+              "统计",
+              "库存操作",
+              "商品拆装出库明细"
+            ],
+            "route": {
+              "path": "/inventory/stat/assembleOuterDetail",
+              "name": "inventory-stat-assembleOuterDetail",
+              "menuId": 2071,
+              "source": "/inventory/stat/assembleOuterDetail"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "容器管理",
+        "path": [
+          "统计",
+          "容器管理"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/1341",
+          "name": "amis-amis-engine-1341",
+          "menuId": 1823,
+          "source": "/amis/amis-engine/:id"
+        },
+        "children": [
+          {
+            "title": "容器借出明细",
+            "path": [
+              "统计",
+              "容器管理",
+              "容器借出明细"
+            ],
+            "route": {
+              "path": "/inventory/plate/plateOutDetail",
+              "name": "inventory-plate-plateOutDetail",
+              "menuId": 2107,
+              "source": "/inventory/plate/plateOutDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "容器归还明细",
+            "path": [
+              "统计",
+              "容器管理",
+              "容器归还明细"
+            ],
+            "route": {
+              "path": "/inventory/plate/plateInCost",
+              "name": "inventory-plate-plateInCost",
+              "menuId": 2108,
+              "source": "/inventory/plate/plateInCost"
+            },
+            "children": []
+          },
+          {
+            "title": "容器返厂明细",
+            "path": [
+              "统计",
+              "容器管理",
+              "容器返厂明细"
+            ],
+            "route": {
+              "path": "/inventory/plate/plateReturnOut",
+              "name": "inventory-plate-plateReturnOut",
+              "menuId": 2109,
+              "source": "/inventory/plate/plateReturnOut"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "BI报表",
+        "path": [
+          "统计",
+          "BI报表"
+        ],
+        "route": {
+          "path": "/tms/waybill/shipping-details",
+          "name": "stat-bi-report",
+          "menuId": 2092,
+          "source": "/stat/bi-report"
+        },
+        "children": [
+          {
+            "title": "发货明细",
+            "path": [
+              "统计",
+              "BI报表",
+              "发货明细"
+            ],
+            "route": {
+              "path": "/tms/waybill/shipping-details",
+              "name": "tms-waybill-shipping-details",
+              "menuId": 2162,
+              "source": "/tms/waybill/shipping-details"
+            },
+            "children": []
+          },
+          {
+            "title": "赔付酒统计表",
+            "path": [
+              "统计",
+              "BI报表",
+              "赔付酒统计表"
+            ],
+            "route": {
+              "path": "/outbound/stat/compensation-alcohol",
+              "name": "outbound-stat-compensation-alcohol",
+              "menuId": 2164,
+              "source": "/outbound/stat/compensation-alcohol"
+            },
+            "children": []
+          },
+          {
+            "title": "空桶结算表",
+            "path": [
+              "统计",
+              "BI报表",
+              "空桶结算表"
+            ],
+            "route": {
+              "path": "/inventory/plate/emptyBucketSettlement",
+              "name": "inventory-plate-emptyBucketSettlement",
+              "menuId": 2181,
+              "source": "/inventory/plate/emptyBucketSettlement"
+            },
+            "children": []
+          },
+          {
+            "title": "返空桶统计",
+            "path": [
+              "统计",
+              "BI报表",
+              "返空桶统计"
+            ],
+            "route": {
+              "path": "/inventory/plate/returnEmptyStatistics",
+              "name": "inventory-plate-returnEmptyStatistics",
+              "menuId": 2183,
+              "source": "/inventory/plate/returnEmptyStatistics"
+            },
+            "children": []
+          },
+          {
+            "title": "商品出入库日报",
+            "path": [
+              "统计",
+              "BI报表",
+              "商品出入库日报"
+            ],
+            "route": {
+              "path": "/stat/inventory-report/product-outin-daily",
+              "name": "stat-inventory-report-product-outin-daily",
+              "menuId": 2184,
+              "source": "/stat/inventory-report/product-outin-daily"
+            },
+            "children": []
+          },
+          {
+            "title": "促销品出入库日报",
+            "path": [
+              "统计",
+              "BI报表",
+              "促销品出入库日报"
+            ],
+            "route": {
+              "path": "/stat/inventory-report/product-promo-outin-daily",
+              "name": "stat-inventory-report-product-promo-outin-daily",
+              "menuId": 2185,
+              "source": "/stat/inventory-report/product-promo-outin-daily"
+            },
+            "children": []
+          },
+          {
+            "title": "促销品出入库月报",
+            "path": [
+              "统计",
+              "BI报表",
+              "促销品出入库月报"
+            ],
+            "route": {
+              "path": "/stat/inventory-report/product-promo-outin-moily",
+              "name": "stat-inventory-report-product-promo-outin-moily",
+              "menuId": 2186,
+              "source": "/stat/inventory-report/product-promo-outin-moily"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "库存统计",
+        "path": [
+          "统计",
+          "库存统计"
+        ],
+        "route": {
+          "path": "/inventory/stat/storageDay",
+          "name": "stat-inventory-report",
+          "menuId": 2101,
+          "source": "/stat/inventory-report"
+        },
+        "children": [
+          {
+            "title": "每日库存快照",
+            "path": [
+              "统计",
+              "库存统计",
+              "每日库存快照"
+            ],
+            "route": {
+              "path": "/inventory/stat/storageDay",
+              "name": "inventory-stat-storageDay",
+              "menuId": 2102,
+              "source": "/inventory/stat/storageDay"
+            },
+            "children": []
+          },
+          {
+            "title": "每日库存快照明细",
+            "path": [
+              "统计",
+              "库存统计",
+              "每日库存快照明细"
+            ],
+            "route": {
+              "path": "/inventory/stat/storageDayDetail",
+              "name": "inventory-stat-storageDayDetail",
+              "menuId": 2103,
+              "source": "/inventory/stat/storageDayDetail"
+            },
+            "children": []
+          },
+          {
+            "title": "商品库存周转率",
+            "path": [
+              "统计",
+              "库存统计",
+              "商品库存周转率"
+            ],
+            "route": {
+              "path": "/site/user/baskreport/product-stock-report",
+              "name": "baskreport-product-stock-report",
+              "menuId": -1,
+              "source": "/site/user/baskreport/product-stock-report"
+            },
+            "children": []
+          },
+          {
+            "title": "品类库存周转率",
+            "path": [
+              "统计",
+              "库存统计",
+              "品类库存周转率"
+            ],
+            "route": {
+              "path": "/site/user/baskreport/type-stock-report",
+              "name": "baskreport-type-stock-report",
+              "menuId": -1,
+              "source": "/site/user/baskreport/type-stock-report"
+            },
+            "children": []
+          },
+          {
+            "title": "进销存报表",
+            "path": [
+              "统计",
+              "库存统计",
+              "进销存报表"
+            ],
+            "route": {
+              "path": "/site/user/baskreport/inventory-report",
+              "name": "baskreport-inventory-report",
+              "menuId": -1,
+              "source": "/site/user/baskreport/inventory-report"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "接口",
+    "path": [
+      "接口"
+    ],
+    "route": {
+      "path": "/erp",
+      "name": "internal",
+      "menuId": 2123,
+      "source": "/internal"
+    },
+    "children": [
+      {
+        "title": "接口任务推送",
+        "path": [
+          "接口",
+          "接口任务推送"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/175",
+          "name": "erp",
+          "menuId": 104,
+          "source": "/erp"
+        },
+        "children": [
+          {
+            "title": "任务执行",
+            "path": [
+              "接口",
+              "接口任务推送",
+              "任务执行"
+            ],
+            "route": null,
+            "children": []
+          },
+          {
+            "title": "任务日志",
+            "path": [
+              "接口",
+              "接口任务推送",
+              "任务日志"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/174",
+              "name": "amis-amis-engine-175",
+              "menuId": 1962,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "任务配置",
+            "path": [
+              "接口",
+              "接口任务推送",
+              "任务配置"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/173",
+              "name": "amis-amis-engine-173",
+              "menuId": 1963,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "账号设置",
+            "path": [
+              "接口",
+              "接口任务推送",
+              "账号设置"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2648",
+              "name": "amis-amis-engine-2648",
+              "menuId": 546,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "webhook快照",
+            "path": [
+              "接口",
+              "接口任务推送",
+              "webhook快照"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2371",
+              "name": "amis-amis-engine-2371",
+              "menuId": 700,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "国内物流",
+        "path": [
+          "接口",
+          "国内物流"
+        ],
+        "route": {
+          "path": "/tms/express/route",
+          "name": "tms-express",
+          "menuId": 2127,
+          "source": "/tms/express"
+        },
+        "children": [
+          {
+            "title": "快递路由",
+            "path": [
+              "接口",
+              "国内物流",
+              "快递路由"
+            ],
+            "route": {
+              "path": "/tms/express/route",
+              "name": "tms-express-route",
+              "menuId": 2126,
+              "source": "/tms/express/route"
+            },
+            "children": []
+          },
+          {
+            "title": "圆通账号设置",
+            "path": [
+              "接口",
+              "国内物流",
+              "圆通账号设置"
+            ],
+            "route": {
+              "path": "/tms/express/base-yto",
+              "name": "tms-express-base-yto",
+              "menuId": 2124,
+              "source": "/tms/express/base-yto"
+            },
+            "children": []
+          },
+          {
+            "title": "圆通单号获取",
+            "path": [
+              "接口",
+              "国内物流",
+              "圆通单号获取"
+            ],
+            "route": {
+              "path": "/tms/express/bill-yto",
+              "name": "tms-express-bill-yto",
+              "menuId": 2125,
+              "source": "/tms/express/bill-yto"
+            },
+            "children": []
+          },
+          {
+            "title": "中通账号设置",
+            "path": [
+              "接口",
+              "国内物流",
+              "中通账号设置"
+            ],
+            "route": {
+              "path": "/tms/express/base-zto",
+              "name": "tms-express-base-zto",
+              "menuId": 2128,
+              "source": "/tms/express/base-zto"
+            },
+            "children": []
+          },
+          {
+            "title": "中通单号获取",
+            "path": [
+              "接口",
+              "国内物流",
+              "中通单号获取"
+            ],
+            "route": {
+              "path": "/tms/express/bill-zto",
+              "name": "tms-express-bill-zto",
+              "menuId": 2137,
+              "source": "/tms/express/bill-zto"
+            },
+            "children": []
+          },
+          {
+            "title": "顺丰账号设置",
+            "path": [
+              "接口",
+              "国内物流",
+              "顺丰账号设置"
+            ],
+            "route": {
+              "path": "/tms/express/base-sf",
+              "name": "tms-express-base-sf",
+              "menuId": 2129,
+              "source": "/tms/express/base-sf"
+            },
+            "children": []
+          },
+          {
+            "title": "顺丰单号获取",
+            "path": [
+              "接口",
+              "国内物流",
+              "顺丰单号获取"
+            ],
+            "route": {
+              "path": "/tms/express/bill-sf",
+              "name": "tms-express-bill-sf",
+              "menuId": 2138,
+              "source": "/tms/express/bill-sf"
+            },
+            "children": []
+          },
+          {
+            "title": "申通账号设置",
+            "path": [
+              "接口",
+              "国内物流",
+              "申通账号设置"
+            ],
+            "route": {
+              "path": "/tms/express/base-sto",
+              "name": "tms-express-base-sto",
+              "menuId": 2130,
+              "source": "/tms/express/base-sto"
+            },
+            "children": []
+          },
+          {
+            "title": "申通单号获取",
+            "path": [
+              "接口",
+              "国内物流",
+              "申通单号获取"
+            ],
+            "route": {
+              "path": "/tms/express/bill-sto",
+              "name": "tms-express-bill-sto",
+              "menuId": 2139,
+              "source": "/tms/express/bill-sto"
+            },
+            "children": []
+          },
+          {
+            "title": "京东账号设置",
+            "path": [
+              "接口",
+              "国内物流",
+              "京东账号设置"
+            ],
+            "route": {
+              "path": "/tms/express/base-jd",
+              "name": "tms-express-base-jd",
+              "menuId": 2131,
+              "source": "/tms/express/base-jd"
+            },
+            "children": []
+          },
+          {
+            "title": "京东单号获取",
+            "path": [
+              "接口",
+              "国内物流",
+              "京东单号获取"
+            ],
+            "route": {
+              "path": "/tms/express/bill-jd",
+              "name": "tms-express-bill-jd",
+              "menuId": 2140,
+              "source": "/tms/express/bill-jd"
+            },
+            "children": []
+          },
+          {
+            "title": "菜鸟账号设置",
+            "path": [
+              "接口",
+              "国内物流",
+              "菜鸟账号设置"
+            ],
+            "route": {
+              "path": "/tms/express/base-cn",
+              "name": "tms-express-base-cn",
+              "menuId": 2132,
+              "source": "/tms/express/base-cn"
+            },
+            "children": []
+          },
+          {
+            "title": "菜鸟单号获取",
+            "path": [
+              "接口",
+              "国内物流",
+              "菜鸟单号获取"
+            ],
+            "route": {
+              "path": "/tms/express/bill-cn",
+              "name": "tms-express-bill-cn",
+              "menuId": 2141,
+              "source": "/tms/express/bill-cn"
+            },
+            "children": []
+          },
+          {
+            "title": "快递鸟账号设置",
+            "path": [
+              "接口",
+              "国内物流",
+              "快递鸟账号设置"
+            ],
+            "route": {
+              "path": "/tms/express/base-kdn",
+              "name": "tms-express-base-kdn",
+              "menuId": 2133,
+              "source": "/tms/express/base-kdn"
+            },
+            "children": []
+          },
+          {
+            "title": "快递鸟单号获取",
+            "path": [
+              "接口",
+              "国内物流",
+              "快递鸟单号获取"
+            ],
+            "route": {
+              "path": "/tms/express/bill-kdn",
+              "name": "tms-express-bill-kdn",
+              "menuId": 2142,
+              "source": "/tms/express/bill-kdn"
+            },
+            "children": []
+          },
+          {
+            "title": "百世账号设置",
+            "path": [
+              "接口",
+              "国内物流",
+              "百世账号设置"
+            ],
+            "route": {
+              "path": "/tms/express/base-htky",
+              "name": "tms-express-base-htky",
+              "menuId": 2134,
+              "source": "/tms/express/base-htky"
+            },
+            "children": []
+          },
+          {
+            "title": "百世单号获取",
+            "path": [
+              "接口",
+              "国内物流",
+              "百世单号获取"
+            ],
+            "route": {
+              "path": "/tms/express/bill-htky",
+              "name": "tms-express-bill-htky",
+              "menuId": 2143,
+              "source": "/tms/express/bill-htky"
+            },
+            "children": []
+          },
+          {
+            "title": "无忧账号设置",
+            "path": [
+              "接口",
+              "国内物流",
+              "无忧账号设置"
+            ],
+            "route": {
+              "path": "/tms/express/base-wy",
+              "name": "tms-express-base-wy",
+              "menuId": 2135,
+              "source": "/tms/express/base-wy"
+            },
+            "children": []
+          },
+          {
+            "title": "无忧单号获取",
+            "path": [
+              "接口",
+              "国内物流",
+              "无忧单号获取"
+            ],
+            "route": {
+              "path": "/tms/express/bill-wy",
+              "name": "tms-express-bill-wy",
+              "menuId": 2144,
+              "source": "/tms/express/bill-wy"
+            },
+            "children": []
+          },
+          {
+            "title": "新智慧账号设置",
+            "path": [
+              "接口",
+              "国内物流",
+              "新智慧账号设置"
+            ],
+            "route": {
+              "path": "/tms/express/base-nextsls",
+              "name": "tms-express-base-nextsls",
+              "menuId": 2136,
+              "source": "/tms/express/base-nextsls"
+            },
+            "children": []
+          },
+          {
+            "title": "新智慧单号获取",
+            "path": [
+              "接口",
+              "国内物流",
+              "新智慧单号获取"
+            ],
+            "route": {
+              "path": "/tms/express/bill-nextsls",
+              "name": "tms-express-bill-nextsls",
+              "menuId": 2145,
+              "source": "/tms/express/bill-nextsls"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "系统管理",
+    "path": [
+      "系统管理"
+    ],
+    "route": {
+      "path": "/liteflow",
+      "name": "system",
+      "menuId": 3,
+      "source": "/system"
+    },
+    "children": [
+      {
+        "title": "流程编排工具",
+        "path": [
+          "系统管理",
+          "流程编排工具"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/2418",
+          "name": "liteflow",
+          "menuId": 578,
+          "source": "/liteflow"
+        },
+        "children": [
+          {
+            "title": "表达式管理",
+            "path": [
+              "系统管理",
+              "流程编排工具",
+              "表达式管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2418",
+              "name": "amis-amis-engine-2418",
+              "menuId": 580,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "业务流程编排",
+            "path": [
+              "系统管理",
+              "流程编排工具",
+              "业务流程编排"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2416",
+              "name": "amis-amis-engine-2416",
+              "menuId": 691,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "商品管理",
+        "path": [
+          "系统管理",
+          "商品管理"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/1396",
+          "name": "product",
+          "menuId": 1,
+          "source": "/product"
+        },
+        "children": [
+          {
+            "title": "商品信息",
+            "path": [
+              "系统管理",
+              "商品管理",
+              "商品信息"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1396",
+              "name": "amis-amis-engine-1396",
+              "menuId": 1758,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "品牌管理",
+            "path": [
+              "系统管理",
+              "商品管理",
+              "品牌管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1409",
+              "name": "amis-amis-engine-1409",
+              "menuId": 1761,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "商品类别",
+            "path": [
+              "系统管理",
+              "商品管理",
+              "商品类别"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1410",
+              "name": "amis-amis-engine-1410",
+              "menuId": 1763,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "套装组合设置",
+            "path": [
+              "系统管理",
+              "商品管理",
+              "套装组合设置"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1411",
+              "name": "amis-amis-engine-1411",
+              "menuId": 2076,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "防伪标签管理",
+            "path": [
+              "系统管理",
+              "商品管理",
+              "防伪标签管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1412",
+              "name": "amis-amis-engine-1412",
+              "menuId": 2166,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "防伪码列表",
+            "path": [
+              "系统管理",
+              "商品管理",
+              "防伪码列表"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1413",
+              "name": "amis-amis-engine-1413",
+              "menuId": 2172,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "用户及权限",
+        "path": [
+          "系统管理",
+          "用户及权限"
+        ],
+        "route": {
+          "path": "/system/permission/user",
+          "name": "system-permission",
+          "menuId": 114,
+          "source": "/system/permission"
+        },
+        "children": [
+          {
+            "title": "用户管理",
+            "path": [
+              "系统管理",
+              "用户及权限",
+              "用户管理"
+            ],
+            "route": {
+              "path": "/system/permission/user",
+              "name": "system-permission-user",
+              "menuId": 4,
+              "source": "/system/permission/user"
+            },
+            "children": []
+          },
+          {
+            "title": "部门管理",
+            "path": [
+              "系统管理",
+              "用户及权限",
+              "部门管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1529",
+              "name": "amis-amis-engine-1529",
+              "menuId": 1505,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "角色管理",
+            "path": [
+              "系统管理",
+              "用户及权限",
+              "角色管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1528",
+              "name": "amis-amis-engine-1528",
+              "menuId": 1507,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "角色权限设置",
+            "path": [
+              "系统管理",
+              "用户及权限",
+              "角色权限设置"
+            ],
+            "route": {
+              "path": "/system/permission/role-auth",
+              "name": "system-permission-role-auth",
+              "menuId": 1504,
+              "source": "/system/permission/role-auth"
+            },
+            "children": []
+          },
+          {
+            "title": "岗位管理",
+            "path": [
+              "系统管理",
+              "用户及权限",
+              "岗位管理"
+            ],
+            "route": {
+              "path": "/system/permission/post",
+              "name": "system-permission-post",
+              "menuId": 2231,
+              "source": "/system/permission/post"
+            },
+            "children": []
+          },
+          {
+            "title": "部门岗位管理",
+            "path": [
+              "系统管理",
+              "用户及权限",
+              "部门岗位管理"
+            ],
+            "route": {
+              "path": "/system/permission/deptPost",
+              "name": "system-permission-deptPost",
+              "menuId": 2232,
+              "source": "/system/permission/deptPost"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "基础信息",
+        "path": [
+          "系统管理",
+          "基础信息"
+        ],
+        "route": {
+          "path": "/finance/base/feeItem",
+          "name": "finance-base",
+          "menuId": 1668,
+          "source": "/finance/base"
+        },
+        "children": [
+          {
+            "title": "货主管理",
+            "path": [
+              "系统管理",
+              "基础信息",
+              "货主管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1385",
+              "name": "amis-amis-engine-1385",
+              "menuId": 698,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "供应商信息",
+            "path": [
+              "系统管理",
+              "基础信息",
+              "供应商信息"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1390",
+              "name": "amis-amis-engine-1390",
+              "menuId": 1762,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "客户信息",
+            "path": [
+              "系统管理",
+              "基础信息",
+              "客户信息"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1392",
+              "name": "amis-amis-engine-1392",
+              "menuId": 2063,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "快递公司",
+            "path": [
+              "系统管理",
+              "基础信息",
+              "快递公司"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1397",
+              "name": "amis-amis-engine-1397",
+              "menuId": 1509,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "司机管理",
+            "path": [
+              "系统管理",
+              "基础信息",
+              "司机管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/381",
+              "name": "amis-amis-engine-381",
+              "menuId": 1861,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "货主合同",
+            "path": [
+              "系统管理",
+              "基础信息",
+              "货主合同"
+            ],
+            "route": {
+              "path": "/basic/consignor/consignorContract",
+              "name": "basic-consignor-consignorContract",
+              "menuId": 1029,
+              "source": "/basic/consignor/consignorContract"
+            },
+            "children": []
+          },
+          {
+            "title": "省市区管理",
+            "path": [
+              "系统管理",
+              "基础信息",
+              "省市区管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2534",
+              "name": "amis-amis-engine-2534",
+              "menuId": 554,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "国家管理",
+            "path": [
+              "系统管理",
+              "基础信息",
+              "国家管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/334",
+              "name": "amis-amis-engine-334",
+              "menuId": 677,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "系统公告",
+            "path": [
+              "系统管理",
+              "基础信息",
+              "系统公告"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2740",
+              "name": "amis-amis-engine-2740",
+              "menuId": 2848,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "客服登记",
+            "path": [
+              "系统管理",
+              "基础信息",
+              "客服登记"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2572",
+              "name": "amis-amis-engine-2572",
+              "menuId": 9959,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "公司管理",
+            "path": [
+              "系统管理",
+              "基础信息",
+              "公司管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2666",
+              "name": "amis-amis-engine-2666",
+              "menuId": 10081,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "系统设置",
+        "path": [
+          "系统管理",
+          "系统设置"
+        ],
+        "route": {
+          "path": "/system/basic/settings",
+          "name": "system-tool",
+          "menuId": 1050,
+          "source": "/system/tool"
+        },
+        "children": [
+          {
+            "title": "参数设置",
+            "path": [
+              "系统管理",
+              "系统设置",
+              "参数设置"
+            ],
+            "route": {
+              "path": "/system/basic/settings",
+              "name": "system-basic-settings",
+              "menuId": 108,
+              "source": "/system/basic/settings"
+            },
+            "children": []
+          },
+          {
+            "title": "打印模板设计",
+            "path": [
+              "系统管理",
+              "系统设置",
+              "打印模板设计"
+            ],
+            "route": {
+              "path": "/system/dev-tool/print-designer/index",
+              "name": "system-dev-tool-print-designer-index",
+              "menuId": 106,
+              "source": "/system/dev-tool/print-designer/index"
+            },
+            "children": []
+          },
+          {
+            "title": "打印模板设计2.0",
+            "path": [
+              "系统管理",
+              "系统设置",
+              "打印模板设计2.0"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2353",
+              "name": "amis-amis-engine-2353",
+              "menuId": 1901,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "导入设置",
+            "path": [
+              "系统管理",
+              "系统设置",
+              "导入设置"
+            ],
+            "route": {
+              "path": "/system/dataHandler/import",
+              "name": "system-dataHandler-import",
+              "menuId": 1502,
+              "source": "/system/dataHandler/import"
+            },
+            "children": []
+          },
+          {
+            "title": "导出设置",
+            "path": [
+              "系统管理",
+              "系统设置",
+              "导出设置"
+            ],
+            "route": {
+              "path": "/system/dataHandler/export",
+              "name": "system-dataHandler-export",
+              "menuId": 1501,
+              "source": "/system/dataHandler/export"
+            },
+            "children": []
+          },
+          {
+            "title": "页面装修",
+            "path": [
+              "系统管理",
+              "系统设置",
+              "页面装修"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2590",
+              "name": "amis-amis-engine-2590",
+              "menuId": 2083,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "用户UI设计器",
+            "path": [
+              "系统管理",
+              "系统设置",
+              "用户UI设计器"
+            ],
+            "route": {
+              "path": "/system/dev-tool/ui-designer-user",
+              "name": "system-dev-tool-ui-designer-user",
+              "menuId": 2110,
+              "source": "/system/dev-tool/ui-designer-user"
+            },
+            "children": []
+          },
+          {
+            "title": "文件管理",
+            "path": [
+              "系统管理",
+              "系统设置",
+              "文件管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1530",
+              "name": "amis-amis-engine-1530",
+              "menuId": 118,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "OSS配置管理",
+            "path": [
+              "系统管理",
+              "系统设置",
+              "OSS配置管理"
+            ],
+            "route": {
+              "path": "/system/core/ossConfig",
+              "name": "system-core-ossConfig",
+              "menuId": 2233,
+              "source": "/system/core/ossConfig"
+            },
+            "children": []
+          },
+          {
+            "title": "多语言管理",
+            "path": [
+              "系统管理",
+              "系统设置",
+              "多语言管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2261",
+              "name": "amis-amis-engine-2261",
+              "menuId": 757,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "系统监控",
+        "path": [
+          "系统管理",
+          "系统监控"
+        ],
+        "route": {
+          "path": "/system/monitor/operLog",
+          "name": "monitor",
+          "menuId": 2,
+          "source": "/monitor"
+        },
+        "children": [
+          {
+            "title": "操作日志",
+            "path": [
+              "系统管理",
+              "系统监控",
+              "操作日志"
+            ],
+            "route": {
+              "path": "/system/monitor/operLog",
+              "name": "SystemMonitorOperLog",
+              "menuId": 1765,
+              "source": "/system/monitor/operLog"
+            },
+            "children": []
+          },
+          {
+            "title": "登录日志",
+            "path": [
+              "系统管理",
+              "系统监控",
+              "登录日志"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1662",
+              "name": "amis-amis-engine-1662",
+              "menuId": 1766,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "租户管理",
+        "path": [
+          "系统管理",
+          "租户管理"
+        ],
+        "route": {
+          "path": "/system/tenant/tenant",
+          "name": "system-tenant-tenant",
+          "menuId": 121,
+          "source": "/system/tenant/tenant"
+        },
+        "children": [
+          {
+            "title": "租户套餐管理",
+            "path": [
+              "系统管理",
+              "租户管理",
+              "租户套餐管理"
+            ],
+            "route": {
+              "path": "/system/tenant/tenantPackage",
+              "name": "system-tenant-tenantPackage",
+              "menuId": 122,
+              "source": "/system/tenant/tenantPackage"
+            },
+            "children": []
+          },
+          {
+            "title": "套餐菜单管理",
+            "path": [
+              "系统管理",
+              "租户管理",
+              "套餐菜单管理"
+            ],
+            "route": {
+              "path": "/system/tenant/tenantMenu",
+              "name": "system-tenant-tenantMenu",
+              "menuId": 2177,
+              "source": "/system/tenant/tenantMenu"
+            },
+            "children": []
+          },
+          {
+            "title": "平台用户管理",
+            "path": [
+              "系统管理",
+              "租户管理",
+              "平台用户管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1347",
+              "name": "amis-amis-engine-1347",
+              "menuId": 2289,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "租户管理",
+            "path": [
+              "系统管理",
+              "租户管理",
+              "租户管理"
+            ],
+            "route": {
+              "path": "/system/tenant/tenant",
+              "name": "system-tenant-tenant",
+              "menuId": 121,
+              "source": "/system/tenant/tenant"
+            },
+            "children": []
+          },
+          {
+            "title": "账号信息",
+            "path": [
+              "系统管理",
+              "租户管理",
+              "账号信息"
+            ],
+            "route": {
+              "path": "/system/tenant/tenant-info",
+              "name": "system-tenant-tenant-info",
+              "menuId": 2207,
+              "source": "/system/tenant/tenant-info"
+            },
+            "children": []
+          },
+          {
+            "title": "个人信息",
+            "path": [
+              "系统管理",
+              "租户管理",
+              "个人信息"
+            ],
+            "route": {
+              "path": "/system/tenant/user-info",
+              "name": "system-tenant-user-info",
+              "menuId": 2208,
+              "source": "/system/tenant/user-info"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "开发工具",
+        "path": [
+          "系统管理",
+          "开发工具"
+        ],
+        "route": {
+          "path": "/system/dev-tool/ui-designer",
+          "name": "system-dev-tool",
+          "menuId": 115,
+          "source": "/system/dev-tool"
+        },
+        "children": [
+          {
+            "title": "系统UI设计器",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "系统UI设计器"
+            ],
+            "route": {
+              "path": "/system/dev-tool/ui-designer",
+              "name": "system-dev-tool-ui-designer",
+              "menuId": 1056,
+              "source": "/system/dev-tool/ui-designer"
+            },
+            "children": []
+          },
+          {
+            "title": "Mvc开发中心",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "Mvc开发中心"
+            ],
+            "route": {
+              "path": "/system/dev/gen",
+              "name": "system-dev-gen",
+              "menuId": 1626,
+              "source": "/system/dev/gen"
+            },
+            "children": []
+          },
+          {
+            "title": "BI设计器2.0",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "BI设计器2.0"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/2370",
+              "name": "amis-amis-engine-2370",
+              "menuId": 693,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "BI设计器",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "BI设计器"
+            ],
+            "route": {
+              "path": "/system/dev-tool/bi-designer",
+              "name": "system-dev-tool-bi-designer",
+              "menuId": 1859,
+              "source": "/system/dev-tool/bi-designer"
+            },
+            "children": []
+          },
+          {
+            "title": "magic-ui设计器",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "magic-ui设计器"
+            ],
+            "route": {
+              "path": "/system/dev-tool/magic-ui",
+              "name": "system-dev-tool-magic-ui",
+              "menuId": 2263,
+              "source": "/system/dev-tool/magic-ui"
+            },
+            "children": []
+          },
+          {
+            "title": "magic-api开发中心",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "magic-api开发中心"
+            ],
+            "route": {
+              "path": "/system/dev-tool/magic-api",
+              "name": "system-dev-tool-magic-api",
+              "menuId": 2258,
+              "source": "/system/dev-tool/magic-api"
+            },
+            "children": []
+          },
+          {
+            "title": "app菜单管理",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "app菜单管理"
+            ],
+            "route": {
+              "path": "/system/dev/menu-app",
+              "name": "system-dev-menu-app",
+              "menuId": 2095,
+              "source": "/system/dev/menu-app"
+            },
+            "children": []
+          },
+          {
+            "title": "下拉框设置",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "下拉框设置"
+            ],
+            "route": {
+              "path": "/system/dataHandler/dropdown",
+              "name": "system-dataHandler-dropdown",
+              "menuId": 1636,
+              "source": "/system/dataHandler/dropdown"
+            },
+            "children": []
+          },
+          {
+            "title": "单据编码规则",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "单据编码规则"
+            ],
+            "route": {
+              "path": "/system/dataHandler/codeRegular",
+              "name": "system-dataHandler-codeRegular",
+              "menuId": 1055,
+              "source": "/system/dataHandler/codeRegular"
+            },
+            "children": []
+          },
+          {
+            "title": "下拉框值设置",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "下拉框值设置"
+            ],
+            "route": {
+              "path": "/system/dataHandler/paramType",
+              "name": "system-dataHandler-paramType",
+              "menuId": 1503,
+              "source": "/system/dataHandler/paramType"
+            },
+            "children": []
+          },
+          {
+            "title": "菜单管理",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "菜单管理"
+            ],
+            "route": {
+              "path": "/system/dev/menu",
+              "name": "system-dev-menu",
+              "menuId": 1058,
+              "source": "/system/dev/menu"
+            },
+            "children": []
+          },
+          {
+            "title": "代码生成工具",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "代码生成工具"
+            ],
+            "route": {
+              "path": "/system/dev-tool/gen",
+              "name": "system-dev-tool-gen",
+              "menuId": 1060,
+              "source": "/system/dev-tool/gen"
+            },
+            "children": []
+          },
+          {
+            "title": "ali字体图标",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "ali字体图标"
+            ],
+            "route": {
+              "path": "/system/icon/iconfont",
+              "name": "system-icon-iconfont",
+              "menuId": 1500,
+              "source": "/system/icon/iconfont"
+            },
+            "children": []
+          },
+          {
+            "title": "ele字体图标",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "ele字体图标"
+            ],
+            "route": {
+              "path": "/system/icon/element",
+              "name": "system-icon-element",
+              "menuId": 1511,
+              "source": "/system/icon/element"
+            },
+            "children": []
+          },
+          {
+            "title": "awe字体图标",
+            "path": [
+              "系统管理",
+              "开发工具",
+              "awe字体图标"
+            ],
+            "route": {
+              "path": "/system/icon/awesome",
+              "name": "system-icon-awesome",
+              "menuId": 1510,
+              "source": "/system/icon/awesome"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "消息队列",
+        "path": [
+          "系统管理",
+          "消息队列"
+        ],
+        "route": {
+          "path": "/amis/amis-engine/1676",
+          "name": "amis-amis-engine-1676",
+          "menuId": 2078,
+          "source": "/amis/amis-engine/:id"
+        },
+        "children": [
+          {
+            "title": "消息队列",
+            "path": [
+              "系统管理",
+              "消息队列",
+              "消息队列"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1676",
+              "name": "amis-amis-engine-1676",
+              "menuId": 2078,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          },
+          {
+            "title": "WCS任务管理",
+            "path": [
+              "系统管理",
+              "消息队列",
+              "WCS任务管理"
+            ],
+            "route": {
+              "path": "/amis/amis-engine/1677",
+              "name": "amis-amis-engine-1677",
+              "menuId": 2238,
+              "source": "/amis/amis-engine/:id"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+]
