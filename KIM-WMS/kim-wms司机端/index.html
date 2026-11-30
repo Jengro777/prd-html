@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIM WMS 司机端 HTML 原型</title>
+  <link rel="stylesheet" href="assets/vendor/reset.css">
+  <link rel="stylesheet" href="assets/tos.css">
+  <style>
+    .index-page { max-width: 1440px; margin: 0 auto; padding: 28px; }
+    .index-hero { display:flex; align-items:flex-start; justify-content:space-between; gap:24px;
+      padding:24px 26px; border:1px solid var(--tos-border-soft); border-radius:12px; background:#fff;
+      box-shadow:var(--tos-shadow); }
+    .index-hero h1 { margin:0; font-size:24px; color:#1f2937; }
+    .index-hero p { max-width:680px; margin:8px 0 0; color:var(--tos-text-secondary); line-height:1.7; }
+    .index-stat { display:flex; gap:12px; flex-wrap:wrap; }
+    .index-stat span { padding:9px 12px; border-radius:8px; background:var(--tos-primary-soft);
+      color:var(--tos-primary); font-size:12px; font-weight:600; white-space:nowrap; }
+    .index-section { margin-top:24px; padding:22px; border:1px solid var(--tos-border-soft);
+      border-radius:12px; background:#fff; }
+    .index-section h2 { margin:0 0 16px; font-size:17px; color:#1f2937; }
+    .index-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .index-card { display:flex; min-height:116px; flex-direction:column; padding:16px;
+      border:1px solid var(--tos-border-soft); border-radius:10px; color:var(--tos-text);
+      text-decoration:none; transition:.18s ease; }
+    .index-card:hover { border-color:#bfe7e3; box-shadow:0 4px 16px rgba(15,23,42,.04);
+      transform:translateY(-1px); }
+    .index-card__eyebrow { color:var(--tos-text-muted); font-size:10px; font-weight:600;
+      letter-spacing:.04em; }
+    .index-card strong { margin-top:10px; font-size:14px; }
+    .index-card > span:last-child { margin-top:auto; padding-top:12px; color:var(--tos-text-muted);
+      font-size:11px; line-height:1.5; }
+    .index-card--modal { background:#fcfdfd; }
+    @media (max-width:1080px) { .index-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width:760px) {
+      .index-page { padding:14px; }
+      .index-hero { display:block; }
+      .index-stat { margin-top:16px; }
+      .index-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="index-page">
+    <section class="index-hero">
+      <div>
+        <h1>KIM WMS 司机端 HTML 原型</h1>
+        <p>依据 <code>http://dev.wms.kim/site/user/amis/amis-engine/46</code> 当前 WMS 司机端
+          整理。页面与弹窗分别输出为独立 HTML，使用本地 Vue 3、Ant Design Vue 和 TOS 设计变量，
+          不连接业务接口。</p>
+      </div>
+      <div class="index-stat"><span>10 个业务页面</span><span>25 个弹窗页面</span><span>可直接双击打开</span></div>
+    </section>
+    <section class="index-section">
+      <h2>业务页面</h2>
+      <div class="index-grid">
+        <a class="index-card" href="page-home.html">
+          <span class="index-card__eyebrow">业务页面</span>
+          <strong>首页</strong>
+          <span>独立 HTML · 可直接打开</span>
+        </a>
+
+        <a class="index-card" href="page-dashboard.html">
+          <span class="index-card__eyebrow">业务页面</span>
+          <strong>数据大屏</strong>
+          <span>独立 HTML · 可直接打开</span>
+        </a>
+
+        <a class="index-card" href="page-delivery-tasks.html">
+          <span class="index-card__eyebrow">业务页面</span>
+          <strong>送货任务</strong>
+          <span>独立 HTML · 可直接打开</span>
+        </a>
+
+        <a class="index-card" href="page-pickup-tasks.html">
+          <span class="index-card__eyebrow">业务页面</span>
+          <strong>提货任务</strong>
+          <span>独立 HTML · 可直接打开</span>
+        </a>
+
+        <a class="index-card" href="page-check-in.html">
+          <span class="index-card__eyebrow">业务页面</span>
+          <strong>司机签到</strong>
+          <span>独立 HTML · 可直接打开</span>
+        </a>
+
+        <a class="index-card" href="page-queue.html">
+          <span class="index-card__eyebrow">业务页面</span>
+          <strong>排队查看</strong>
+          <span>独立 HTML · 可直接打开</span>
+        </a>
+
+        <a class="index-card" href="page-delivery-records.html">
+          <span class="index-card__eyebrow">业务页面</span>
+          <strong>送货记录</strong>
+          <span>独立 HTML · 可直接打开</span>
+        </a>
+
+        <a class="index-card" href="page-pickup-records.html">
+          <span class="index-card__eyebrow">业务页面</span>
+          <strong>提货记录</strong>
+          <span>独立 HTML · 可直接打开</span>
+        </a>
+
+        <a class="index-card" href="page-feedback.html">
+          <span class="index-card__eyebrow">业务页面</span>
+          <strong>反馈/投诉</strong>
+          <span>独立 HTML · 可直接打开</span>
+        </a>
+
+        <a class="index-card" href="page-profile.html">
+          <span class="index-card__eyebrow">业务页面</span>
+          <strong>个人中心</strong>
+          <span>独立 HTML · 可直接打开</span>
+        </a></div>
+    </section>
+    <section class="index-section">
+      <h2>弹窗预览</h2>
+      <div class="index-grid">
+        <a class="index-card index-card--modal" href="modal-an-edit.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>AN 单编辑</strong>
+          <span>对应页面：首页</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-an-delete.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>AN 单删除确认</strong>
+          <span>对应页面：首页</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-an-complete.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>AN 单确认完成</strong>
+          <span>对应页面：首页</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-delivery-task-edit.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>送货任务详情 / 新建</strong>
+          <span>对应页面：送货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-import.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>导入提货任务</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-data-edit.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>提货任务数据编辑</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-product-selector.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>商品选择器</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-stock.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>库存信息</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-sorting-rule.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>订单明细分拣规则</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-delete.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>提货任务删除提示</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-tip.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>提货任务提示</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-accept.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>确认接单</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-confirm.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>确认提货</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-reservation.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>提送货预约</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-vehicle.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>录入车辆信息</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-edit.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>提货任务明细</strong>
+          <span>对应页面：提货任务</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-sign-select-order.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>司机签到选择单号</strong>
+          <span>对应页面：司机签到</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-delivery-params.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>送货记录参数设置</strong>
+          <span>对应页面：送货记录</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-delivery-data-edit.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>送货记录数据编辑</strong>
+          <span>对应页面：送货记录</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-delivery-record-detail.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>送货记录明细</strong>
+          <span>对应页面：送货记录</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-pickup-record-detail.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>提货记录明细</strong>
+          <span>对应页面：提货记录</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-feedback-edit.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>新建反馈 / 投诉</strong>
+          <span>对应页面：反馈/投诉</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-feedback-followup.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>反馈跟进记录</strong>
+          <span>对应页面：反馈/投诉</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-feedback-handle.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>处理反馈 / 投诉</strong>
+          <span>对应页面：反馈/投诉</span>
+        </a>
+
+        <a class="index-card index-card--modal" href="modal-password.html">
+          <span class="index-card__eyebrow">弹窗预览</span>
+          <strong>修改密码</strong>
+          <span>对应页面：个人中心</span>
+        </a></div>
+    </section>
+  </main>
+</body>
+</html>

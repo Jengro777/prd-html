@@ -1,0 +1,392 @@
+{
+  "2318": {
+    "ok": true,
+    "href": "http://dev.wms.kim/site/user/amis/amis-engine/2318",
+    "title": "排队查看 - 司机端",
+    "headings": [],
+    "activeMenu": [
+      "排队查看"
+    ],
+    "bodyText": "重庆xxxx物流有限公司 提货车辆排队信息 序号 提货单号 提货车牌号 当前状态 类型 仓库交接人 0 SO202401100002 提货 超级管理员 1 SO202401150026 提货 易软通001 2 SO201902190003 提货 超级管理员 3 SO201902240003 提货 超级管理员 4 SO201902250009 提货 超级管理员 5 SO201902260002 提货 超级管理员 6 SO201903010002 提货 超级管理员 7 SO201903010003 提货 超级管理员 8 SO201903030003 提货 超级管理员 9 SO201903030009 提货 超级管理员 10 SO201903050002 提货 超级管理员 11 SO201903060006 提货 超级管理员 12 SO201903060011 提货 超级管理员 13 SO201903060012 提货 baotou-test 14 SO201903180001 提货 15 SO201903190001 提货 16 SO201903220002 提货 17 SO201903220004 提货 超级管理员 18 SO201903280001 提货 超级管理员 19 SO201903290001 提货 测试账号1 20 SO201903290003 提货 超级管理员 21 SO201904010001 提货 超级管理员 22 SO201904020005 提货 超级管理员 23 SO201904020006 提货 超级管理员 24 SO201904080002 提货 超级管理员 25 SO201904080003 提货 超级管理员 26 SO201904080004 提货 baotou-test 27 SO201904120006 提货 28 SO201904120007 提货 29 SO201904120008 提货 注：以上信息为实时调度看板示例数据",
+    "buttons": [],
+    "inputs": [],
+    "labels": [],
+    "tables": [
+      {
+        "headers": [
+          "序号",
+          "提货单号",
+          "提货车牌号",
+          "当前状态",
+          "类型",
+          "仓库交接人"
+        ],
+        "rows": [
+          [
+            "0",
+            "SO202401100002",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "1",
+            "SO202401150026",
+            "",
+            "",
+            "提货",
+            "易软通001"
+          ],
+          [
+            "2",
+            "SO201902190003",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "3",
+            "SO201902240003",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "4",
+            "SO201902250009",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "5",
+            "SO201902260002",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "6",
+            "SO201903010002",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "7",
+            "SO201903010003",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "8",
+            "SO201903030003",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "9",
+            "SO201903030009",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "10",
+            "SO201903050002",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "11",
+            "SO201903060006",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "12",
+            "SO201903060011",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "13",
+            "SO201903060012",
+            "",
+            "",
+            "提货",
+            "baotou-test"
+          ],
+          [
+            "14",
+            "SO201903180001",
+            "",
+            "",
+            "提货",
+            ""
+          ],
+          [
+            "15",
+            "SO201903190001",
+            "",
+            "",
+            "提货",
+            ""
+          ],
+          [
+            "16",
+            "SO201903220002",
+            "",
+            "",
+            "提货",
+            ""
+          ],
+          [
+            "17",
+            "SO201903220004",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "18",
+            "SO201903280001",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "19",
+            "SO201903290001",
+            "",
+            "",
+            "提货",
+            "测试账号1"
+          ],
+          [
+            "20",
+            "SO201903290003",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "21",
+            "SO201904010001",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "22",
+            "SO201904020005",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "23",
+            "SO201904020006",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "24",
+            "SO201904080002",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "25",
+            "SO201904080003",
+            "",
+            "",
+            "提货",
+            "超级管理员"
+          ],
+          [
+            "26",
+            "SO201904080004",
+            "",
+            "",
+            "提货",
+            "baotou-test"
+          ],
+          [
+            "27",
+            "SO201904120006",
+            "",
+            "",
+            "提货",
+            ""
+          ],
+          [
+            "28",
+            "SO201904120007",
+            "",
+            "",
+            "提货",
+            ""
+          ],
+          [
+            "29",
+            "SO201904120008",
+            "",
+            "",
+            "提货",
+            ""
+          ],
+          [
+            ""
+          ]
+        ]
+      }
+    ],
+    "modals": [],
+    "amisDebug": {
+      "type": "object",
+      "ownKeys": [
+        "updateProps",
+        "updateSchema",
+        "unmount",
+        "rendererType",
+        "component",
+        "registerComponent",
+        "unRegisterComponent",
+        "getComponentByName",
+        "getComponentByIdUnderCurrentScope",
+        "getComponentById",
+        "getComponentsByRefPath",
+        "getComponents",
+        "reload",
+        "send",
+        "close",
+        "closeById",
+        "doAction"
+      ]
+    },
+    "pageId": 2318,
+    "pageName": "排队查看",
+    "route": "/site/user/amis/amis-engine/2318",
+    "capturedAt": "2026-11-30 22:16:42"
+  },
+  "2322": {
+    "ok": true,
+    "href": "http://dev.wms.kim/site/user/amis/amis-engine/2322",
+    "title": "反馈/投诉 - 司机端",
+    "headings": [],
+    "activeMenu": [
+      "反馈/投诉"
+    ],
+    "bodyText": "刷新 高级筛选 重置 搜索 操作 订单号 状态信息 其他信息 收货人信息 其他信息 合计 发货人 其他信息 暂无数据 1/1 共：0 项 1",
+    "buttons": [
+      {
+        "text": "刷新",
+        "className": "cxd-Button cxd-Button--light cxd-Button--size-default",
+        "title": "",
+        "disabled": false
+      },
+      {
+        "text": "高级筛选",
+        "className": "cxd-Button cxd-Button--default cxd-Button--size-default",
+        "title": "",
+        "disabled": false
+      },
+      {
+        "text": "重置",
+        "className": "cxd-Button cxd-Button--default cxd-Button--size-default",
+        "title": "",
+        "disabled": false
+      },
+      {
+        "text": "搜索",
+        "className": "cxd-Button cxd-Button--default cxd-Button--size-default",
+        "title": "",
+        "disabled": false
+      }
+    ],
+    "inputs": [
+      {
+        "placeholder": "订单号搜索",
+        "value": "",
+        "type": "text",
+        "readOnly": false,
+        "disabled": false
+      }
+    ],
+    "labels": [],
+    "tables": [
+      {
+        "headers": [
+          "操作",
+          "订单号",
+          "状态信息",
+          "其他信息",
+          "收货人信息",
+          "其他信息",
+          "合计",
+          "发货人",
+          "其他信息"
+        ],
+        "rows": [
+          [
+            "暂无数据"
+          ]
+        ]
+      }
+    ],
+    "modals": [],
+    "amisDebug": {
+      "type": "object",
+      "ownKeys": [
+        "updateProps",
+        "updateSchema",
+        "unmount",
+        "rendererType",
+        "component",
+        "registerComponent",
+        "unRegisterComponent",
+        "getComponentByName",
+        "getComponentByIdUnderCurrentScope",
+        "getComponentById",
+        "getComponentsByRefPath",
+        "getComponents",
+        "reload",
+        "send",
+        "close",
+        "closeById",
+        "doAction"
+      ]
+    },
+    "pageId": 2322,
+    "pageName": "反馈/投诉",
+    "route": "/site/user/amis/amis-engine/2322",
+    "capturedAt": "2026-11-30 22:17:16"
+  }
+}

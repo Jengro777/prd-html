@@ -17,8 +17,11 @@ from pathlib import Path
 from typing import Any
 
 
-CHROME = "/opt/apps/org.deepin.browser/files/share/browser/browser"
-PROFILE = "/tmp/wms-profile"
+CHROME = os.environ.get(
+    "CDP_CHROME",
+    "/opt/apps/org.deepin.browser/files/share/browser/browser",
+)
+PROFILE = os.environ.get("CDP_PROFILE", "/tmp/wms-profile")
 PORT = int(os.environ.get("CDP_PORT", "9333"))
 
 
@@ -182,6 +185,14 @@ def inspect() -> None:
     ]
     if os.environ.get("CDP_WINDOW_SIZE"):
         args.append(f"--window-size={os.environ['CDP_WINDOW_SIZE']}")
+    if os.environ.get("CDP_INSECURE_DEV") == "1":
+        args.extend(
+            [
+                "--ignore-certificate-errors",
+                "--disable-features="
+                "HttpsFirstModeV2,HttpsFirstBalancedModeAutoEnable,HttpsUpgrades",
+            ]
+        )
     args.append(url)
     browser = subprocess.Popen(
         args,
